@@ -10,7 +10,7 @@
 <link rel="modulepreload" href="https://esm.run/trystero@0.21.5/nostr">
 <style>
 :root{color-scheme:dark;--bg:#0a0a0a;--muted:#a3a3a3;--text:#f5f5f5;--shadow:0 22px 60px #000c}
-*{box-sizing:border-box}html,body{min-height:100%;margin:0}body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -20%,#3a3a3a 0,#1c1c1c 36%,var(--bg) 72%);color:var(--text);display:flex;justify-content:center;padding:28px 16px 40px}button,input,select{font:inherit}button{border:0;cursor:pointer}button:active{transform:scale(.98)}button:disabled{opacity:.42;cursor:not-allowed}.app{width:min(100%,520px)}.topbar{display:flex;align-items:center;justify-content:space-between;margin:0 2px 24px}.brand{display:flex;gap:11px;align-items:center;font-size:22px;font-weight:800;letter-spacing:-.7px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#ffffff,#bdbdbd);display:grid;place-items:center}.brand-mark svg{width:23px}.brand em{font-style:normal;color:#a3a3a3}.state-pill{font-size:11px;color:#d4d4d4;border:1px solid #404040;background:#1c1c1c;border-radius:30px;padding:8px 11px}.state-pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:6px}.card{background:linear-gradient(155deg,#262626,#161616 72%);border:1px solid #3a3a3a;border-radius:24px;padding:24px;box-shadow:var(--shadow)}.intro{text-align:center;margin-bottom:19px}.intro h1{font-size:25px;letter-spacing:-.7px;margin:0 0 7px}.intro p{font-size:13px;color:var(--muted);line-height:1.55;margin:0}.status{margin:0 0 18px;padding:11px 13px;border-radius:13px;background:#222;border:1px solid #404040;color:#d4d4d4;font-size:12px;line-height:1.45;text-align:center}.status.good{background:#2a2a2a;border-color:#737373;color:#fff}.status.warn{background:#222;border-color:#525252;color:#e5e5e5}.status.bad{background:#1a1a1a;border-color:#737373;color:#fff}.hero-icon{width:94px;height:94px;border-radius:28px;margin:3px auto 19px;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#404040,#222 65%);border:1px solid #525252}.hero-icon svg{width:42px;height:42px;color:#fff}.section-label{font-size:11px;font-weight:800;letter-spacing:1.6px;color:#a3a3a3;text-transform:uppercase;margin:0 0 12px}.primary,.secondary,.danger,.share-btn{width:100%;border-radius:14px;padding:15px 16px;font-size:14px;font-weight:750}.primary{background:linear-gradient(135deg,#fff,#d4d4d4);color:#0a0a0a}.secondary{background:#2a2a2a;color:#f5f5f5;border:1px solid #484848}.danger{background:linear-gradient(135deg,#ef626b,#c93848);color:#fff}.share-btn{background:linear-gradient(135deg,#fff,#d4d4d4);color:#0a0a0a}.divider{height:1px;background:#383838;margin:22px 0}.pin-row{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.pin-input{width:100%;height:60px;text-align:center;font-size:25px;font-weight:800;color:#fff;background:#111;border:1px solid #484848;border-radius:13px;outline:none}.pin-input:focus{border-color:#fff}.pin-display{display:flex;justify-content:center;gap:10px;margin:17px 0 21px}.pin-digit{width:58px;height:66px;display:grid;place-items:center;background:#111;border:1px solid #737373;border-radius:13px;font-size:31px;font-weight:850}.button-stack{display:grid;gap:10px}.small-note{font-size:11px;color:#8a8a8a;text-align:center;line-height:1.5;margin:15px 0 0}.hidden{display:none!important}.video-stage{position:relative;overflow:hidden;border-radius:20px;background:#050505;border:1px solid #383838;aspect-ratio:4/3;margin-bottom:14px}.video-stage>video{width:100%;height:100%;object-fit:contain;display:block;background:#050505}.video-stage.split>video{position:absolute;left:0;top:0;width:50%;height:100%;object-fit:cover}.video-stage.split .local-video{left:50%;right:auto;top:0;bottom:auto;width:50%;height:100%;max-width:none;min-width:0;aspect-ratio:auto;border:0;border-left:1px solid #ffffff33;border-radius:0}.video-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#a3a3a3;padding:20px}.video-placeholder svg{width:52px;height:52px;color:#fff;margin:0 auto 10px}.local-video{position:absolute;right:10px;bottom:10px;width:26%;max-width:126px;min-width:82px;aspect-ratio:4/3;object-fit:cover;border-radius:13px;border:1px solid #ffffff55;background:#111;z-index:2}.local-placeholder{position:absolute;z-index:2;display:grid;place-items:center;text-align:center;color:#d4d4d4;background:#111;border:1px solid #ffffff33;font-size:13px;line-height:1.45;padding:16px}.video-stage.split .local-placeholder{left:50%;top:0;width:50%;height:100%;border:0;border-left:1px solid #ffffff33}.quality-pill{position:absolute;left:12px;top:12px;z-index:3;background:#000a;border:1px solid #ffffff33;border-radius:30px;padding:7px 10px;font-size:11px}.fs-btn{position:absolute;right:12px;top:12px;z-index:4;background:#000a;color:#fff;border:1px solid #ffffff44;border-radius:30px;padding:8px 11px;font-size:11px;font-weight:700}.fs-controls{display:none;position:absolute;left:0;right:0;bottom:112px;z-index:5;justify-content:center;gap:14px}.fs-controls button{width:60px;height:60px;border-radius:50%;font-size:24px;background:#262626cc;color:#fff;border:1px solid #ffffff55;backdrop-filter:blur(8px);display:grid;place-items:center}.fs-controls button.off{opacity:.55}.fs-controls .fs-end{background:linear-gradient(145deg,#f15e67,#c92f43)}.flip-icon,.cam-icon{width:32px;height:32px;display:block}.fs-controls .flip-icon,.fs-controls .cam-icon{width:34px;height:34px}.video-stage:fullscreen{width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;background:#000}.video-stage:fullscreen>video,.video-stage.split:fullscreen>video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain}.video-stage:fullscreen .local-video,.video-stage.split:fullscreen .local-video{left:16px;right:auto;top:54px;bottom:auto;width:44%;height:auto;max-width:312px;min-width:176px;aspect-ratio:4/3;border:1px solid #ffffff55;border-radius:13px}.video-stage:fullscreen .local-placeholder,.video-stage.split:fullscreen .local-placeholder{left:16px;top:54px;width:44%;height:auto;max-width:312px;min-width:176px;aspect-ratio:4/3;border:1px solid #ffffff55;border-radius:13px}.video-stage:fullscreen .quality-pill{display:none}.video-stage:fullscreen .fs-controls{display:flex}.video-stage:fullscreen .fs-btn{top:34px;right:16px}.call-top{text-align:center;margin-bottom:14px}.live-badge{display:inline-flex;gap:7px;border:1px solid #525252;background:#222;color:#fff;border-radius:30px;padding:7px 11px;font-size:11px}.timer{font-size:38px;font-weight:750;text-align:center;font-variant-numeric:tabular-nums}.call-meta{text-align:center;color:#a3a3a3;font-size:12px;margin:7px 0 18px}.call-meta strong{color:#fff}.controls{display:grid;grid-template-columns:repeat(3,76px);justify-content:center;justify-items:center;align-items:start;gap:16px 18px;margin:0 auto 6px}.control{width:76px;display:grid;justify-items:center;gap:8px;background:transparent;color:#d4d4d4;font-size:11px;line-height:1.25;text-align:center}.control-icon{width:58px;height:58px;border:1px solid #484848;background:linear-gradient(145deg,#2e2e2e,#1a1a1a);border-radius:50%;display:grid;place-items:center;font-size:23px;color:#fff}.control.active .control-icon{border-color:#fff;color:#0a0a0a;background:#f5f5f5}.hangup{grid-column:3;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,#f15e67,#c92f43);font-size:25px}.footer{text-align:center;color:#737373;font-size:10px;line-height:1.6;margin:18px 8px 0}.modal-backdrop{position:fixed;inset:0;background:#000a;backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px;z-index:20}.modal{width:min(100%,380px);background:linear-gradient(145deg,#2a2a2a,#171717);border:1px solid #4a4a4a;border-radius:22px;padding:25px}.modal h2{font-size:21px;margin:0 0 9px;text-align:center}.modal p{color:#a3a3a3;font-size:13px;line-height:1.5}.modal label{display:block;font-size:12px;color:#a3a3a3;margin:14px 0 7px}.modal select{width:100%;padding:12px;border-radius:12px;background:#111;color:#fff;border:1px solid #484848}
+*{box-sizing:border-box}html,body{min-height:100%;margin:0}body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -20%,#3a3a3a 0,#1c1c1c 36%,var(--bg) 72%);color:var(--text);display:flex;justify-content:center;padding:28px 16px 40px}button,input,select{font:inherit}button{border:0;cursor:pointer}button:active{transform:scale(.98)}button:disabled{opacity:.42;cursor:not-allowed}.app{width:min(100%,520px)}.topbar{display:flex;align-items:center;justify-content:space-between;margin:0 2px 24px}.brand{display:flex;gap:11px;align-items:center;font-size:22px;font-weight:800;letter-spacing:-.7px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#ffffff,#bdbdbd);display:grid;place-items:center}.brand-mark svg{width:23px}.brand em{font-style:normal;color:#a3a3a3}.state-pill{font-size:11px;color:#d4d4d4;border:1px solid #404040;background:#1c1c1c;border-radius:30px;padding:8px 11px}.state-pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:6px}.card{background:linear-gradient(155deg,#262626,#161616 72%);border:1px solid #3a3a3a;border-radius:24px;padding:24px;box-shadow:var(--shadow)}.intro{text-align:center;margin-bottom:19px}.intro h1{font-size:25px;letter-spacing:-.7px;margin:0 0 7px}.intro p{font-size:13px;color:var(--muted);line-height:1.55;margin:0}.status{margin:0 0 18px;padding:11px 13px;border-radius:13px;background:#222;border:1px solid #404040;color:#d4d4d4;font-size:12px;line-height:1.45;text-align:center}.status.good{background:#2a2a2a;border-color:#737373;color:#fff}.status.warn{background:#222;border-color:#525252;color:#e5e5e5}.status.bad{background:#1a1a1a;border-color:#737373;color:#fff}.hero-icon{width:94px;height:94px;border-radius:28px;margin:3px auto 19px;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#404040,#222 65%);border:1px solid #525252}.hero-icon svg{width:42px;height:42px;color:#fff}.section-label{font-size:11px;font-weight:800;letter-spacing:1.6px;color:#a3a3a3;text-transform:uppercase;margin:0 0 12px}.primary,.secondary,.danger,.share-btn{width:100%;border-radius:14px;padding:15px 16px;font-size:14px;font-weight:750}.primary{background:linear-gradient(135deg,#fff,#d4d4d4);color:#0a0a0a}.secondary{background:#2a2a2a;color:#f5f5f5;border:1px solid #484848}.danger{background:linear-gradient(135deg,#ef626b,#c93848);color:#fff}.share-btn{background:linear-gradient(135deg,#fff,#d4d4d4);color:#0a0a0a}.divider{height:1px;background:#383838;margin:22px 0}.pin-row{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.pin-input{width:100%;height:60px;text-align:center;font-size:25px;font-weight:800;color:#fff;background:#111;border:1px solid #484848;border-radius:13px;outline:none}.pin-input:focus{border-color:#fff}.pin-display{display:flex;justify-content:center;gap:10px;margin:17px 0 21px}.pin-digit{width:58px;height:66px;display:grid;place-items:center;background:#111;border:1px solid #737373;border-radius:13px;font-size:31px;font-weight:850}.button-stack{display:grid;gap:10px}.small-note{font-size:11px;color:#8a8a8a;text-align:center;line-height:1.5;margin:15px 0 0}.hidden{display:none!important}.video-stage{position:relative;overflow:hidden;border-radius:20px;background:#050505;border:1px solid #383838;aspect-ratio:4/3;margin-bottom:14px}.video-stage>video{width:100%;height:100%;object-fit:contain;display:block;background:#050505}.video-stage.split>video{position:absolute;left:0;top:0;width:50%;height:100%;object-fit:cover}.video-stage.split .local-video{left:50%;right:auto;top:0;bottom:auto;width:50%;height:100%;max-width:none;min-width:0;aspect-ratio:auto;border:0;border-left:1px solid #ffffff33;border-radius:0}.video-placeholder{position:absolute;inset:0;z-index:1;display:grid;place-items:center;text-align:center;color:#a3a3a3;padding:20px;background:#050505}.video-stage.split .video-placeholder{right:50%}.video-placeholder svg{width:52px;height:52px;color:#fff;margin:0 auto 10px}.local-video{position:absolute;right:10px;bottom:10px;width:26%;max-width:126px;min-width:82px;aspect-ratio:4/3;object-fit:cover;border-radius:13px;border:1px solid #ffffff55;background:#111;z-index:2}.local-placeholder{position:absolute;z-index:2;display:grid;place-items:center;text-align:center;color:#d4d4d4;background:#111;border:1px solid #ffffff33;font-size:13px;line-height:1.45;padding:16px}.video-stage.split .local-placeholder{left:50%;top:0;width:50%;height:100%;border:0;border-left:1px solid #ffffff33}.quality-pill{position:absolute;left:12px;top:12px;z-index:3;background:#000a;border:1px solid #ffffff33;border-radius:30px;padding:7px 10px;font-size:11px}.fs-btn{position:absolute;right:12px;top:12px;z-index:4;background:#000a;color:#fff;border:1px solid #ffffff44;border-radius:30px;padding:8px 11px;font-size:11px;font-weight:700}.fs-controls{display:none;position:absolute;left:0;right:0;bottom:112px;z-index:5;justify-content:center;gap:14px}.fs-controls button{width:60px;height:60px;border-radius:50%;font-size:24px;background:#262626cc;color:#fff;border:1px solid #ffffff55;backdrop-filter:blur(8px);display:grid;place-items:center}.fs-controls button.off{opacity:.55}.fs-controls .fs-end{background:linear-gradient(145deg,#f15e67,#c92f43)}.flip-icon,.cam-icon{width:32px;height:32px;display:block}.fs-controls .flip-icon,.fs-controls .cam-icon{width:34px;height:34px}.video-stage:fullscreen{width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;background:#000}.video-stage:fullscreen>video,.video-stage.split:fullscreen>video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain}.video-stage:fullscreen .video-placeholder,.video-stage.split:fullscreen .video-placeholder{right:0}.video-stage:fullscreen .local-video,.video-stage.split:fullscreen .local-video{left:16px;right:auto;top:54px;bottom:auto;width:44%;height:auto;max-width:312px;min-width:176px;aspect-ratio:4/3;border:1px solid #ffffff55;border-radius:13px}.video-stage:fullscreen .local-placeholder,.video-stage.split:fullscreen .local-placeholder{left:16px;top:54px;width:44%;height:auto;max-width:312px;min-width:176px;aspect-ratio:4/3;border:1px solid #ffffff55;border-radius:13px}.video-stage:fullscreen .quality-pill{display:none}.video-stage:fullscreen .fs-controls{display:flex}.video-stage:fullscreen .fs-btn{top:34px;right:16px}.call-top{text-align:center;margin-bottom:14px}.live-badge{display:inline-flex;gap:7px;border:1px solid #525252;background:#222;color:#fff;border-radius:30px;padding:7px 11px;font-size:11px}.timer{font-size:38px;font-weight:750;text-align:center;font-variant-numeric:tabular-nums}.call-meta{text-align:center;color:#a3a3a3;font-size:12px;margin:7px 0 18px}.call-meta strong{color:#fff}.controls{display:grid;grid-template-columns:repeat(3,76px);justify-content:center;justify-items:center;align-items:start;gap:16px 18px;margin:0 auto 6px}.control{width:76px;display:grid;justify-items:center;gap:8px;background:transparent;color:#d4d4d4;font-size:11px;line-height:1.25;text-align:center}.control-icon{width:58px;height:58px;border:1px solid #484848;background:linear-gradient(145deg,#2e2e2e,#1a1a1a);border-radius:50%;display:grid;place-items:center;font-size:23px;color:#fff}.control.active .control-icon{border-color:#fff;color:#0a0a0a;background:#f5f5f5}.hangup{grid-column:3;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,#f15e67,#c92f43);font-size:25px}.footer{text-align:center;color:#737373;font-size:10px;line-height:1.6;margin:18px 8px 0}.modal-backdrop{position:fixed;inset:0;background:#000a;backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px;z-index:20}.modal{width:min(100%,380px);background:linear-gradient(145deg,#2a2a2a,#171717);border:1px solid #4a4a4a;border-radius:22px;padding:25px}.modal h2{font-size:21px;margin:0 0 9px;text-align:center}.modal p{color:#a3a3a3;font-size:13px;line-height:1.5}.modal label{display:block;font-size:12px;color:#a3a3a3;margin:14px 0 7px}.modal select{width:100%;padding:12px;border-radius:12px;background:#111;color:#fff;border:1px solid #484848}
 .lock-screen{position:fixed;inset:0;z-index:30;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(56px,calc(env(safe-area-inset-top) + 40px)) 20px max(118px,calc(env(safe-area-inset-bottom) + 96px));user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
 .lock-info{text-align:center;margin-top:10vh;color:#737373}.lock-ico{width:30px;height:30px;color:#d4d4d4;opacity:.8}.lock-timer{font-size:58px;font-weight:300;letter-spacing:-1px;color:#f5f5f5;font-variant-numeric:tabular-nums;margin-top:10px}.lock-sub{font-size:15px;margin-top:2px}.lock-fs{margin-top:22px;font-size:13px;color:#737373}.unlock-track{position:relative;width:min(100%,360px);height:74px;border-radius:40px;background:linear-gradient(180deg,#2e2e2e,#1a1a1a);border:1px solid #404040;box-shadow:inset 0 1px 0 #ffffff14;overflow:hidden;touch-action:none}.unlock-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:64px;pointer-events:none}.unlock-label span{font-size:25px;font-weight:400;letter-spacing:.2px;color:transparent;background:linear-gradient(100deg,#525252 35%,#ffffff 50%,#525252 65%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:shimmer 2.4s linear infinite}@keyframes shimmer{0%{background-position:100% 0}100%{background-position:0% 0}}.unlock-knob{position:absolute;left:6px;top:6px;width:60px;height:60px;border-radius:50%;background:linear-gradient(180deg,#ffffff,#d4d4d4);color:#0a0a0a;display:grid;place-items:center;touch-action:none;cursor:grab;box-shadow:0 2px 10px #000a}.unlock-knob svg{width:26px;height:26px}@media (prefers-reduced-motion:reduce){.unlock-label span{animation:none;background:none;color:#d4d4d4}}
 @media(max-width:390px){body{padding:17px 12px 28px}.card{padding:19px}.pin-digit{width:52px;height:60px}.timer{font-size:34px}.controls{grid-template-columns:repeat(3,68px);gap:14px 12px}.control{width:68px}.unlock-label span{font-size:22px}.local-video{width:27%;min-width:76px}}
@@ -71,7 +71,7 @@
 <video id="remoteVideo" autoplay muted playsinline></video>
 <div class="video-placeholder" id="remotePlaceholder"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg><div id="remotePlaceholderText">Voice call</div></div></div>
 <video id="localVideo" class="local-video hidden" autoplay muted playsinline></video>
-<div id="localPlaceholder" class="local-placeholder hidden">Turn on your camera to send your video</div>
+<div id="localPlaceholder" class="local-placeholder hidden">Turn on your camera</div>
 <div class="fs-controls">
 <button id="fsMuteBtn" type="button" aria-label="Mute">🎤</button>
 <button id="fsCamBtn" type="button" aria-label="Camera On Off"><svg class="cam-icon" viewBox="0 0 100 100" fill="none" aria-hidden="true"><rect x="8" y="26" width="54" height="48" rx="12" fill="currentColor"/><path d="M62 42l28-16v48L62 58V42Z" fill="currentColor"/><circle cx="35" cy="50" r="11" fill="#222"/><circle cx="35" cy="50" r="5" fill="currentColor"/></svg></button>
@@ -91,6 +91,7 @@
 <button id="speakerBtn" class="control"><span class="control-icon">🔊</span><span id="speakerLabel">Speaker</span></button>
 <button id="callSettingsBtn" class="control"><span class="control-icon">⚙</span><span>Settings</span></button>
 <button id="lockBtn" class="control"><span class="control-icon">🔒</span><span>OLED Lock</span></button>
+<button id="holdBtn" class="control"><span class="control-icon" id="holdIcon">⏸</span><span id="holdLabel">Hold</span></button>
 <button id="hangupBtn" class="hangup" aria-label="End call">📞</button>
 </div>
 <p class="small-note" id="callHint">Connecting…</p>
@@ -160,10 +161,11 @@ try{myDeviceId=localStorage.getItem(DEVICE_KEY)||'';}catch(e){}
 if(!myDeviceId){myDeviceId=crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now();try{localStorage.setItem(DEVICE_KEY,myDeviceId);}catch(e){}}
 
 let mode='voice',room=null,localStream=null,remoteStream=null,roomPin='',isHost=false,allowedPeerId=null;
-let muted=false,camOn=false,speakerOn=false,facingMode='user',videoActive=false,audioOnlyMode=true,flipping=false;
+let muted=false,camOn=false,remoteCamOn=false,speakerOn=false,facingMode='user',videoActive=false,audioOnlyMode=true,flipping=false;
+let held=false,holdStartedAt=0;
 let callStartedAt=0,timerId=null,joinTimeout=null,qualityId=null,wakeLock=null,leaveTimer=null,signalTimer=null,remoteWatchId=null;
 let connected=false,everConnected=false,closing=false,streamSentTo=new Set(),granted=false,locked=false;
-let sendBye=null,sendHello=null,sendClaim=null,sendGrant=null,sendReject=null,sendMode=null;
+let sendBye=null,sendHello=null,sendClaim=null,sendGrant=null,sendReject=null,sendMode=null,sendHold=null;
 let selectedMicId='',selectedCamId='';
 let lockedDeviceId=null,peerDevices=new Map(),peerRoles=new Map(),pendingStreams=new Map(),session=null;
 let handledPcs=new WeakSet();
@@ -223,16 +225,16 @@ function audioConstraints(deviceId){
  return a;
 }
 function videoConstraints(deviceId,exactFacing=false){
- const v={width:{ideal:1280,min:320},height:{ideal:720,min:240},frameRate:{ideal:30,max:30}};
+ const v={width:{ideal:1920,min:640},height:{ideal:1080,min:360},frameRate:{ideal:30,max:30}};
  if(deviceId)v.deviceId={exact:deviceId};
  else v.facingMode=exactFacing?{exact:facingMode}:{ideal:facingMode};
  return v;
 }
 function makeDummyVideoTrack(){
  const canvas=document.createElement('canvas');
- canvas.width=640;canvas.height=480;
+ canvas.width=1280;canvas.height=720;
  const ctx=canvas.getContext('2d');
- ctx.fillStyle='#111';ctx.fillRect(0,0,640,480);
+ ctx.fillStyle='#111';ctx.fillRect(0,0,1280,720);
  const stream=canvas.captureStream(5);
  const track=stream.getVideoTracks()[0];
  track._dummy=true;
@@ -256,7 +258,7 @@ async function getCameraStream(targetFacing,previousDeviceId=''){
   }
  }catch(e){}
  try{
-  return await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:targetFacing},width:{ideal:640},height:{ideal:480}}});
+  return await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:targetFacing},width:{ideal:1280},height:{ideal:720}}});
  }catch(e){}
  facingMode=oldFacing;
  throw new Error('Other camera not available.');
@@ -291,7 +293,7 @@ async function getLocalMedia(wantVideo){
  }
  stream=await preferHeadsetMic(stream);
  for(const t of stream.getAudioTracks()){
-  t.enabled=!muted;
+  t.enabled=!muted&&!held;
   try{t.contentHint='speech';}catch(e){}
   try{await t.applyConstraints({echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1});}catch(e){}
  }
@@ -302,13 +304,35 @@ async function getLocalMedia(wantVideo){
  return stream;
 }
 function applyMicEnabled(){
- localStream?.getAudioTracks().forEach(t=>t.enabled=!muted);
+ localStream?.getAudioTracks().forEach(t=>t.enabled=!muted&&!held);
  $('fsMuteBtn').textContent=muted?'🔇':'🎤';
  $('fsMuteBtn').classList.toggle('off',muted);
 }
+function setHeld(next,notify=true){
+ if(held===next)return;
+ held=next;
+ if(held){
+  holdStartedAt=Date.now();
+  updateTimer();
+  remoteAudio.pause();
+  $('callHint').textContent='Call on hold. Timer paused.';
+ }else{
+  if(callStartedAt&&holdStartedAt)callStartedAt+=Date.now()-holdStartedAt;
+  holdStartedAt=0;
+  remoteAudio.play().catch(()=>{});
+  $('callHint').textContent='Call resumed.';
+  updateTimer();
+ }
+ $('holdBtn').classList.toggle('active',held);
+ $('holdIcon').textContent=held?'▶':'⏸';
+ $('holdLabel').textContent=held?'Resume':'Hold';
+ $('liveBadge').textContent=held?'On hold':connected?(videoActive?'Video connected':'Voice connected'):'Connecting…';
+ $('lockSub').textContent=held?'Call on hold':connected?'Call in progress':'Reconnecting…';
+ applyMicEnabled();
+ if(notify){try{sendHold&&allowedPeerId&&sendHold({held},allowedPeerId);}catch(e){}}
+}
 function updateCallControls(){
- const remoteHasVideo=!!remoteStream&&remoteStream.getVideoTracks().some(t=>t.readyState==='live');
- if(!audioOnlyMode&&(camOn||remoteHasVideo))videoActive=true;
+ if(!audioOnlyMode&&(camOn||remoteCamOn))videoActive=true;
  if(audioOnlyMode)videoActive=false;
  $('videoStage').classList.toggle('split',videoActive);
  $('localPlaceholder').classList.toggle('hidden',!(videoActive&&!camOn));
@@ -318,13 +342,16 @@ function updateCallControls(){
  $('camBtn').classList.toggle('hidden',!videoActive);
  $('flipBtn').classList.toggle('hidden',!videoActive);
  $('lockBtn').classList.toggle('hidden',videoActive);
+ $('holdBtn').classList.toggle('hidden',videoActive);
  $('fsBtn').classList.toggle('hidden',!videoActive);
  $('callKind').textContent=videoActive?'Video':'Voice';
- $('liveBadge').textContent=connected?(videoActive?'Video connected':'Voice connected'):'Connecting…';
- $('lockSub').textContent=connected?'Call in progress':'Reconnecting…';
- const showRemoteVideo=remoteHasVideo&&!audioOnlyMode;
+ if(!held)$('liveBadge').textContent=connected?(videoActive?'Video connected':'Voice connected'):'Connecting…';
+ $('lockSub').textContent=held?'Call on hold':connected?'Call in progress':'Reconnecting…';
+ const showRemoteVideo=videoActive&&remoteCamOn;
+ $('remoteVideo').style.visibility=showRemoteVideo?'visible':'hidden';
+ if(!showRemoteVideo)$('remoteVideo').pause();
  $('remotePlaceholder').classList.toggle('hidden',showRemoteVideo);
- $('remotePlaceholderText').textContent=videoActive?'Video call':'Voice call';
+ $('remotePlaceholderText').textContent=videoActive?'Camera off on other side':'Voice call';
  if(session){session.videoActive=videoActive;saveSession();}
 }
 function setSrc(el,stream){if(el.srcObject!==stream)el.srcObject=stream;}
@@ -348,9 +375,9 @@ function refreshRemoteVideo(){
  setSrc(v,remoteStream);
  setSrc(remoteAudio,remoteStream);
  remoteAudio.volume=speakerOn?.65:.4;
- if(v.paused)v.play().catch(()=>{});
- if(remoteAudio.paused)remoteAudio.play().catch(()=>{});
  updateCallControls();
+ if(videoActive&&remoteCamOn&&v.paused)v.play().catch(()=>{});
+ if(!held&&remoteAudio.paused)remoteAudio.play().catch(()=>{});
 }
 function attachPeerHandlers(peerId){
  if(!room||!peerId)return;
@@ -365,7 +392,6 @@ function attachPeerHandlers(peerId){
    if(!remoteStream.getTracks().includes(t))remoteStream.addTrack(t);
    t.onunmute=()=>refreshRemoteVideo();
   }
-  if(e.track.kind==='video'&&!audioOnlyMode)videoActive=true;
   refreshRemoteVideo();
  });
 }
@@ -383,7 +409,7 @@ function syncRemoteTracksFromPc(){
    t.onunmute=()=>refreshRemoteVideo();
   }
  }
- if(changed||(videoActive&&remoteStream.getVideoTracks().length&&$('remoteVideo').paused))refreshRemoteVideo();
+ if(changed||(videoActive&&remoteCamOn&&$('remoteVideo').paused))refreshRemoteVideo();
 }
 function sendStreamTo(peerId){
  if(!room||!localStream||!peerId||streamSentTo.has(peerId))return;
@@ -398,7 +424,7 @@ function signalLoop(){
  try{peerIds=Object.keys(room.getPeers());}catch(e){}
  for(const peerId of peerIds){
   attachPeerHandlers(peerId);
-  try{sendHello({deviceId:myDeviceId,role:isHost?'host':'guest'},peerId);}catch(e){}
+  try{sendHello({deviceId:myDeviceId,role:isHost?'host':'guest',video:!audioOnlyMode,camOn,held},peerId);}catch(e){}
   if(!isHost&&!granted){try{sendClaim({deviceId:myDeviceId,role:'guest'},peerId);}catch(e){}}
   if(isHost&&allowedPeerId===peerId){try{sendGrant({deviceId:myDeviceId,role:'host'},peerId);}catch(e){}}
  }
@@ -412,7 +438,7 @@ function startSignalLoop(){
  clearInterval(remoteWatchId);
  remoteWatchId=setInterval(syncRemoteTracksFromPc,1000);
 }
-async function tuneSenders(){
+async function setVideoBitrate(bitrate){
  if(!room||!allowedPeerId)return;
  const pc=room.getPeers()[allowedPeerId];if(!pc)return;
  for(const sender of pc.getSenders()){
@@ -420,11 +446,17 @@ async function tuneSenders(){
   try{
    const p=sender.getParameters();if(!p.encodings||!p.encodings.length)p.encodings=[{}];
    if(sender.track.kind==='audio'){p.encodings[0].maxBitrate=64000;p.encodings[0].priority='high';}
-   if(sender.track.kind==='video'){p.encodings[0].maxBitrate=1200000;p.encodings[0].maxFramerate=30;p.degradationPreference='balanced';}
+   if(sender.track.kind==='video'){
+    p.encodings[0].maxBitrate=bitrate;
+    p.encodings[0].maxFramerate=30;
+    p.encodings[0].scaleResolutionDownBy=bitrate<700000?2:bitrate<1500000?1.5:1;
+    p.degradationPreference='balanced';
+   }
    await sender.setParameters(p);
   }catch(e){}
  }
 }
+function tuneSenders(){return setVideoBitrate(2500000);}
 async function replaceTrack(kind,newTrack){
  if(!localStream)return;
  const old=localStream.getTracks().find(t=>t.kind===kind);
@@ -445,7 +477,8 @@ async function replaceTrack(kind,newTrack){
 }
 function updateTimer(){
  if(!callStartedAt)return;
- const e=Math.max(0,Math.floor((Date.now()-callStartedAt)/1000));
+ const end=held&&holdStartedAt?holdStartedAt:Date.now();
+ const e=Math.max(0,Math.floor((end-callStartedAt)/1000));
  const t=String(Math.floor(e/60)).padStart(2,'0')+':'+String(e%60).padStart(2,'0');
  $('callTimer').textContent=t;$('lockTimer').textContent=t;
 }
@@ -453,13 +486,25 @@ async function checkQuality(){
  if(!room||!allowedPeerId||!connected)return;
  try{
   const pc=room.getPeers()[allowedPeerId];if(!pc)return;
-  const stats=await pc.getStats();let rtt=null,loss=0,packets=0;
+  const stats=await pc.getStats();let rtt=null,loss=0,packets=0,available=null;
   stats.forEach(r=>{
-   if(r.type==='candidate-pair'&&r.state==='succeeded'&&r.currentRoundTripTime!=null)rtt=r.currentRoundTripTime*1000;
+   if(r.type==='candidate-pair'&&r.state==='succeeded'){
+    if(r.currentRoundTripTime!=null)rtt=r.currentRoundTripTime*1000;
+    if(r.availableOutgoingBitrate)available=r.availableOutgoingBitrate;
+   }
    if(r.type==='remote-inbound-rtp'&&r.kind==='audio'){loss+=Number(r.packetsLost||0);packets+=Number(r.packetsReceived||0)+Number(r.packetsLost||0);}
   });
   const lossPct=packets?loss/packets*100:0;
   $('qualityPill').textContent=rtt===null?'● Checking quality':(rtt<180&&lossPct<2)?'● Good quality':(rtt<350&&lossPct<5)?'● Fair quality':'● Weak network';
+  if(videoActive&&camOn){
+   let target=available?available*.85:2500000;
+   if(rtt!==null&&rtt>350)target=Math.min(target,800000);
+   else if(rtt!==null&&rtt>220)target=Math.min(target,1500000);
+   if(lossPct>5)target=Math.min(target,600000);
+   else if(lossPct>2)target=Math.min(target,1200000);
+   target=Math.max(300000,Math.min(4000000,target));
+   await setVideoBitrate(Math.round(target));
+  }
  }catch(e){}
 }
 function acceptRemoteStream(stream,peerId){
@@ -468,7 +513,6 @@ function acceptRemoteStream(stream,peerId){
   if(!remoteStream.getTracks().includes(t))remoteStream.addTrack(t);
   t.onunmute=()=>refreshRemoteVideo();
  }
- if(remoteStream.getVideoTracks().length&&!audioOnlyMode)videoActive=true;
  attachPeerHandlers(peerId);
  refreshRemoteVideo();
  if(!connected){
@@ -498,7 +542,7 @@ function maybeAcceptPending(peerId){
 }
 async function enterRoom(pin,host,resumeSession=null){
  roomPin=pin;isHost=host;connected=false;allowedPeerId=null;streamSentTo.clear();remoteStream=null;handledPcs=new WeakSet();
- peerDevices.clear();peerRoles.clear();pendingStreams.clear();
+ peerDevices.clear();peerRoles.clear();pendingStreams.clear();remoteCamOn=false;
  lockedDeviceId=resumeSession?.lockedDeviceId||null;
  everConnected=!!resumeSession?.used;
  granted=host?true:!!resumeSession?.granted||!!resumeSession?.used;
@@ -517,6 +561,7 @@ async function enterRoom(pin,host,resumeSession=null){
  const grant=room.makeAction('grant');sendGrant=grant[0];
  const reject=room.makeAction('reject');sendReject=reject[0];
  const modeAction=room.makeAction('mode');sendMode=modeAction[0];
+ const holdAction=room.makeAction('hold');sendHold=holdAction[0];
 
  bye[1]((data,peerId)=>{
   const deviceId=peerDevices.get(peerId);
@@ -526,6 +571,11 @@ async function enterRoom(pin,host,resumeSession=null){
   if(!data?.deviceId)return;
   peerDevices.set(peerId,data.deviceId);
   if(data.role)peerRoles.set(peerId,data.role);
+  if(peerId===allowedPeerId){
+   const nextRemoteCam=!!data.video&&!!data.camOn;
+   if(nextRemoteCam!==remoteCamOn){remoteCamOn=nextRemoteCam;refreshRemoteVideo();}
+   if(data.video&&audioOnlyMode){audioOnlyMode=false;videoActive=true;updateLocalPreview();}
+  }
   if(lockedDeviceId&&data.deviceId===lockedDeviceId&&(isHost||granted)&&(!allowedPeerId||peerId===allowedPeerId)){
    allowedPeerId=peerId;sendStreamTo(peerId);maybeAcceptPending(peerId);
   }else if(peerId===allowedPeerId)maybeAcceptPending(peerId);
@@ -557,15 +607,21 @@ async function enterRoom(pin,host,resumeSession=null){
   if(peerId!==allowedPeerId)return;
   if(data?.video){
    if(audioOnlyMode||!videoActive)$('callHint').textContent='Video call started.';
-   audioOnlyMode=false;videoActive=true;
+   audioOnlyMode=false;videoActive=true;remoteCamOn=!!data.camOn;
    syncRemoteTracksFromPc();refreshRemoteVideo();
   }else{
-   audioOnlyMode=true;videoActive=false;
+   audioOnlyMode=true;videoActive=false;remoteCamOn=false;
    if(camOn){camOn=false;replaceTrack('video',makeDummyVideoTrack()).catch(()=>{});}
    if(document.fullscreenElement)exitFullscreen();
+   $('remoteVideo').pause();
    $('callHint').textContent='Audio call.';
   }
   updateLocalPreview();
+ });
+ holdAction[1]((data,peerId)=>{
+  if(peerId!==allowedPeerId)return;
+  setHeld(!!data?.held,false);
+  $('callHint').textContent=held?'Other side put the call on hold. Timer paused.':'Call resumed.';
  });
  room.onPeerJoin(peerId=>{
   if(closing)return;
@@ -581,7 +637,7 @@ async function enterRoom(pin,host,resumeSession=null){
  room.onPeerLeave(peerId=>{
   streamSentTo.delete(peerId);pendingStreams.delete(peerId);
   if(closing||peerId!==allowedPeerId)return;
-  allowedPeerId=null;connected=false;
+  allowedPeerId=null;connected=false;remoteCamOn=false;
   if(everConnected){
    showScreen($('callScreen'));
    $('liveBadge').textContent='Reconnecting…';
@@ -655,7 +711,9 @@ function cleanup(clearSaved=true){
 }
 function finishCall(message,clearSaved=true){
  if(closing)return;closing=true;cleanup(clearSaved);
- muted=false;camOn=false;speakerOn=false;videoActive=false;audioOnlyMode=true;roomPin='';lockedDeviceId=null;
+ muted=false;camOn=false;remoteCamOn=false;speakerOn=false;videoActive=false;audioOnlyMode=true;roomPin='';lockedDeviceId=null;
+ held=false;holdStartedAt=0;
+ $('holdBtn').classList.remove('active');$('holdIcon').textContent='⏸';$('holdLabel').textContent='Hold';
  $('muteBtn').classList.remove('active');$('muteLabel').textContent='Mute';
  $('speakerBtn').classList.remove('active');$('speakerLabel').textContent='Speaker';
  $('callTimer').textContent='00:00';$('lockTimer').textContent='00:00';
@@ -685,6 +743,7 @@ async function copyPin(){
  catch(e){window.prompt('Copy your 4-digit PIN:',roomPin);}
 }
 async function turnCameraOn(){
+ if(held)setHeld(false);
  const existing=localStream?.getVideoTracks()[0];
  if(existing&&!existing._dummy&&existing.readyState==='live'){
   camOn=true;existing.enabled=true;
@@ -744,10 +803,13 @@ async function flipCamera(){
  }
 }
 async function switchToAudio(){
- audioOnlyMode=true;videoActive=false;
+ audioOnlyMode=true;videoActive=false;remoteCamOn=false;
+ $('remoteVideo').pause();
+ $('remoteVideo').style.visibility='hidden';
+ updateCallControls();
  if(camOn){camOn=false;await replaceTrack('video',makeDummyVideoTrack()).catch(()=>{});}
  if(document.fullscreenElement)exitFullscreen();
- try{sendMode&&allowedPeerId&&sendMode({video:false},allowedPeerId);}catch(e){}
+ try{sendMode&&allowedPeerId&&sendMode({video:false,camOn:false},allowedPeerId);}catch(e){}
  $('callHint').textContent='Audio call.';
  updateLocalPreview();updateCallControls();
 }
@@ -794,6 +856,7 @@ function toggleMute(){
 }
 $('muteBtn').onclick=toggleMute;
 $('fsMuteBtn').onclick=toggleMute;
+$('holdBtn').onclick=()=>{if(connected&&!videoActive)setHeld(!held);};
 $('switchVideoBtn').onclick=async()=>{
  try{await turnCameraOn();$('callHint').textContent='Video call started. Front camera is on.';}
  catch(e){$('callHint').textContent='Camera permission denied or camera unavailable.';}
