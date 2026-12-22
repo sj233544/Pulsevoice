@@ -10,7 +10,7 @@
 <link rel="modulepreload" href="https://esm.run/trystero@0.21.5/nostr">
 <style>
 :root{color-scheme:dark;--bg:#0c0e10;--muted:#9ba3ad;--text:#f4f6f8;--teal:#21c7b7;--shadow:0 22px 60px #0008}
-*{box-sizing:border-box}html,body{min-height:100%;margin:0}body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -20%,#30363d 0,#15191d 36%,var(--bg) 72%);color:var(--text);display:flex;justify-content:center;padding:28px 16px 40px}button,input,select{font:inherit}button{border:0;cursor:pointer}button:active{transform:scale(.98)}button:disabled{opacity:.42;cursor:not-allowed}.app{width:min(100%,520px)}.topbar{display:flex;align-items:center;justify-content:space-between;margin:0 2px 24px}.brand{display:flex;gap:11px;align-items:center;font-size:22px;font-weight:800;letter-spacing:-.7px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#27d5c2,#147f79);display:grid;place-items:center}.brand-mark svg{width:23px}.brand em{font-style:normal;color:var(--teal)}.state-pill{font-size:11px;color:#b8c1c9;border:1px solid #3a4149;background:#1a1e23;border-radius:30px;padding:8px 11px}.state-pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#39d6a2;margin-right:6px}.card{background:linear-gradient(155deg,#202429,#15181c 72%);border:1px solid #343a41;border-radius:24px;padding:24px;box-shadow:var(--shadow)}.intro{text-align:center;margin-bottom:19px}.intro h1{font-size:25px;letter-spacing:-.7px;margin:0 0 7px}.intro p{font-size:13px;color:var(--muted);line-height:1.55;margin:0}.status{margin:0 0 18px;padding:11px 13px;border-radius:13px;background:#20272a;border:1px solid #364347;color:#c4d4d1;font-size:12px;line-height:1.45;text-align:center}.status.good{background:#142724;border-color:#24594f;color:#9ee9d9}.status.warn{background:#30251a;border-color:#66502f;color:#f0d19b}.status.bad{background:#301d21;border-color:#63353b;color:#ffc0c5}.hero-icon{width:94px;height:94px;border-radius:28px;margin:3px auto 19px;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#3b5557,#20292d 65%);border:1px solid #3a5556}.hero-icon svg{width:42px;height:42px;color:#54d9ca}.section-label{font-size:11px;font-weight:800;letter-spacing:1.6px;color:#9aa4ad;text-transform:uppercase;margin:0 0 12px}.primary,.secondary,.danger,.share-btn{width:100%;border-radius:14px;padding:15px 16px;font-size:14px;font-weight:750}.primary{background:linear-gradient(135deg,#27cbbb,#138e85);color:#071c1b}.secondary{background:#292e34;color:#e8edf1;border:1px solid #424a53}.danger{background:linear-gradient(135deg,#ef626b,#c93848);color:#fff}.share-btn{background:linear-gradient(135deg,#3c83dd,#2359b5);color:#fff}.divider{height:1px;background:#333940;margin:22px 0}.pin-row{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.pin-input{width:100%;height:60px;text-align:center;font-size:25px;font-weight:800;color:#fff;background:#101316;border:1px solid #444c55;border-radius:13px;outline:none}.pin-input:focus{border-color:var(--teal)}.pin-display{display:flex;justify-content:center;gap:10px;margin:17px 0 21px}.pin-digit{width:58px;height:66px;display:grid;place-items:center;background:#101518;border:1px solid #397a78;border-radius:13px;font-size:31px;font-weight:850}.button-stack{display:grid;gap:10px}.small-note{font-size:11px;color:#89939d;text-align:center;line-height:1.5;margin:15px 0 0}.hidden{display:none!important}.video-stage{position:relative;overflow:hidden;border-radius:20px;background:#090b0d;border:1px solid #343a41;aspect-ratio:4/3;margin-bottom:14px}.video-stage>video{width:100%;height:100%;object-fit:cover;display:block;background:#090b0d}.video-stage.split>video{position:absolute;left:0;top:0;width:50%;height:100%;object-fit:cover}.video-stage.split .local-video{left:50%;right:auto;top:0;bottom:auto;width:50%;height:100%;max-width:none;min-width:0;aspect-ratio:auto;border:0;border-left:1px solid #ffffff33;border-radius:0}.video-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#9ba3ad;padding:20px}.video-placeholder svg{width:52px;height:52px;color:#43d9c9;margin:0 auto 10px}.local-video{position:absolute;right:10px;bottom:10px;width:26%;max-width:126px;min-width:82px;aspect-ratio:4/3;object-fit:cover;border-radius:13px;border:1px solid #ffffff55;background:#111;z-index:2}.quality-pill{position:absolute;left:12px;top:12px;z-index:3;background:#000a;border:1px solid #ffffff33;border-radius:30px;padding:7px 10px;font-size:11px}.fs-btn{position:absolute;right:12px;top:12px;z-index:4;background:#000a;color:#fff;border:1px solid #ffffff44;border-radius:30px;padding:8px 11px;font-size:11px;font-weight:700}.fs-controls{display:none;position:absolute;left:0;right:0;bottom:112px;z-index:5;justify-content:center;gap:18px}.fs-controls button{width:64px;height:64px;border-radius:50%;font-size:25px;background:#ffffff22;color:#fff;border:1px solid #ffffff55;backdrop-filter:blur(8px)}.fs-controls .fs-end{background:linear-gradient(145deg,#f15e67,#c92f43)}.video-stage:fullscreen{width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;background:#000}.video-stage:fullscreen>video,.video-stage.split:fullscreen>video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain}.video-stage:fullscreen .local-video,.video-stage.split:fullscreen .local-video{left:16px;right:auto;top:34px;bottom:auto;width:36%;height:auto;max-width:255px;min-width:144px;aspect-ratio:4/3;border:1px solid #ffffff55;border-radius:13px}.video-stage:fullscreen .quality-pill{display:none}.video-stage:fullscreen .fs-controls{display:flex}.video-stage:fullscreen .fs-btn{top:34px;right:16px}.call-top{text-align:center;margin-bottom:14px}.live-badge{display:inline-flex;gap:7px;border:1px solid #28564f;background:#132724;color:#9be7d9;border-radius:30px;padding:7px 11px;font-size:11px}.timer{font-size:38px;font-weight:750;text-align:center;font-variant-numeric:tabular-nums}.call-meta{text-align:center;color:#aeb7bf;font-size:12px;margin:7px 0 18px}.call-meta strong{color:#6ce0ce}.controls{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:14px 10px;margin:0 auto 22px;max-width:430px}.control{width:76px;display:grid;justify-items:center;gap:8px;background:transparent;color:#c7cdd3;font-size:11px;line-height:1.25;text-align:center}.control-icon{width:58px;height:58px;border:1px solid #48515a;background:linear-gradient(145deg,#2b3036,#191d21);border-radius:50%;display:grid;place-items:center;font-size:23px}.control.active .control-icon{border-color:#28b7a9;color:#5ce0d1;background:#15302e}.hangup{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;margin:auto;background:linear-gradient(145deg,#f15e67,#c92f43);font-size:28px}.footer{text-align:center;color:#707b85;font-size:10px;line-height:1.6;margin:18px 8px 0}.modal-backdrop{position:fixed;inset:0;background:#000a;backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px;z-index:20}.modal{width:min(100%,380px);background:linear-gradient(145deg,#252a30,#171a1e);border:1px solid #4a515a;border-radius:22px;padding:25px}.modal h2{font-size:21px;margin:0 0 9px;text-align:center}.modal p{color:#aeb6bf;font-size:13px;line-height:1.5}.modal label{display:block;font-size:12px;color:#aeb7bf;margin:14px 0 7px}.modal select{width:100%;padding:12px;border-radius:12px;background:#101316;color:#fff;border:1px solid #444c55}
+*{box-sizing:border-box}html,body{min-height:100%;margin:0}body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -20%,#30363d 0,#15191d 36%,var(--bg) 72%);color:var(--text);display:flex;justify-content:center;padding:28px 16px 40px}button,input,select{font:inherit}button{border:0;cursor:pointer}button:active{transform:scale(.98)}button:disabled{opacity:.42;cursor:not-allowed}.app{width:min(100%,520px)}.topbar{display:flex;align-items:center;justify-content:space-between;margin:0 2px 24px}.brand{display:flex;gap:11px;align-items:center;font-size:22px;font-weight:800;letter-spacing:-.7px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#27d5c2,#147f79);display:grid;place-items:center}.brand-mark svg{width:23px}.brand em{font-style:normal;color:var(--teal)}.state-pill{font-size:11px;color:#b8c1c9;border:1px solid #3a4149;background:#1a1e23;border-radius:30px;padding:8px 11px}.state-pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#39d6a2;margin-right:6px}.card{background:linear-gradient(155deg,#202429,#15181c 72%);border:1px solid #343a41;border-radius:24px;padding:24px;box-shadow:var(--shadow)}.intro{text-align:center;margin-bottom:19px}.intro h1{font-size:25px;letter-spacing:-.7px;margin:0 0 7px}.intro p{font-size:13px;color:var(--muted);line-height:1.55;margin:0}.status{margin:0 0 18px;padding:11px 13px;border-radius:13px;background:#20272a;border:1px solid #364347;color:#c4d4d1;font-size:12px;line-height:1.45;text-align:center}.status.good{background:#142724;border-color:#24594f;color:#9ee9d9}.status.warn{background:#30251a;border-color:#66502f;color:#f0d19b}.status.bad{background:#301d21;border-color:#63353b;color:#ffc0c5}.hero-icon{width:94px;height:94px;border-radius:28px;margin:3px auto 19px;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#3b5557,#20292d 65%);border:1px solid #3a5556}.hero-icon svg{width:42px;height:42px;color:#54d9ca}.section-label{font-size:11px;font-weight:800;letter-spacing:1.6px;color:#9aa4ad;text-transform:uppercase;margin:0 0 12px}.primary,.secondary,.danger,.share-btn{width:100%;border-radius:14px;padding:15px 16px;font-size:14px;font-weight:750}.primary{background:linear-gradient(135deg,#27cbbb,#138e85);color:#071c1b}.secondary{background:#292e34;color:#e8edf1;border:1px solid #424a53}.danger{background:linear-gradient(135deg,#ef626b,#c93848);color:#fff}.share-btn{background:linear-gradient(135deg,#3c83dd,#2359b5);color:#fff}.divider{height:1px;background:#333940;margin:22px 0}.pin-row{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.pin-input{width:100%;height:60px;text-align:center;font-size:25px;font-weight:800;color:#fff;background:#101316;border:1px solid #444c55;border-radius:13px;outline:none}.pin-input:focus{border-color:var(--teal)}.pin-display{display:flex;justify-content:center;gap:10px;margin:17px 0 21px}.pin-digit{width:58px;height:66px;display:grid;place-items:center;background:#101518;border:1px solid #397a78;border-radius:13px;font-size:31px;font-weight:850}.button-stack{display:grid;gap:10px}.small-note{font-size:11px;color:#89939d;text-align:center;line-height:1.5;margin:15px 0 0}.hidden{display:none!important}.video-stage{position:relative;overflow:hidden;border-radius:20px;background:#090b0d;border:1px solid #343a41;aspect-ratio:4/3;margin-bottom:14px}.video-stage>video{width:100%;height:100%;object-fit:cover;display:block;background:#090b0d}.video-stage.split>video{position:absolute;left:0;top:0;width:50%;height:100%;object-fit:cover}.video-stage.split .local-video{left:50%;right:auto;top:0;bottom:auto;width:50%;height:100%;max-width:none;min-width:0;aspect-ratio:auto;border:0;border-left:1px solid #ffffff33;border-radius:0}.video-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#9ba3ad;padding:20px}.video-placeholder svg{width:52px;height:52px;color:#43d9c9;margin:0 auto 10px}.local-video{position:absolute;right:10px;bottom:10px;width:26%;max-width:126px;min-width:82px;aspect-ratio:4/3;object-fit:cover;border-radius:13px;border:1px solid #ffffff55;background:#111;z-index:2}.quality-pill{position:absolute;left:12px;top:12px;z-index:3;background:#000a;border:1px solid #ffffff33;border-radius:30px;padding:7px 10px;font-size:11px}.fs-btn{position:absolute;right:12px;top:12px;z-index:4;background:#000a;color:#fff;border:1px solid #ffffff44;border-radius:30px;padding:8px 11px;font-size:11px;font-weight:700}.fs-controls{display:none;position:absolute;left:0;right:0;bottom:112px;z-index:5;justify-content:center;gap:18px}.fs-controls button{width:64px;height:64px;border-radius:50%;font-size:25px;background:#ffffff22;color:#fff;border:1px solid #ffffff55;backdrop-filter:blur(8px)}.fs-controls .fs-end{background:linear-gradient(145deg,#f15e67,#c92f43)}.video-stage:fullscreen{width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;background:#000}.video-stage:fullscreen>video,.video-stage.split:fullscreen>video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain}.video-stage:fullscreen .local-video,.video-stage.split:fullscreen .local-video{left:16px;right:auto;top:54px;bottom:auto;width:44%;height:auto;max-width:312px;min-width:176px;aspect-ratio:4/3;border:1px solid #ffffff55;border-radius:13px}.video-stage:fullscreen .quality-pill{display:none}.video-stage:fullscreen .fs-controls{display:flex}.video-stage:fullscreen .fs-btn{top:34px;right:16px}.call-top{text-align:center;margin-bottom:14px}.live-badge{display:inline-flex;gap:7px;border:1px solid #28564f;background:#132724;color:#9be7d9;border-radius:30px;padding:7px 11px;font-size:11px}.timer{font-size:38px;font-weight:750;text-align:center;font-variant-numeric:tabular-nums}.call-meta{text-align:center;color:#aeb7bf;font-size:12px;margin:7px 0 18px}.call-meta strong{color:#6ce0ce}.controls{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:14px 10px;margin:0 auto 22px;max-width:430px}.control{width:76px;display:grid;justify-items:center;gap:8px;background:transparent;color:#c7cdd3;font-size:11px;line-height:1.25;text-align:center}.control-icon{width:58px;height:58px;border:1px solid #48515a;background:linear-gradient(145deg,#2b3036,#191d21);border-radius:50%;display:grid;place-items:center;font-size:23px}.control.active .control-icon{border-color:#28b7a9;color:#5ce0d1;background:#15302e}.hangup{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;margin:auto;background:linear-gradient(145deg,#f15e67,#c92f43);font-size:28px}.footer{text-align:center;color:#707b85;font-size:10px;line-height:1.6;margin:18px 8px 0}.modal-backdrop{position:fixed;inset:0;background:#000a;backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px;z-index:20}.modal{width:min(100%,380px);background:linear-gradient(145deg,#252a30,#171a1e);border:1px solid #4a515a;border-radius:22px;padding:25px}.modal h2{font-size:21px;margin:0 0 9px;text-align:center}.modal p{color:#aeb6bf;font-size:13px;line-height:1.5}.modal label{display:block;font-size:12px;color:#aeb7bf;margin:14px 0 7px}.modal select{width:100%;padding:12px;border-radius:12px;background:#101316;color:#fff;border:1px solid #444c55}
 .lock-screen{position:fixed;inset:0;z-index:30;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(56px,calc(env(safe-area-inset-top) + 40px)) 20px max(118px,calc(env(safe-area-inset-bottom) + 96px));user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
 .lock-info{text-align:center;margin-top:10vh;color:#7d8590}.lock-ico{width:30px;height:30px;color:#c9d1d9;opacity:.8}.lock-timer{font-size:58px;font-weight:300;letter-spacing:-1px;color:#e6edf3;font-variant-numeric:tabular-nums;margin-top:10px}.lock-sub{font-size:15px;margin-top:2px}.lock-fs{margin-top:22px;font-size:13px;color:#6e7681}.unlock-track{position:relative;width:min(100%,360px);height:74px;border-radius:40px;background:linear-gradient(180deg,#2b2e34,#1a1c21);border:1px solid #3b3f46;box-shadow:inset 0 1px 0 #ffffff14;overflow:hidden;touch-action:none}.unlock-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:64px;pointer-events:none}.unlock-label span{font-size:25px;font-weight:400;letter-spacing:.2px;color:transparent;background:linear-gradient(100deg,#5c626a 35%,#ffffff 50%,#5c626a 65%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:shimmer 2.4s linear infinite}@keyframes shimmer{0%{background-position:100% 0}100%{background-position:0% 0}}.unlock-knob{position:absolute;left:6px;top:6px;width:60px;height:60px;border-radius:50%;background:linear-gradient(180deg,#ffffff,#d8dce1);color:#1a1c21;display:grid;place-items:center;touch-action:none;cursor:grab;box-shadow:0 2px 10px #000a}.unlock-knob svg{width:26px;height:26px}@media (prefers-reduced-motion:reduce){.unlock-label span{animation:none;background:none;color:#c9ced6}}
 @media(max-width:390px){body{padding:17px 12px 28px}.card{padding:19px}.pin-digit{width:52px;height:60px}.timer{font-size:34px}.control{width:68px}.controls{gap:12px 6px}.unlock-label span{font-size:22px}.local-video{width:27%;min-width:76px}}
@@ -73,18 +73,19 @@
 <video id="localVideo" class="local-video hidden" autoplay muted playsinline></video>
 <div class="fs-controls">
 <button id="fsMuteBtn" type="button" aria-label="Mute">🎤</button>
+<button id="fsFlipBtn" type="button" aria-label="Flip Camera">🔃</button>
 <button id="fsEndBtn" class="fs-end" type="button" aria-label="End call">📞</button>
 </div>
 </div>
-<button id="switchVideoBtn" class="primary hidden">🎥 Switch to Video Call</button>
+<button id="switchVideoBtn" class="primary hidden">📷 Switch to Video Call</button>
 <button id="switchAudioBtn" class="primary hidden">🎙 Switch to Audio Call</button>
 <div style="height:12px"></div>
 <div class="timer" id="callTimer">00:00</div>
 <div class="call-meta">Room PIN: <strong id="callPin">----</strong> • <strong id="callKind">Voice</strong></div>
 <div class="controls">
 <button id="muteBtn" class="control"><span class="control-icon">🎤</span><span id="muteLabel">Mute</span></button>
-<button id="camBtn" class="control hidden"><span class="control-icon">🎥</span><span id="camLabel">Camera</span></button>
-<button id="flipBtn" class="control hidden"><span class="control-icon">🔄</span><span>Flip Camera</span></button>
+<button id="camBtn" class="control hidden"><span class="control-icon">📷</span><span id="camLabel">Camera</span></button>
+<button id="flipBtn" class="control hidden"><span class="control-icon">🔃</span><span>Flip Camera</span></button>
 <button id="speakerBtn" class="control"><span class="control-icon">🔊</span><span id="speakerLabel">Speaker</span></button>
 <button id="callSettingsBtn" class="control"><span class="control-icon">⚙</span><span>Settings</span></button>
 <button id="lockBtn" class="control"><span class="control-icon">🔒</span><span>OLED Lock</span></button>
@@ -157,7 +158,7 @@ try{myDeviceId=localStorage.getItem(DEVICE_KEY)||'';}catch(e){}
 if(!myDeviceId){myDeviceId=crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now();try{localStorage.setItem(DEVICE_KEY,myDeviceId);}catch(e){}}
 
 let mode='voice',room=null,localStream=null,remoteStream=null,roomPin='',isHost=false,allowedPeerId=null;
-let muted=false,camOn=false,speakerOn=false,facingMode='user',videoActive=false,audioOnlyMode=true;
+let muted=false,camOn=false,speakerOn=false,facingMode='user',videoActive=false,audioOnlyMode=true,flipping=false;
 let callStartedAt=0,timerId=null,joinTimeout=null,qualityId=null,wakeLock=null,leaveTimer=null,signalTimer=null;
 let connected=false,everConnected=false,closing=false,streamSentTo=new Set(),granted=false,locked=false;
 let sendBye=null,sendHello=null,sendClaim=null,sendGrant=null,sendReject=null,sendMode=null;
@@ -217,10 +218,35 @@ function audioConstraints(deviceId){
  if(deviceId)a.deviceId={exact:deviceId};
  return a;
 }
-function videoConstraints(deviceId){
+function videoConstraints(deviceId,exactFacing=false){
  const v={width:{ideal:640},height:{ideal:480},frameRate:{ideal:24,max:30}};
- if(deviceId)v.deviceId={exact:deviceId};else v.facingMode={ideal:facingMode};
+ if(deviceId)v.deviceId={exact:deviceId};
+ else v.facingMode=exactFacing?{exact:facingMode}:{ideal:facingMode};
  return v;
+}
+async function getCameraStream(targetFacing){
+ const oldFacing=facingMode;
+ facingMode=targetFacing;
+ const currentId=localStream?.getVideoTracks()[0]?.getSettings?.().deviceId||'';
+ try{
+  const s=await navigator.mediaDevices.getUserMedia({audio:false,video:videoConstraints('',true)});
+  const id=s.getVideoTracks()[0]?.getSettings?.().deviceId||'';
+  if(!currentId||id!==currentId)return s;
+  s.getTracks().forEach(t=>t.stop());
+ }catch(e){}
+ try{
+  const cams=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput'&&d.deviceId);
+  const wantBack=targetFacing==='environment';
+  const byLabel=cams.find(d=>d.deviceId!==currentId&&(wantBack?/back|rear|environment|world/i.test(d.label):/front|user|face|selfie/i.test(d.label)));
+  const other=cams.find(d=>d.deviceId!==currentId);
+  const pick=byLabel||other;
+  if(pick){
+   selectedCamId=pick.deviceId;
+   return await navigator.mediaDevices.getUserMedia({audio:false,video:videoConstraints(pick.deviceId)});
+  }
+ }catch(e){}
+ facingMode=oldFacing;
+ throw new Error('Other camera not available.');
 }
 async function preferHeadsetMic(stream){
  if(selectedMicId)return stream;
@@ -334,19 +360,19 @@ async function tuneSenders(){
 async function replaceTrack(kind,newTrack){
  if(!localStream)return;
  const old=localStream.getTracks().find(t=>t.kind===kind);
+ if(room&&allowedPeerId){
+  const pc=room.getPeers()[allowedPeerId];
+  const sender=pc?.getSenders().find(s=>s.track&&s.track.kind===kind);
+  if(sender)await sender.replaceTrack(newTrack);
+  else{try{room.addTrack(newTrack,localStream,allowedPeerId);}catch(e){}}
+ }
  if(old){localStream.removeTrack(old);old.stop();}
  localStream.addTrack(newTrack);
  if(kind==='audio'){
   applyMicEnabled();
   try{await newTrack.applyConstraints({echoCancellation:true,noiseSuppression:true,autoGainControl:true});}catch(e){}
  }
- if(room&&allowedPeerId){
-  const pc=room.getPeers()[allowedPeerId];
-  const sender=pc?.getSenders().find(s=>s.track&&s.track.kind===kind);
-  if(sender)await sender.replaceTrack(newTrack);
-  else{try{room.addTrack(newTrack,localStream,allowedPeerId);}catch(e){}}
-  tuneSenders();
- }
+ tuneSenders();
  updateLocalPreview();
 }
 function updateTimer(){
@@ -606,13 +632,33 @@ async function turnCameraOn(){
  if(localStream&&localStream.getVideoTracks().length){
   camOn=true;localStream.getVideoTracks().forEach(t=>t.enabled=true);
  }else if(localStream){
-  facingMode='user';
-  const s=await navigator.mediaDevices.getUserMedia({audio:false,video:videoConstraints(selectedCamId)});
+  facingMode='user';selectedCamId='';
+  const s=await getCameraStream('user');
   camOn=true;await replaceTrack('video',s.getVideoTracks()[0]);
  }
  videoActive=true;
  try{sendMode&&allowedPeerId&&sendMode({video:true},allowedPeerId);}catch(e){}
  updateLocalPreview();
+}
+async function flipCamera(){
+ if(flipping||!localStream)return;
+ flipping=true;$('flipBtn').disabled=true;$('fsFlipBtn').disabled=true;
+ const target=facingMode==='user'?'environment':'user';
+ try{
+  audioOnlyMode=false;
+  const s=await getCameraStream(target);
+  const track=s.getVideoTracks()[0];
+  camOn=true;videoActive=true;track.enabled=true;
+  try{track.contentHint='motion';}catch(e){}
+  await replaceTrack('video',track);
+  try{sendMode&&allowedPeerId&&sendMode({video:true},allowedPeerId);}catch(e){}
+  $('callHint').textContent=target==='user'?'Front camera':'Back camera';
+  updateLocalPreview();
+ }catch(e){
+  $('callHint').textContent='Could not flip camera on this device/browser.';
+ }finally{
+  flipping=false;$('flipBtn').disabled=false;$('fsFlipBtn').disabled=false;
+ }
 }
 function switchToAudio(){
  audioOnlyMode=true;videoActive=false;camOn=false;
@@ -676,15 +722,8 @@ $('camBtn').onclick=async()=>{
   else await turnCameraOn();
  }catch(e){$('callHint').textContent='Camera permission denied or camera unavailable.';}
 };
-$('flipBtn').onclick=async()=>{
- try{
-  facingMode=facingMode==='user'?'environment':'user';selectedCamId='';
-  const s=await navigator.mediaDevices.getUserMedia({audio:false,video:videoConstraints('')});
-  const track=s.getVideoTracks()[0];camOn=true;audioOnlyMode=false;track.enabled=true;
-  await replaceTrack('video',track);
-  $('callHint').textContent=facingMode==='user'?'Front camera':'Back camera';
- }catch(e){$('callHint').textContent='Could not flip camera on this device.';}
-};
+$('flipBtn').onclick=flipCamera;
+$('fsFlipBtn').onclick=flipCamera;
 $('speakerBtn').onclick=()=>{
  speakerOn=!speakerOn;
  remoteAudio.volume=speakerOn?.65:.4;
