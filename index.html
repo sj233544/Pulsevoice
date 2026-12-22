@@ -197,7 +197,7 @@ async function requestWake(){
   wakeLock.addEventListener('release',()=>{wakeLock=null;});
  }catch(e){wakeLock=null;}
 }
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&room){requestWake();refreshRemoteVideo(true);}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&room){requestWake();refreshRemoteVideo();}});
 
 function enterFullscreen(el=document.documentElement){
  if(el.requestFullscreen&&!document.fullscreenElement)return el.requestFullscreen({navigationUI:'hide'}).catch(()=>el.requestFullscreen().catch(()=>{}));
@@ -208,7 +208,7 @@ function syncFsHint(){$('lockFsHint').classList.toggle('hidden',!(locked&&fsSupp
 document.addEventListener('fullscreenchange',()=>{
  syncFsHint();
  $('fsBtn').textContent=document.fullscreenElement?'⛶ Exit Full Screen':'⛶ Full Screen';
- refreshRemoteVideo(true);
+ refreshRemoteVideo();
 });
 
 async function roomIdFromPin(pin){
@@ -218,7 +218,7 @@ async function roomIdFromPin(pin){
 const EXTERNAL=/bluetooth|headset|headphone|earphone|earbud|airpod|buds|wired|usb|hands.?free|hfp|sco|external/i;
 const BUILTIN=/built.?in|internal|phone|bottom|main|primary|microphone 1|mic 1/i;
 function audioConstraints(deviceId){
- const a={echoCancellation:{ideal:true},noiseSuppression:{ideal:true},autoGainControl:{ideal:true},channelCount:{ideal:1},sampleRate:{ideal:48000},latency:{ideal:0.02}};
+ const a={echoCancellation:{ideal:true},noiseSuppression:{ideal:true},autoGainControl:{ideal:true},channelCount:{ideal:1},sampleRate:{ideal:48000}};
  if(deviceId)a.deviceId={exact:deviceId};
  return a;
 }
@@ -227,6 +227,16 @@ function videoConstraints(deviceId,exactFacing=false){
  if(deviceId)v.deviceId={exact:deviceId};
  else v.facingMode=exactFacing?{exact:facingMode}:{ideal:facingMode};
  return v;
+}
+function makeDummyVideoTrack(){
+ const canvas=document.createElement('canvas');
+ canvas.width=640;canvas.height=480;
+ const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#111';ctx.fillRect(0,0,640,480);
+ const stream=canvas.captureStream(5);
+ const track=stream.getVideoTracks()[0];
+ track._dummy=true;
+ return track;
 }
 async function getCameraStream(targetFacing,previousDeviceId=''){
  const oldFacing=facingMode;
@@ -285,9 +295,10 @@ async function getLocalMedia(wantVideo){
   try{t.contentHint='speech';}catch(e){}
   try{await t.applyConstraints({echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1});}catch(e){}
  }
- camOn=stream.getVideoTracks().length>0;
- if(camOn){videoActive=true;audioOnlyMode=false;}
- stream.getVideoTracks().forEach(t=>{t.enabled=camOn;try{t.contentHint='motion';}catch(e){}});
+ const realVideo=stream.getVideoTracks()[0];
+ camOn=!!realVideo;
+ if(camOn){videoActive=true;audioOnlyMode=false;realVideo.enabled=true;try{realVideo.contentHint='motion';}catch(e){}}
+ else stream.addTrack(makeDummyVideoTrack());
  return stream;
 }
 function applyMicEnabled(){
@@ -302,7 +313,6 @@ function updateCallControls(){
  $('videoStage').classList.toggle('split',videoActive);
  $('localPlaceholder').classList.toggle('hidden',!(videoActive&&!camOn));
  $('fsCamBtn').classList.toggle('off',!camOn);
- // Use the explicit negotiated mode, not incidental track arrival, so controls remain stable.
  $('switchVideoBtn').classList.toggle('hidden',!connected||!audioOnlyMode);
  $('switchAudioBtn').classList.toggle('hidden',!connected||audioOnlyMode);
  $('camBtn').classList.toggle('hidden',!videoActive);
@@ -317,28 +327,29 @@ function updateCallControls(){
  $('remotePlaceholderText').textContent=videoActive?'Video call':'Voice call';
  if(session){session.videoActive=videoActive;saveSession();}
 }
+function setSrc(el,stream){if(el.srcObject!==stream)el.srcObject=stream;}
 function updateLocalPreview(){
- const hasVideo=localStream&&localStream.getVideoTracks().length>0&&camOn&&!audioOnlyMode;
- $('waitingVideo').srcObject=hasVideo?localStream:null;
+ const hasVideo=!!localStream&&camOn&&!audioOnlyMode&&localStream.getVideoTracks().some(t=>!t._dummy&&t.readyState==='live');
+ setSrc($('waitingVideo'),hasVideo?localStream:null);
  $('waitingVideo').classList.toggle('hidden',!hasVideo);
  $('waitingPlaceholder').classList.toggle('hidden',!!hasVideo);
- $('localVideo').srcObject=hasVideo?localStream:null;
+ setSrc($('localVideo'),hasVideo?localStream:null);
  $('localVideo').classList.toggle('hidden',!hasVideo);
  $('localVideo').muted=true;$('waitingVideo').muted=true;
- if(hasVideo)$('localVideo').play().catch(()=>{});
+ if(hasVideo&&$('localVideo').paused)$('localVideo').play().catch(()=>{});
  $('camBtn').classList.toggle('active',camOn);
  $('camLabel').textContent=camOn?'Cam On':'Camera';
  updateCallControls();
 }
-function refreshRemoteVideo(force=false){
+function refreshRemoteVideo(){
  if(!remoteStream)return;
  const v=$('remoteVideo');
  v.muted=true;v.playsInline=true;v.autoplay=true;
- if(force||v.srcObject!==remoteStream)v.srcObject=remoteStream;
- if(remoteAudio.srcObject!==remoteStream)remoteAudio.srcObject=remoteStream;
+ setSrc(v,remoteStream);
+ setSrc(remoteAudio,remoteStream);
  remoteAudio.volume=speakerOn?.65:.4;
- v.play().catch(()=>{});
- remoteAudio.play().catch(()=>{});
+ if(v.paused)v.play().catch(()=>{});
+ if(remoteAudio.paused)remoteAudio.play().catch(()=>{});
  updateCallControls();
 }
 function attachPeerHandlers(peerId){
@@ -352,13 +363,10 @@ function attachPeerHandlers(peerId){
   const tracks=e.streams&&e.streams[0]?e.streams[0].getTracks():[e.track];
   for(const t of tracks){
    if(!remoteStream.getTracks().includes(t))remoteStream.addTrack(t);
-   t.onunmute=()=>refreshRemoteVideo(true);
-   t.onended=()=>refreshRemoteVideo(true);
+   t.onunmute=()=>refreshRemoteVideo();
   }
   if(e.track.kind==='video'&&!audioOnlyMode)videoActive=true;
-  refreshRemoteVideo(true);
-  setTimeout(()=>refreshRemoteVideo(true),300);
-  setTimeout(()=>refreshRemoteVideo(true),1000);
+  refreshRemoteVideo();
  });
 }
 function syncRemoteTracksFromPc(){
@@ -372,11 +380,10 @@ function syncRemoteTracksFromPc(){
   const t=receiver.track;
   if(t&&t.readyState==='live'&&!remoteStream.getTracks().includes(t)){
    remoteStream.addTrack(t);changed=true;
-   t.onunmute=()=>refreshRemoteVideo(true);
+   t.onunmute=()=>refreshRemoteVideo();
   }
  }
- if(changed)refreshRemoteVideo(true);
- else if(videoActive&&remoteStream.getVideoTracks().length&&$('remoteVideo').paused)refreshRemoteVideo(true);
+ if(changed||(videoActive&&remoteStream.getVideoTracks().length&&$('remoteVideo').paused))refreshRemoteVideo();
 }
 function sendStreamTo(peerId){
  if(!room||!localStream||!peerId||streamSentTo.has(peerId))return;
@@ -394,7 +401,6 @@ function signalLoop(){
   try{sendHello({deviceId:myDeviceId,role:isHost?'host':'guest'},peerId);}catch(e){}
   if(!isHost&&!granted){try{sendClaim({deviceId:myDeviceId,role:'guest'},peerId);}catch(e){}}
   if(isHost&&allowedPeerId===peerId){try{sendGrant({deviceId:myDeviceId,role:'host'},peerId);}catch(e){}}
-  if(allowedPeerId===peerId&&videoActive&&!audioOnlyMode){try{sendMode({video:true,camOn},peerId);}catch(e){}}
  }
  if(allowedPeerId)sendStreamTo(allowedPeerId);
  syncRemoteTracksFromPc();
@@ -413,14 +419,8 @@ async function tuneSenders(){
   if(!sender.track)continue;
   try{
    const p=sender.getParameters();if(!p.encodings||!p.encodings.length)p.encodings=[{}];
-   if(sender.track.kind==='audio'){
-    p.encodings[0].maxBitrate=64000;p.encodings[0].priority='high';
-    try{p.encodings[0].networkPriority='high';}catch(_){}
-   }
-   if(sender.track.kind==='video'){
-    p.encodings[0].maxBitrate=1200000;p.encodings[0].maxFramerate=30;
-    p.degradationPreference='balanced';
-   }
+   if(sender.track.kind==='audio'){p.encodings[0].maxBitrate=64000;p.encodings[0].priority='high';}
+   if(sender.track.kind==='video'){p.encodings[0].maxBitrate=1200000;p.encodings[0].maxFramerate=30;p.degradationPreference='balanced';}
    await sender.setParameters(p);
   }catch(e){}
  }
@@ -456,26 +456,21 @@ async function checkQuality(){
   const stats=await pc.getStats();let rtt=null,loss=0,packets=0;
   stats.forEach(r=>{
    if(r.type==='candidate-pair'&&r.state==='succeeded'&&r.currentRoundTripTime!=null)rtt=r.currentRoundTripTime*1000;
-   if(r.type==='remote-inbound-rtp'&&r.kind==='audio'){
-    loss+=Number(r.packetsLost||0);packets+=Number(r.packetsReceived||0)+Number(r.packetsLost||0);
-   }
+   if(r.type==='remote-inbound-rtp'&&r.kind==='audio'){loss+=Number(r.packetsLost||0);packets+=Number(r.packetsReceived||0)+Number(r.packetsLost||0);}
   });
   const lossPct=packets?loss/packets*100:0;
-  $('qualityPill').textContent=rtt===null?'● Checking quality':
-   (rtt<180&&lossPct<2)?'● Good quality':
-   (rtt<350&&lossPct<5)?'● Fair quality':'● Weak network';
+  $('qualityPill').textContent=rtt===null?'● Checking quality':(rtt<180&&lossPct<2)?'● Good quality':(rtt<350&&lossPct<5)?'● Fair quality':'● Weak network';
  }catch(e){}
 }
 function acceptRemoteStream(stream,peerId){
  if(!remoteStream)remoteStream=new MediaStream();
  for(const t of stream.getTracks()){
   if(!remoteStream.getTracks().includes(t))remoteStream.addTrack(t);
-  t.onunmute=()=>refreshRemoteVideo(true);
+  t.onunmute=()=>refreshRemoteVideo();
  }
- const hasRemoteVideo=remoteStream.getVideoTracks().length>0;
- if(hasRemoteVideo&&!audioOnlyMode)videoActive=true;
+ if(remoteStream.getVideoTracks().length&&!audioOnlyMode)videoActive=true;
  attachPeerHandlers(peerId);
- refreshRemoteVideo(true);
+ refreshRemoteVideo();
  if(!connected){
   connected=true;everConnected=true;clearTimeout(joinTimeout);clearTimeout(leaveTimer);
   if(session){session.used=true;session.granted=true;session.lockedDeviceId=lockedDeviceId;session.videoActive=videoActive;saveSession();}
@@ -483,13 +478,11 @@ function acceptRemoteStream(stream,peerId){
   if(!callStartedAt)callStartedAt=Date.now();
   updateTimer();clearInterval(timerId);timerId=setInterval(updateTimer,1000);
   $('callHint').textContent='Connected. PIN is now expired for others. Use headphones for best quality.';
-  updateCallControls();
-  requestWake();
+  updateCallControls();requestWake();
   checkQuality();clearInterval(qualityId);qualityId=setInterval(checkQuality,2500);
   setTimeout(tuneSenders,800);
  }
- updateLocalPreview();
- refreshRemoteVideo(true);
+ updateLocalPreview();refreshRemoteVideo();
 }
 function maybeAcceptPending(peerId){
  const stream=pendingStreams.get(peerId);
@@ -534,37 +527,27 @@ async function enterRoom(pin,host,resumeSession=null){
   peerDevices.set(peerId,data.deviceId);
   if(data.role)peerRoles.set(peerId,data.role);
   if(lockedDeviceId&&data.deviceId===lockedDeviceId&&(isHost||granted)&&(!allowedPeerId||peerId===allowedPeerId)){
-   allowedPeerId=peerId;
-   sendStreamTo(peerId);
-   maybeAcceptPending(peerId);
-  }else if(peerId===allowedPeerId){
-   maybeAcceptPending(peerId);
-  }
+   allowedPeerId=peerId;sendStreamTo(peerId);maybeAcceptPending(peerId);
+  }else if(peerId===allowedPeerId)maybeAcceptPending(peerId);
  });
  claim[1]((data,peerId)=>{
   if(!isHost||!data?.deviceId)return;
   peerDevices.set(peerId,data.deviceId);peerRoles.set(peerId,'guest');
   if(!lockedDeviceId||lockedDeviceId===data.deviceId){
-   lockedDeviceId=data.deviceId;
-   allowedPeerId=peerId;
+   lockedDeviceId=data.deviceId;allowedPeerId=peerId;
    if(session){session.used=true;session.lockedDeviceId=lockedDeviceId;saveSession();}
    try{sendGrant({deviceId:myDeviceId,role:'host'},peerId);}catch(e){}
    status($('waitingStatus'),'PIN used by first caller. PIN expired for others. Connecting…','good');
-   sendStreamTo(peerId);
-   maybeAcceptPending(peerId);
-  }else{
-   try{sendReject({reason:'used',role:'host'},peerId);}catch(e){}
-  }
+   sendStreamTo(peerId);maybeAcceptPending(peerId);
+  }else{try{sendReject({reason:'used',role:'host'},peerId);}catch(e){}}
  });
  grant[1]((data,peerId)=>{
   if(isHost||data?.role!=='host')return;
-  granted=true;
-  allowedPeerId=peerId;
+  granted=true;allowedPeerId=peerId;
   if(data?.deviceId){lockedDeviceId=data.deviceId;peerDevices.set(peerId,data.deviceId);peerRoles.set(peerId,'host');}
   if(session){session.granted=true;session.used=true;session.lockedDeviceId=lockedDeviceId;saveSession();}
   $('callHint').textContent='PIN accepted. Connecting…';
-  sendStreamTo(peerId);
-  maybeAcceptPending(peerId);
+  sendStreamTo(peerId);maybeAcceptPending(peerId);
  });
  reject[1]((data,peerId)=>{
   if(isHost||granted||data?.role!=='host')return;
@@ -573,15 +556,12 @@ async function enterRoom(pin,host,resumeSession=null){
  modeAction[1]((data,peerId)=>{
   if(peerId!==allowedPeerId)return;
   if(data?.video){
+   if(audioOnlyMode||!videoActive)$('callHint').textContent='Video call started.';
    audioOnlyMode=false;videoActive=true;
-   $('callHint').textContent='Video call started.';
-   syncRemoteTracksFromPc();
-   refreshRemoteVideo(true);
-   setTimeout(()=>{syncRemoteTracksFromPc();refreshRemoteVideo(true);},500);
-   setTimeout(()=>{syncRemoteTracksFromPc();refreshRemoteVideo(true);},1500);
+   syncRemoteTracksFromPc();refreshRemoteVideo();
   }else{
-   audioOnlyMode=true;videoActive=false;camOn=false;
-   localStream?.getVideoTracks().forEach(t=>t.enabled=false);
+   audioOnlyMode=true;videoActive=false;
+   if(camOn){camOn=false;replaceTrack('video',makeDummyVideoTrack()).catch(()=>{});}
    if(document.fullscreenElement)exitFullscreen();
    $('callHint').textContent='Audio call.';
   }
@@ -589,16 +569,13 @@ async function enterRoom(pin,host,resumeSession=null){
  });
  room.onPeerJoin(peerId=>{
   if(closing)return;
-  attachPeerHandlers(peerId);
-  signalLoop();
+  attachPeerHandlers(peerId);signalLoop();
   if(isHost&&!connected&&!lockedDeviceId)status($('waitingStatus'),'Someone is entering PIN…','good');
   if(everConnected&&!connected)$('callHint').textContent='Reconnecting…';
  });
  room.onPeerStream((stream,peerId)=>{
   if(closing)return;
-  pendingStreams.set(peerId,stream);
-  signalLoop();
-  maybeAcceptPending(peerId);
+  pendingStreams.set(peerId,stream);signalLoop();maybeAcceptPending(peerId);
   setTimeout(()=>maybeAcceptPending(peerId),700);
  });
  room.onPeerLeave(peerId=>{
@@ -618,8 +595,7 @@ async function enterRoom(pin,host,resumeSession=null){
  startSignalLoop();
 }
 async function createRoom(){
- setBusy(true);
- status($('homeStatus'),'Requesting microphone access…');
+ setBusy(true);status($('homeStatus'),'Requesting microphone access…');
  try{
   videoActive=false;audioOnlyMode=true;
   localStream=await getLocalMedia(false);
@@ -634,8 +610,7 @@ async function createRoom(){
 async function joinCall(){
  const pin=enteredPin();
  if(!/^\d{4}$/.test(pin)){status($('homeStatus'),'Please enter all four PIN digits.','warn');pinBoxes()[0].focus();return;}
- setBusy(true);
- status($('homeStatus'),'Requesting microphone access…');
+ setBusy(true);status($('homeStatus'),'Requesting microphone access…');
  try{
   videoActive=false;audioOnlyMode=true;
   localStream=await getLocalMedia(false);
@@ -650,8 +625,7 @@ async function joinCall(){
 }
 async function resumeCall(){
  const s=loadSession();if(!s)return;
- setBusy(true);
- status($('homeStatus'),'Resuming call without PIN…');
+ setBusy(true);status($('homeStatus'),'Resuming call without PIN…');
  try{
   videoActive=!!s.videoActive;audioOnlyMode=!videoActive;
   localStream=await getLocalMedia(!!s.videoActive);
@@ -688,8 +662,8 @@ function finishCall(message,clearSaved=true){
  $('qualityPill').textContent='● Checking quality';
  locked=false;exitFullscreen();resetUnlock();
  $('lockScreen').classList.add('hidden');$('endModal').classList.add('hidden');
- updateLocalPreview();
- showScreen($('homeScreen'));status($('homeStatus'),message||'Call ended.','');setBusy(false);updateResumeBox();
+ updateLocalPreview();showScreen($('homeScreen'));
+ status($('homeStatus'),message||'Call ended.','');setBusy(false);updateResumeBox();
  setTimeout(()=>closing=false,300);
 }
 async function endCall(){
@@ -712,13 +686,15 @@ async function copyPin(){
 }
 async function turnCameraOn(){
  const existing=localStream?.getVideoTracks()[0];
- if(existing&&existing.readyState==='live'){
+ if(existing&&!existing._dummy&&existing.readyState==='live'){
   camOn=true;existing.enabled=true;
  }else if(localStream){
-  if(existing){localStream.removeTrack(existing);existing.stop();}
   selectedCamId='';
   const s=await getCameraStream(facingMode||'user');
-  camOn=true;await replaceTrack('video',s.getVideoTracks()[0]);
+  camOn=true;
+  const track=s.getVideoTracks()[0];track.enabled=true;
+  try{track.contentHint='motion';}catch(e){}
+  await replaceTrack('video',track);
  }
  audioOnlyMode=false;videoActive=true;
  try{sendMode&&allowedPeerId&&sendMode({video:true,camOn},allowedPeerId);}catch(e){}
@@ -728,23 +704,20 @@ async function toggleCamera(){
  try{
   if(camOn){
    camOn=false;
-   localStream?.getVideoTracks().forEach(t=>t.enabled=false);
+   await replaceTrack('video',makeDummyVideoTrack());
    try{sendMode&&allowedPeerId&&sendMode({video:true,camOn:false},allowedPeerId);}catch(e){}
    updateLocalPreview();
   }else await turnCameraOn();
  }catch(e){$('callHint').textContent='Camera permission denied or camera unavailable.';}
 }
 async function flipCamera(){
- if(flipping||!localStream)return;
+ if(flipping||!localStream||!camOn)return;
  flipping=true;$('flipBtn').disabled=true;$('fsFlipBtn').disabled=true;
  const previousFacing=facingMode;
  const target=previousFacing==='user'?'environment':'user';
  const oldTrack=localStream.getVideoTracks()[0];
  const previousDeviceId=oldTrack?.getSettings?.().deviceId||'';
  try{
-  audioOnlyMode=false;videoActive=true;
-  // Prefer opening the replacement first to avoid a black preview. Some mobile
-  // cameras cannot open two devices simultaneously, so retry after releasing old.
   let s;
   try{s=await getCameraStream(target,previousDeviceId);}
   catch(firstError){
@@ -756,7 +729,6 @@ async function flipCamera(){
   camOn=true;track.enabled=true;
   try{track.contentHint='motion';}catch(e){}
   await replaceTrack('video',track);
-  try{sendMode&&allowedPeerId&&sendMode({video:true,camOn},allowedPeerId);}catch(e){}
   $('callHint').textContent=target==='user'?'Front camera':'Back camera';
  }catch(e){
   try{
@@ -764,16 +736,16 @@ async function flipCamera(){
    const track=s.getVideoTracks()[0];
    camOn=true;track.enabled=true;
    await replaceTrack('video',track);
-  }catch(_){camOn=false;}
+  }catch(_){camOn=false;await replaceTrack('video',makeDummyVideoTrack()).catch(()=>{});}
   $('callHint').textContent='Could not flip camera on this device/browser.';
  }finally{
   flipping=false;$('flipBtn').disabled=false;$('fsFlipBtn').disabled=false;
   updateLocalPreview();
  }
 }
-function switchToAudio(){
- audioOnlyMode=true;videoActive=false;camOn=false;
- localStream?.getVideoTracks().forEach(t=>t.enabled=false);
+async function switchToAudio(){
+ audioOnlyMode=true;videoActive=false;
+ if(camOn){camOn=false;await replaceTrack('video',makeDummyVideoTrack()).catch(()=>{});}
  if(document.fullscreenElement)exitFullscreen();
  try{sendMode&&allowedPeerId&&sendMode({video:false},allowedPeerId);}catch(e){}
  $('callHint').textContent='Audio call.';
@@ -801,9 +773,9 @@ async function applySettings(){
    const s=await navigator.mediaDevices.getUserMedia({audio:audioConstraints(selectedMicId),video:false});
    await replaceTrack('audio',s.getAudioTracks()[0]);
   }
-  if(localStream&&selectedCamId&&localStream.getVideoTracks().length){
+  if(localStream&&selectedCamId&&camOn){
    const s=await navigator.mediaDevices.getUserMedia({audio:false,video:videoConstraints(selectedCamId)});
-   const track=s.getVideoTracks()[0];track.enabled=camOn;
+   const track=s.getVideoTracks()[0];track.enabled=true;
    await replaceTrack('video',track);
   }
   $('settingsModal').classList.add('hidden');
@@ -861,8 +833,7 @@ function paintSlide(){
 }
 function resetUnlock(){slideOffset=0;sliding=false;unlockKnob.style.transition='none';unlockText.style.transition='none';paintSlide();}
 function unlock(){
- locked=false;
- $('lockScreen').classList.add('hidden');
+ locked=false;$('lockScreen').classList.add('hidden');
  resetUnlock();syncFsHint();exitFullscreen();
 }
 unlockKnob.addEventListener('pointerdown',e=>{
