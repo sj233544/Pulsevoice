@@ -10,24 +10,10 @@
 <link rel="modulepreload" href="https://esm.run/trystero@0.21.5/nostr">
 <style>
 :root{color-scheme:dark;--bg:#0c0e10;--muted:#9ba3ad;--text:#f4f6f8;--teal:#21c7b7;--shadow:0 22px 60px #0008}
-*{box-sizing:border-box}html,body{min-height:100%;margin:0}body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -20%,#30363d 0,#15191d 36%,var(--bg) 72%);color:var(--text);display:flex;justify-content:center;padding:28px 16px 40px}button,input,select{font:inherit}button{border:0;cursor:pointer}button:active{transform:scale(.98)}button:disabled{opacity:.42;cursor:not-allowed}.app{width:min(100%,520px)}.topbar{display:flex;align-items:center;justify-content:space-between;margin:0 2px 24px}.brand{display:flex;gap:11px;align-items:center;font-size:22px;font-weight:800;letter-spacing:-.7px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#27d5c2,#147f79);display:grid;place-items:center}.brand-mark svg{width:23px}.brand em{font-style:normal;color:var(--teal)}.state-pill{font-size:11px;color:#b8c1c9;border:1px solid #3a4149;background:#1a1e23;border-radius:30px;padding:8px 11px}.state-pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#39d6a2;margin-right:6px}.card{background:linear-gradient(155deg,#202429,#15181c 72%);border:1px solid #343a41;border-radius:24px;padding:24px;box-shadow:var(--shadow)}.intro{text-align:center;margin-bottom:19px}.intro h1{font-size:25px;letter-spacing:-.7px;margin:0 0 7px}.intro p{font-size:13px;color:var(--muted);line-height:1.55;margin:0}.status{margin:0 0 18px;padding:11px 13px;border-radius:13px;background:#20272a;border:1px solid #364347;color:#c4d4d1;font-size:12px;line-height:1.45;text-align:center}.status.good{background:#142724;border-color:#24594f;color:#9ee9d9}.status.warn{background:#30251a;border-color:#66502f;color:#f0d19b}.status.bad{background:#301d21;border-color:#63353b;color:#ffc0c5}.hero-icon{width:94px;height:94px;border-radius:28px;margin:3px auto 19px;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#3b5557,#20292d 65%);border:1px solid #3a5556}.hero-icon svg{width:42px;height:42px;color:#54d9ca}.section-label{font-size:11px;font-weight:800;letter-spacing:1.6px;color:#9aa4ad;text-transform:uppercase;margin:0 0 12px}.primary,.secondary,.danger,.share-btn{width:100%;border-radius:14px;padding:15px 16px;font-size:14px;font-weight:750}.primary{background:linear-gradient(135deg,#27cbbb,#138e85);color:#071c1b}.secondary{background:#292e34;color:#e8edf1;border:1px solid #424a53}.danger{background:linear-gradient(135deg,#ef626b,#c93848);color:#fff}.share-btn{background:linear-gradient(135deg,#3c83dd,#2359b5);color:#fff}.divider{height:1px;background:#333940;margin:22px 0}.pin-row{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.pin-input{width:100%;height:60px;text-align:center;font-size:25px;font-weight:800;color:#fff;background:#101316;border:1px solid #444c55;border-radius:13px;outline:none}.pin-input:focus{border-color:var(--teal)}.pin-display{display:flex;justify-content:center;gap:10px;margin:17px 0 21px}.pin-digit{width:58px;height:66px;display:grid;place-items:center;background:#101518;border:1px solid #397a78;border-radius:13px;font-size:31px;font-weight:850}.button-stack{display:grid;gap:10px}.small-note{font-size:11px;color:#89939d;text-align:center;line-height:1.5;margin:15px 0 0}.hidden{display:none!important}.mode-toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;background:#101316;border:1px solid #343a41;border-radius:15px;margin-bottom:16px}.mode-btn{border-radius:11px;padding:12px;background:transparent;color:#aeb7bf;font-weight:750}.mode-btn.active{background:#173a37;color:#67e6d5}.video-stage{position:relative;overflow:hidden;border-radius:20px;background:#090b0d;border:1px solid #343a41;aspect-ratio:4/3;margin-bottom:14px}.video-stage video{width:100%;height:100%;object-fit:cover;display:block;background:#090b0d}.video-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#9ba3ad;padding:20px}.video-placeholder svg{width:52px;height:52px;color:#43d9c9;margin:0 auto 10px}.local-video{position:absolute;right:12px;bottom:12px;width:28%;max-width:150px;aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:1px solid #ffffff55;background:#111;z-index:2}.quality-pill{position:absolute;left:12px;top:12px;z-index:3;background:#000a;border:1px solid #ffffff33;border-radius:30px;padding:7px 10px;font-size:11px}.call-top{text-align:center;margin-bottom:14px}.live-badge{display:inline-flex;gap:7px;border:1px solid #28564f;background:#132724;color:#9be7d9;border-radius:30px;padding:7px 11px;font-size:11px}.timer{font-size:38px;font-weight:750;text-align:center;font-variant-numeric:tabular-nums}.call-meta{text-align:center;color:#aeb7bf;font-size:12px;margin:7px 0 18px}.call-meta strong{color:#6ce0ce}.controls{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:14px 10px;margin:0 auto 22px;max-width:430px}.control{width:76px;display:grid;justify-items:center;gap:8px;background:transparent;color:#c7cdd3;font-size:11px;line-height:1.25;text-align:center}.control-icon{width:58px;height:58px;border:1px solid #48515a;background:linear-gradient(145deg,#2b3036,#191d21);border-radius:50%;display:grid;place-items:center;font-size:23px}.control.active .control-icon{border-color:#28b7a9;color:#5ce0d1;background:#15302e}.hangup{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;margin:auto;background:linear-gradient(145deg,#f15e67,#c92f43);font-size:28px}.footer{text-align:center;color:#707b85;font-size:10px;line-height:1.6;margin:18px 8px 0}.modal-backdrop{position:fixed;inset:0;background:#000a;backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px;z-index:20}.modal{width:min(100%,380px);background:linear-gradient(145deg,#252a30,#171a1e);border:1px solid #4a515a;border-radius:22px;padding:25px}.modal h2{font-size:21px;margin:0 0 9px;text-align:center}.modal p{color:#aeb6bf;font-size:13px;line-height:1.5}.modal label{display:block;font-size:12px;color:#aeb7bf;margin:14px 0 7px}.modal select{width:100%;padding:12px;border-radius:12px;background:#101316;color:#fff;border:1px solid #444c55}
-
-/* Lock screen: full black, call info on top, iPhone-style slider at the bottom */
+*{box-sizing:border-box}html,body{min-height:100%;margin:0}body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -20%,#30363d 0,#15191d 36%,var(--bg) 72%);color:var(--text);display:flex;justify-content:center;padding:28px 16px 40px}button,input,select{font:inherit}button{border:0;cursor:pointer}button:active{transform:scale(.98)}button:disabled{opacity:.42;cursor:not-allowed}.app{width:min(100%,520px)}.topbar{display:flex;align-items:center;justify-content:space-between;margin:0 2px 24px}.brand{display:flex;gap:11px;align-items:center;font-size:22px;font-weight:800;letter-spacing:-.7px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#27d5c2,#147f79);display:grid;place-items:center}.brand-mark svg{width:23px}.brand em{font-style:normal;color:var(--teal)}.state-pill{font-size:11px;color:#b8c1c9;border:1px solid #3a4149;background:#1a1e23;border-radius:30px;padding:8px 11px}.state-pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#39d6a2;margin-right:6px}.card{background:linear-gradient(155deg,#202429,#15181c 72%);border:1px solid #343a41;border-radius:24px;padding:24px;box-shadow:var(--shadow)}.intro{text-align:center;margin-bottom:19px}.intro h1{font-size:25px;letter-spacing:-.7px;margin:0 0 7px}.intro p{font-size:13px;color:var(--muted);line-height:1.55;margin:0}.status{margin:0 0 18px;padding:11px 13px;border-radius:13px;background:#20272a;border:1px solid #364347;color:#c4d4d1;font-size:12px;line-height:1.45;text-align:center}.status.good{background:#142724;border-color:#24594f;color:#9ee9d9}.status.warn{background:#30251a;border-color:#66502f;color:#f0d19b}.status.bad{background:#301d21;border-color:#63353b;color:#ffc0c5}.hero-icon{width:94px;height:94px;border-radius:28px;margin:3px auto 19px;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#3b5557,#20292d 65%);border:1px solid #3a5556}.hero-icon svg{width:42px;height:42px;color:#54d9ca}.section-label{font-size:11px;font-weight:800;letter-spacing:1.6px;color:#9aa4ad;text-transform:uppercase;margin:0 0 12px}.primary,.secondary,.danger,.share-btn{width:100%;border-radius:14px;padding:15px 16px;font-size:14px;font-weight:750}.primary{background:linear-gradient(135deg,#27cbbb,#138e85);color:#071c1b}.secondary{background:#292e34;color:#e8edf1;border:1px solid #424a53}.danger{background:linear-gradient(135deg,#ef626b,#c93848);color:#fff}.share-btn{background:linear-gradient(135deg,#3c83dd,#2359b5);color:#fff}.divider{height:1px;background:#333940;margin:22px 0}.pin-row{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.pin-input{width:100%;height:60px;text-align:center;font-size:25px;font-weight:800;color:#fff;background:#101316;border:1px solid #444c55;border-radius:13px;outline:none}.pin-input:focus{border-color:var(--teal)}.pin-display{display:flex;justify-content:center;gap:10px;margin:17px 0 21px}.pin-digit{width:58px;height:66px;display:grid;place-items:center;background:#101518;border:1px solid #397a78;border-radius:13px;font-size:31px;font-weight:850}.button-stack{display:grid;gap:10px}.small-note{font-size:11px;color:#89939d;text-align:center;line-height:1.5;margin:15px 0 0}.hidden{display:none!important}.video-stage{position:relative;overflow:hidden;border-radius:20px;background:#090b0d;border:1px solid #343a41;aspect-ratio:16/10;margin-bottom:14px}.video-stage>video{width:100%;height:100%;object-fit:contain;display:block;background:#090b0d}.video-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#9ba3ad;padding:20px}.video-placeholder svg{width:52px;height:52px;color:#43d9c9;margin:0 auto 10px}.local-video{position:absolute;right:10px;bottom:10px;width:22%;max-width:108px;min-width:72px;aspect-ratio:3/4;object-fit:cover;border-radius:13px;border:1px solid #ffffff55;background:#111;z-index:2}.quality-pill{position:absolute;left:12px;top:12px;z-index:3;background:#000a;border:1px solid #ffffff33;border-radius:30px;padding:7px 10px;font-size:11px}.fs-btn{position:absolute;right:12px;top:12px;z-index:4;background:#000a;color:#fff;border:1px solid #ffffff44;border-radius:30px;padding:8px 11px;font-size:11px;font-weight:700}.fs-controls{display:none;position:absolute;left:0;right:0;bottom:22px;z-index:5;justify-content:center;gap:18px}.fs-controls button{width:64px;height:64px;border-radius:50%;font-size:25px;background:#ffffff22;color:#fff;border:1px solid #ffffff55;backdrop-filter:blur(8px)}.fs-controls .fs-end{background:linear-gradient(145deg,#f15e67,#c92f43)}.video-stage:fullscreen{width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;background:#000}.video-stage:fullscreen>video{object-fit:contain}.video-stage:fullscreen .local-video{width:18%;max-width:150px;right:16px;bottom:104px}.video-stage:fullscreen .fs-controls{display:flex}.video-stage:fullscreen .fs-btn{top:16px;right:16px}.call-top{text-align:center;margin-bottom:14px}.live-badge{display:inline-flex;gap:7px;border:1px solid #28564f;background:#132724;color:#9be7d9;border-radius:30px;padding:7px 11px;font-size:11px}.timer{font-size:38px;font-weight:750;text-align:center;font-variant-numeric:tabular-nums}.call-meta{text-align:center;color:#aeb7bf;font-size:12px;margin:7px 0 18px}.call-meta strong{color:#6ce0ce}.controls{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:14px 10px;margin:0 auto 22px;max-width:430px}.control{width:76px;display:grid;justify-items:center;gap:8px;background:transparent;color:#c7cdd3;font-size:11px;line-height:1.25;text-align:center}.control-icon{width:58px;height:58px;border:1px solid #48515a;background:linear-gradient(145deg,#2b3036,#191d21);border-radius:50%;display:grid;place-items:center;font-size:23px}.control.active .control-icon{border-color:#28b7a9;color:#5ce0d1;background:#15302e}.hangup{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;margin:auto;background:linear-gradient(145deg,#f15e67,#c92f43);font-size:28px}.footer{text-align:center;color:#707b85;font-size:10px;line-height:1.6;margin:18px 8px 0}.modal-backdrop{position:fixed;inset:0;background:#000a;backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px;z-index:20}.modal{width:min(100%,380px);background:linear-gradient(145deg,#252a30,#171a1e);border:1px solid #4a515a;border-radius:22px;padding:25px}.modal h2{font-size:21px;margin:0 0 9px;text-align:center}.modal p{color:#aeb6bf;font-size:13px;line-height:1.5}.modal label{display:block;font-size:12px;color:#aeb7bf;margin:14px 0 7px}.modal select{width:100%;padding:12px;border-radius:12px;background:#101316;color:#fff;border:1px solid #444c55}
 .lock-screen{position:fixed;inset:0;z-index:30;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(56px,calc(env(safe-area-inset-top) + 40px)) 20px max(52px,calc(env(safe-area-inset-bottom) + 36px));user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
-.lock-info{text-align:center;margin-top:10vh;color:#7d8590}
-.lock-ico{width:30px;height:30px;color:#c9d1d9;opacity:.8}
-.lock-timer{font-size:58px;font-weight:300;letter-spacing:-1px;color:#e6edf3;font-variant-numeric:tabular-nums;margin-top:10px}
-.lock-sub{font-size:15px;margin-top:2px}
-.lock-fs{margin-top:22px;font-size:13px;color:#6e7681}
-.unlock-track{position:relative;width:min(100%,360px);height:74px;border-radius:40px;background:linear-gradient(180deg,#2b2e34,#1a1c21);border:1px solid #3b3f46;box-shadow:inset 0 1px 0 #ffffff14;overflow:hidden;touch-action:none}
-.unlock-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:64px;pointer-events:none}
-.unlock-label span{font-size:25px;font-weight:400;letter-spacing:.2px;color:transparent;background:linear-gradient(100deg,#5c626a 35%,#ffffff 50%,#5c626a 65%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:shimmer 2.4s linear infinite}
-@keyframes shimmer{0%{background-position:100% 0}100%{background-position:0% 0}}
-.unlock-knob{position:absolute;left:6px;top:6px;width:60px;height:60px;border-radius:50%;background:linear-gradient(180deg,#ffffff,#d8dce1);color:#1a1c21;display:grid;place-items:center;touch-action:none;cursor:grab;box-shadow:0 2px 10px #000a}
-.unlock-knob svg{width:26px;height:26px}
-@media (prefers-reduced-motion:reduce){.unlock-label span{animation:none;background:none;color:#c9ced6}}
-
-@media(max-width:390px){body{padding:17px 12px 28px}.card{padding:19px}.pin-digit{width:52px;height:60px}.timer{font-size:34px}.control{width:68px}.controls{gap:12px 6px}.unlock-label span{font-size:22px}}
+.lock-info{text-align:center;margin-top:10vh;color:#7d8590}.lock-ico{width:30px;height:30px;color:#c9d1d9;opacity:.8}.lock-timer{font-size:58px;font-weight:300;letter-spacing:-1px;color:#e6edf3;font-variant-numeric:tabular-nums;margin-top:10px}.lock-sub{font-size:15px;margin-top:2px}.lock-fs{margin-top:22px;font-size:13px;color:#6e7681}.unlock-track{position:relative;width:min(100%,360px);height:74px;border-radius:40px;background:linear-gradient(180deg,#2b2e34,#1a1c21);border:1px solid #3b3f46;box-shadow:inset 0 1px 0 #ffffff14;overflow:hidden;touch-action:none}.unlock-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:64px;pointer-events:none}.unlock-label span{font-size:25px;font-weight:400;letter-spacing:.2px;color:transparent;background:linear-gradient(100deg,#5c626a 35%,#ffffff 50%,#5c626a 65%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:shimmer 2.4s linear infinite}@keyframes shimmer{0%{background-position:100% 0}100%{background-position:0% 0}}.unlock-knob{position:absolute;left:6px;top:6px;width:60px;height:60px;border-radius:50%;background:linear-gradient(180deg,#ffffff,#d8dce1);color:#1a1c21;display:grid;place-items:center;touch-action:none;cursor:grab;box-shadow:0 2px 10px #000a}.unlock-knob svg{width:26px;height:26px}@media (prefers-reduced-motion:reduce){.unlock-label span{animation:none;background:none;color:#c9ced6}}
+@media(max-width:390px){body{padding:17px 12px 28px}.card{padding:19px}.pin-digit{width:52px;height:60px}.timer{font-size:34px}.control{width:68px}.controls{gap:12px 6px}.unlock-label span{font-size:22px}.local-video{width:24%;min-width:66px}}
 </style>
 </head>
 <body>
@@ -39,18 +25,13 @@
 
 <section id="homeScreen" class="card">
 <div class="intro"><h1>Private voice &amp; video, simply connected.</h1><p>Create a room and share its four-digit PIN, or join a friend's room.</p></div>
-<div id="homeStatus" class="status">Ready. Choose call type, then create or join.</div>
+<div id="homeStatus" class="status">Ready. Create or join a call.</div>
 <div id="resumeBox" class="hidden" style="margin-bottom:16px">
 <button id="resumeBtn" class="primary">↻ Resume Call</button>
 <div style="height:8px"></div>
 <button id="discardResumeBtn" class="secondary">Discard Saved Call</button>
 </div>
 <div class="hero-icon" id="heroIcon"></div>
-<p class="section-label">Call type</p>
-<div class="mode-toggle">
-<button id="voiceModeBtn" class="mode-btn active" type="button">🎙 Voice</button>
-<button id="videoModeBtn" class="mode-btn" type="button">🎥 Video</button>
-</div>
 <p class="section-label">Start a private room</p>
 <button id="createBtn" class="primary">＋ &nbsp; Create Call &amp; Get PIN</button>
 <div class="divider"></div>
@@ -84,13 +65,19 @@
 
 <section id="callScreen" class="card hidden">
 <div class="call-top"><span class="live-badge" id="liveBadge">Connecting…</span></div>
-<div class="video-stage">
+<div class="video-stage" id="videoStage">
 <div class="quality-pill" id="qualityPill">● Checking quality</div>
+<button id="fsBtn" class="fs-btn hidden" type="button">⛶ Full Screen</button>
 <video id="remoteVideo" autoplay muted playsinline></video>
 <div class="video-placeholder" id="remotePlaceholder"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg><div id="remotePlaceholderText">Voice call</div></div></div>
 <video id="localVideo" class="local-video hidden" autoplay muted playsinline></video>
+<div class="fs-controls">
+<button id="fsMuteBtn" type="button" aria-label="Mute">🎤</button>
+<button id="fsEndBtn" class="fs-end" type="button" aria-label="End call">📞</button>
+</div>
 </div>
 <button id="switchVideoBtn" class="primary hidden">🎥 Switch to Video Call</button>
+<button id="switchAudioBtn" class="primary hidden">🎙 Switch to Audio Call</button>
 <div style="height:12px"></div>
 <div class="timer" id="callTimer">00:00</div>
 <div class="call-meta">Room PIN: <strong id="callPin">----</strong> • <strong id="callKind">Voice</strong></div>
@@ -170,19 +157,18 @@ try{myDeviceId=localStorage.getItem(DEVICE_KEY)||'';}catch(e){}
 if(!myDeviceId){myDeviceId=crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now();try{localStorage.setItem(DEVICE_KEY,myDeviceId);}catch(e){}}
 
 let mode='voice',room=null,localStream=null,remoteStream=null,roomPin='',isHost=false,allowedPeerId=null;
-let muted=false,camOn=false,speakerOn=false,facingMode='user',videoActive=false;
-let callStartedAt=0,timerId=null,joinTimeout=null,qualityId=null,wakeLock=null,leaveTimer=null;
+let muted=false,camOn=false,speakerOn=false,facingMode='user',videoActive=false,audioOnlyMode=true;
+let callStartedAt=0,timerId=null,joinTimeout=null,qualityId=null,wakeLock=null,leaveTimer=null,signalTimer=null;
 let connected=false,everConnected=false,closing=false,streamSentTo=new Set(),granted=false,locked=false;
-let sendBye=null,sendHello=null,sendClaim=null,sendGrant=null,sendReject=null;
-let helloTimer=null,claimTimer=null,selectedMicId='',selectedCamId='';
-let lockedDeviceId=null,peerDevices=new Map(),pendingStreams=new Map(),session=null;
+let sendBye=null,sendHello=null,sendClaim=null,sendGrant=null,sendReject=null,sendMode=null;
+let selectedMicId='',selectedCamId='';
+let lockedDeviceId=null,peerDevices=new Map(),peerRoles=new Map(),pendingStreams=new Map(),session=null;
 
-const remoteAudio=$('remoteAudio');
-remoteAudio.volume = 0.4;
+const remoteAudio=$('remoteAudio');remoteAudio.volume=.4;
 const screens=[$('homeScreen'),$('waitingScreen'),$('callScreen')];
 const fsSupported=!!document.documentElement.requestFullscreen;
 const MIC_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg>';
-const CAM_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>';
+$('heroIcon').innerHTML=MIC_ICON;
 
 function showScreen(t){screens.forEach(s=>s.classList.toggle('hidden',s!==t));$('headerState').textContent=t===$('callScreen')?'Live':t===$('waitingScreen')?'Waiting':'Ready';}
 function status(el,msg,type=''){el.textContent=msg;el.className='status'+(type?' '+type:'');}
@@ -198,18 +184,8 @@ function updateResumeBox(){
  $('resumeBox').classList.toggle('hidden',!s);
  if(s)$('resumeBtn').textContent='↻ Resume '+(s.videoActive?'Video':'Voice')+' Call • PIN '+s.pin;
 }
-function setMode(next){
- mode=next;
- $('voiceModeBtn').classList.toggle('active',mode==='voice');
- $('videoModeBtn').classList.toggle('active',mode==='video');
- $('heroIcon').innerHTML=mode==='video'?CAM_ICON:MIC_ICON;
-}
-$('voiceModeBtn').onclick=()=>setMode('voice');
-$('videoModeBtn').onclick=()=>setMode('video');
-setMode('voice');updateResumeBox();
+updateResumeBox();
 
-/* Keep the screen awake: ask at room start, and again whenever the page becomes visible
-   (Chrome releases the lock automatically when the tab is hidden). */
 async function requestWake(){
  try{
   if(!('wakeLock' in navigator)||wakeLock||document.visibilityState!=='visible')return;
@@ -219,15 +195,16 @@ async function requestWake(){
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&room)requestWake();});
 
-/* Fullscreen helpers (used by the lock screen) */
-function enterFullscreen(){
- const el=document.documentElement;
- if(el.requestFullscreen&&!document.fullscreenElement)return el.requestFullscreen({navigationUI:'hide'}).catch(()=>{});
+function enterFullscreen(el=document.documentElement){
+ if(el.requestFullscreen&&!document.fullscreenElement)return el.requestFullscreen({navigationUI:'hide'}).catch(()=>el.requestFullscreen().catch(()=>{}));
  return Promise.resolve();
 }
 function exitFullscreen(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}
 function syncFsHint(){$('lockFsHint').classList.toggle('hidden',!(locked&&fsSupported&&!document.fullscreenElement));}
-document.addEventListener('fullscreenchange',syncFsHint);
+document.addEventListener('fullscreenchange',()=>{
+ syncFsHint();
+ $('fsBtn').textContent=document.fullscreenElement?'⛶ Exit Full Screen':'⛶ Full Screen';
+});
 
 async function roomIdFromPin(pin){
  const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('pulsevoice-room-'+pin));
@@ -235,449 +212,444 @@ async function roomIdFromPin(pin){
 }
 const EXTERNAL=/bluetooth|headset|headphone|earphone|earbud|airpod|buds|wired|usb|hands.?free|hfp|sco|external/i;
 const BUILTIN=/built.?in|internal|phone|bottom|main|primary|microphone 1|mic 1/i;
-
 function audioConstraints(deviceId){
-  const a = {
-    echoCancellation: true,
-    noiseSuppression: true,
-    autoGainControl: true,
-    channelCount: {ideal: 1},
-    sampleRate: {ideal: 48000}
-  };
-  if(deviceId) a.deviceId = {exact: deviceId};
-  return a;
+ const a={echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:{ideal:1},sampleRate:{ideal:48000}};
+ if(deviceId)a.deviceId={exact:deviceId};
+ return a;
 }
-
 function videoConstraints(deviceId){
-  const v={width:{ideal:640},height:{ideal:480},frameRate:{ideal:24,max:30}};
-  if(deviceId)v.deviceId={exact:deviceId};else v.facingMode={ideal:facingMode};
-  return v;
+ const v={width:{ideal:640},height:{ideal:480},frameRate:{ideal:24,max:30}};
+ if(deviceId)v.deviceId={exact:deviceId};else v.facingMode={ideal:facingMode};
+ return v;
 }
-
 async function preferHeadsetMic(stream){
-  if(selectedMicId) return stream;
-  try{
-    const mics = (await navigator.mediaDevices.enumerateDevices())
-      .filter(d => d.kind === 'audioinput' && d.deviceId && d.deviceId !== 'default' && d.deviceId !== 'communications');
-
-    const headset = mics.find(d => EXTERNAL.test(d.label));
-    const builtIn = mics.find(d => BUILTIN.test(d.label) && !EXTERNAL.test(d.label)) ||
-                    mics.find(d => d.label && !EXTERNAL.test(d.label));
-
-    const preferred = headset || builtIn;
-    const current = stream.getAudioTracks()[0]?.getSettings?.().deviceId;
-
-    if(preferred && current !== preferred.deviceId){
-      const audioOnly = await navigator.mediaDevices.getUserMedia({
-        audio: audioConstraints(preferred.deviceId),
-        video: false
-      });
-      const old = stream.getAudioTracks()[0];
-      if(old){ stream.removeTrack(old); old.stop(); }
-      stream.addTrack(audioOnly.getAudioTracks()[0]);
-    }
-  }catch(e){}
-  return stream;
+ if(selectedMicId)return stream;
+ try{
+  const mics=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput'&&d.deviceId&&d.deviceId!=='default'&&d.deviceId!=='communications');
+  const headset=mics.find(d=>EXTERNAL.test(d.label));
+  const builtIn=mics.find(d=>BUILTIN.test(d.label)&&!EXTERNAL.test(d.label))||mics.find(d=>d.label&&!EXTERNAL.test(d.label));
+  const preferred=headset||builtIn;
+  const current=stream.getAudioTracks()[0]?.getSettings?.().deviceId;
+  if(preferred&&current!==preferred.deviceId){
+   const audioOnly=await navigator.mediaDevices.getUserMedia({audio:audioConstraints(preferred.deviceId),video:false});
+   const old=stream.getAudioTracks()[0];
+   if(old){stream.removeTrack(old);old.stop();}
+   stream.addTrack(audioOnly.getAudioTracks()[0]);
+  }
+ }catch(e){}
+ return stream;
 }
-
 async function getLocalMedia(wantVideo){
-  if(!navigator.mediaDevices?.getUserMedia) throw new Error('Camera/microphone needs HTTPS and a supported browser.');
-  let stream;
-  try{
-    stream = await navigator.mediaDevices.getUserMedia({
-      audio: audioConstraints(selectedMicId),
-      video: wantVideo ? videoConstraints(selectedCamId) : false
-    });
-  }catch(e){
-    if(wantVideo){
-      stream = await navigator.mediaDevices.getUserMedia({
-        audio: audioConstraints(selectedMicId),
-        video: false
-      });
-      status($('homeStatus'),'Camera not available. Continuing as voice call.','warn');
-    } else throw e;
-  }
-
-  stream = await preferHeadsetMic(stream);
-
-  for (const t of stream.getAudioTracks()) {
-    t.enabled = !muted;
-    try { t.contentHint = 'speech'; } catch(e){}
-    try {
-      await t.applyConstraints({
-        echoCancellation: true,
-        noiseSuppression: true,
-        autoGainControl: true
-      });
-    } catch(e){}
-  }
-
-  camOn = stream.getVideoTracks().length > 0;
-  if(camOn) videoActive = true;
-  stream.getVideoTracks().forEach(t => {
-    t.enabled = camOn;
-    try { t.contentHint = 'motion'; } catch(e){}
-  });
-  return stream;
+ if(!navigator.mediaDevices?.getUserMedia)throw new Error('Camera/microphone needs HTTPS and a supported browser.');
+ let stream;
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:audioConstraints(selectedMicId),video:wantVideo?videoConstraints(selectedCamId):false});
+ }catch(e){
+  if(wantVideo){
+   stream=await navigator.mediaDevices.getUserMedia({audio:audioConstraints(selectedMicId),video:false});
+   status($('homeStatus'),'Camera not available. Continuing as voice call.','warn');
+  }else throw e;
+ }
+ stream=await preferHeadsetMic(stream);
+ for(const t of stream.getAudioTracks()){
+  t.enabled=!muted;
+  try{t.contentHint='speech';}catch(e){}
+  try{await t.applyConstraints({echoCancellation:true,noiseSuppression:true,autoGainControl:true});}catch(e){}
+ }
+ camOn=stream.getVideoTracks().length>0;
+ if(camOn){videoActive=true;audioOnlyMode=false;}
+ stream.getVideoTracks().forEach(t=>{t.enabled=camOn;try{t.contentHint='motion';}catch(e){}});
+ return stream;
 }
-
-function applyMicEnabled(){localStream?.getAudioTracks().forEach(t=>t.enabled=!muted);}
+function applyMicEnabled(){
+ localStream?.getAudioTracks().forEach(t=>t.enabled=!muted);
+ $('fsMuteBtn').textContent=muted?'🔇':'🎤';
+}
 function updateCallControls(){
-  const remoteHasVideo=!!remoteStream&&remoteStream.getVideoTracks().length>0;
-  if(camOn||remoteHasVideo)videoActive=true;
-  $('switchVideoBtn').classList.toggle('hidden',videoActive||!connected);
-  $('camBtn').classList.toggle('hidden',!videoActive);
-  $('flipBtn').classList.toggle('hidden',!videoActive);
-  $('lockBtn').classList.toggle('hidden',videoActive);
-  $('callKind').textContent=videoActive?'Video':'Voice';
-  $('liveBadge').textContent=connected?(videoActive?'Video connected':'Voice connected'):'Connecting…';
-  $('lockSub').textContent=connected?'Call in progress':'Reconnecting…';
-  if(session){session.videoActive=videoActive;saveSession();}
+ const remoteHasVideo=!!remoteStream&&remoteStream.getVideoTracks().length>0;
+ if(!audioOnlyMode&&(camOn||remoteHasVideo))videoActive=true;
+ if(audioOnlyMode)videoActive=false;
+ $('switchVideoBtn').classList.toggle('hidden',videoActive||!connected);
+ $('switchAudioBtn').classList.toggle('hidden',!videoActive||!connected);
+ $('camBtn').classList.toggle('hidden',!videoActive);
+ $('flipBtn').classList.toggle('hidden',!videoActive);
+ $('lockBtn').classList.toggle('hidden',videoActive);
+ $('fsBtn').classList.toggle('hidden',!videoActive);
+ $('callKind').textContent=videoActive?'Video':'Voice';
+ $('liveBadge').textContent=connected?(videoActive?'Video connected':'Voice connected'):'Connecting…';
+ $('lockSub').textContent=connected?'Call in progress':'Reconnecting…';
+ const showRemoteVideo=remoteHasVideo&&!audioOnlyMode;
+ $('remotePlaceholder').classList.toggle('hidden',showRemoteVideo);
+ $('remotePlaceholderText').textContent=videoActive?'Video call':'Voice call';
+ if(session){session.videoActive=videoActive;saveSession();}
 }
 function updateLocalPreview(){
-  const hasVideo=localStream&&localStream.getVideoTracks().length>0&&camOn;
-  $('waitingVideo').srcObject=hasVideo?localStream:null;
-  $('waitingVideo').classList.toggle('hidden',!hasVideo);
-  $('waitingPlaceholder').classList.toggle('hidden',!!hasVideo);
-  $('localVideo').srcObject=hasVideo?localStream:null;
-  $('localVideo').classList.toggle('hidden',!hasVideo);
-  $('localVideo').muted = true;
-  $('waitingVideo').muted = true;
-  $('camBtn').classList.toggle('active',camOn);
-  $('camLabel').textContent=camOn?'Cam On':'Camera';
-  updateCallControls();
+ const hasVideo=localStream&&localStream.getVideoTracks().length>0&&camOn&&!audioOnlyMode;
+ $('waitingVideo').srcObject=hasVideo?localStream:null;
+ $('waitingVideo').classList.toggle('hidden',!hasVideo);
+ $('waitingPlaceholder').classList.toggle('hidden',!!hasVideo);
+ $('localVideo').srcObject=hasVideo?localStream:null;
+ $('localVideo').classList.toggle('hidden',!hasVideo);
+ $('localVideo').muted=true;$('waitingVideo').muted=true;
+ $('camBtn').classList.toggle('active',camOn);
+ $('camLabel').textContent=camOn?'Cam On':'Camera';
+ updateCallControls();
 }
 function sendStreamTo(peerId){
-  if(!room||!localStream||!peerId||streamSentTo.has(peerId))return;
-  if(isHost&&peerId!==allowedPeerId)return;
-  if(!isHost&&!granted)return;
-  try{room.addStream(localStream,peerId);streamSentTo.add(peerId);}catch(e){}
+ if(!room||!localStream||!peerId||streamSentTo.has(peerId))return;
+ if(isHost&&peerId!==allowedPeerId)return;
+ if(!isHost&&!granted)return;
+ try{room.addStream(localStream,peerId);streamSentTo.add(peerId);}catch(e){}
+}
+function signalLoop(){
+ if(!room||closing)return;
+ let peerIds=[];
+ try{peerIds=Object.keys(room.getPeers());}catch(e){}
+ for(const peerId of peerIds){
+  try{sendHello({deviceId:myDeviceId,role:isHost?'host':'guest'},peerId);}catch(e){}
+  if(!isHost&&!granted){try{sendClaim({deviceId:myDeviceId,role:'guest'},peerId);}catch(e){}}
+  if(isHost&&allowedPeerId===peerId){try{sendGrant({deviceId:myDeviceId,role:'host'},peerId);}catch(e){}}
+ }
+ if(allowedPeerId)sendStreamTo(allowedPeerId);
+}
+function startSignalLoop(){
+ clearInterval(signalTimer);
+ signalLoop();
+ signalTimer=setInterval(signalLoop,800);
 }
 async function tuneSenders(){
-  if(!room||!allowedPeerId)return;
-  const pc=room.getPeers()[allowedPeerId];if(!pc)return;
-  for(const sender of pc.getSenders()){
-    if(!sender.track)continue;
-    try{
-      const p=sender.getParameters();if(!p.encodings||!p.encodings.length)p.encodings=[{}];
-      if(sender.track.kind==='audio'){p.encodings[0].maxBitrate=40000;p.encodings[0].priority='high';p.encodings[0].networkPriority='high';}
-      if(sender.track.kind==='video'){p.encodings[0].maxBitrate=800000;p.degradationPreference='maintain-framerate';}
-      await sender.setParameters(p);
-    }catch(e){}
-  }
+ if(!room||!allowedPeerId)return;
+ const pc=room.getPeers()[allowedPeerId];if(!pc)return;
+ for(const sender of pc.getSenders()){
+  if(!sender.track)continue;
+  try{
+   const p=sender.getParameters();if(!p.encodings||!p.encodings.length)p.encodings=[{}];
+   if(sender.track.kind==='audio'){p.encodings[0].maxBitrate=40000;p.encodings[0].priority='high';p.encodings[0].networkPriority='high';}
+   if(sender.track.kind==='video'){p.encodings[0].maxBitrate=800000;p.degradationPreference='maintain-framerate';}
+   await sender.setParameters(p);
+  }catch(e){}
+ }
 }
 async function replaceTrack(kind,newTrack){
-  if(!localStream)return;
-  const old=localStream.getTracks().find(t=>t.kind===kind);
-  if(old){localStream.removeTrack(old);old.stop();}
-  localStream.addTrack(newTrack);
-  if(kind==='audio'){
-    applyMicEnabled();
-    try {
-      await newTrack.applyConstraints({
-        echoCancellation: true,
-        noiseSuppression: true,
-        autoGainControl: true
-      });
-    } catch(e){}
-  }
-  if(room&&allowedPeerId){
-    const pc=room.getPeers()[allowedPeerId];
-    const sender=pc?.getSenders().find(s=>s.track&&s.track.kind===kind);
-    if(sender)await sender.replaceTrack(newTrack);
-    else{try{room.addTrack(newTrack,localStream,allowedPeerId);}catch(e){}}
-    tuneSenders();
-  }
-  updateLocalPreview();
+ if(!localStream)return;
+ const old=localStream.getTracks().find(t=>t.kind===kind);
+ if(old){localStream.removeTrack(old);old.stop();}
+ localStream.addTrack(newTrack);
+ if(kind==='audio'){
+  applyMicEnabled();
+  try{await newTrack.applyConstraints({echoCancellation:true,noiseSuppression:true,autoGainControl:true});}catch(e){}
+ }
+ if(room&&allowedPeerId){
+  const pc=room.getPeers()[allowedPeerId];
+  const sender=pc?.getSenders().find(s=>s.track&&s.track.kind===kind);
+  if(sender)await sender.replaceTrack(newTrack);
+  else{try{room.addTrack(newTrack,localStream,allowedPeerId);}catch(e){}}
+  tuneSenders();
+ }
+ updateLocalPreview();
 }
 function updateTimer(){
-  if(!callStartedAt)return;
-  const e=Math.max(0,Math.floor((Date.now()-callStartedAt)/1000));
-  const t=String(Math.floor(e/60)).padStart(2,'0')+':'+String(e%60).padStart(2,'0');
-  $('callTimer').textContent=t;
-  $('lockTimer').textContent=t;
+ if(!callStartedAt)return;
+ const e=Math.max(0,Math.floor((Date.now()-callStartedAt)/1000));
+ const t=String(Math.floor(e/60)).padStart(2,'0')+':'+String(e%60).padStart(2,'0');
+ $('callTimer').textContent=t;$('lockTimer').textContent=t;
 }
 async function checkQuality(){
-  if(!room||!allowedPeerId||!connected)return;
-  try{
-    const pc=room.getPeers()[allowedPeerId];if(!pc)return;
-    const stats=await pc.getStats();let rtt=null;
-    stats.forEach(r=>{if(r.type==='candidate-pair'&&r.state==='succeeded'&&r.currentRoundTripTime!=null)rtt=r.currentRoundTripTime*1000;});
-    $('qualityPill').textContent=rtt===null?'● Checking quality':rtt<180?'● Good quality':rtt<400?'● Weak internet':'● Poor internet';
-  }catch(e){}
+ if(!room||!allowedPeerId||!connected)return;
+ try{
+  const pc=room.getPeers()[allowedPeerId];if(!pc)return;
+  const stats=await pc.getStats();let rtt=null;
+  stats.forEach(r=>{if(r.type==='candidate-pair'&&r.state==='succeeded'&&r.currentRoundTripTime!=null)rtt=r.currentRoundTripTime*1000;});
+  $('qualityPill').textContent=rtt===null?'● Checking quality':rtt<180?'● Good quality':rtt<400?'● Weak internet':'● Poor internet';
+ }catch(e){}
 }
 function acceptRemoteStream(stream,peerId){
-  remoteStream=stream;
-  const hasRemoteVideo=stream.getVideoTracks().length>0;
-  if(hasRemoteVideo)videoActive=true;
-
-  $('remoteVideo').srcObject=stream;
-  $('remoteVideo').muted = true;
-  $('remotePlaceholder').classList.toggle('hidden',hasRemoteVideo);
-  $('remotePlaceholderText').textContent=hasRemoteVideo?'Video call':'Voice call';
-
-  remoteAudio.srcObject=stream;
-  remoteAudio.volume = speakerOn ? 0.65 : 0.4;
-  remoteAudio.play().catch(()=>{$('callHint').textContent='Tap the page once if browser blocks audio.';});
-  $('remoteVideo').play().catch(()=>{});
-
-  if(!connected){
-    connected=true;everConnected=true;clearTimeout(joinTimeout);clearTimeout(leaveTimer);
-    if(session){session.used=true;session.granted=true;session.lockedDeviceId=lockedDeviceId;session.videoActive=videoActive;saveSession();}
-    showScreen($('callScreen'));$('callPin').textContent=roomPin;
-    if(!callStartedAt)callStartedAt=Date.now();
-    updateTimer();clearInterval(timerId);timerId=setInterval(updateTimer,1000);
-    $('callHint').textContent='Connected. PIN is now expired for others. Use headphones for best quality.';
-    requestWake();
-    checkQuality();clearInterval(qualityId);qualityId=setInterval(checkQuality,2500);
-    setTimeout(tuneSenders,800);
-  }
-  updateLocalPreview();
+ remoteStream=stream;
+ const hasRemoteVideo=stream.getVideoTracks().length>0;
+ if(hasRemoteVideo&&!audioOnlyMode)videoActive=true;
+ $('remoteVideo').srcObject=stream;
+ $('remoteVideo').muted=true;
+ remoteAudio.srcObject=stream;
+ remoteAudio.volume=speakerOn?.65:.4;
+ remoteAudio.play().catch(()=>{$('callHint').textContent='Tap the page once if browser blocks audio.';});
+ $('remoteVideo').play().catch(()=>{});
+ if(!connected){
+  connected=true;everConnected=true;clearTimeout(joinTimeout);clearTimeout(leaveTimer);
+  if(session){session.used=true;session.granted=true;session.lockedDeviceId=lockedDeviceId;session.videoActive=videoActive;saveSession();}
+  showScreen($('callScreen'));$('callPin').textContent=roomPin;
+  if(!callStartedAt)callStartedAt=Date.now();
+  updateTimer();clearInterval(timerId);timerId=setInterval(updateTimer,1000);
+  $('callHint').textContent='Connected. PIN is now expired for others. Use headphones for best quality.';
+  requestWake();
+  checkQuality();clearInterval(qualityId);qualityId=setInterval(checkQuality,2500);
+  setTimeout(tuneSenders,800);
+ }
+ updateLocalPreview();
 }
 function maybeAcceptPending(peerId){
-  const stream=pendingStreams.get(peerId);
-  if(!stream)return;
-  if(isHost&&peerId!==allowedPeerId)return;
-  if(!isHost&&!granted)return;
-  const deviceId=peerDevices.get(peerId);
-  if(lockedDeviceId&&deviceId&&deviceId!==lockedDeviceId)return;
-  allowedPeerId=peerId;
-  pendingStreams.delete(peerId);
-  sendStreamTo(peerId);
-  acceptRemoteStream(stream,peerId);
+ const stream=pendingStreams.get(peerId);
+ if(!stream)return;
+ if(isHost&&peerId!==allowedPeerId)return;
+ if(!isHost&&!granted)return;
+ const deviceId=peerDevices.get(peerId);
+ if(lockedDeviceId&&deviceId&&deviceId!==lockedDeviceId)return;
+ allowedPeerId=peerId;
+ pendingStreams.delete(peerId);
+ sendStreamTo(peerId);
+ acceptRemoteStream(stream,peerId);
 }
 async function enterRoom(pin,host,resumeSession=null){
-  roomPin=pin;isHost=host;connected=false;allowedPeerId=null;streamSentTo.clear();
-  peerDevices.clear();pendingStreams.clear();
-  lockedDeviceId=resumeSession?.lockedDeviceId||null;
-  everConnected=!!resumeSession?.used;
-  granted=host?true:!!resumeSession?.granted||!!resumeSession?.used;
-  videoActive=!!resumeSession?.videoActive||mode==='video';
-  session=resumeSession||{pin,host,mode,videoActive,used:false,granted:false,lockedDeviceId:null};
-  session.pin=pin;session.host=host;session.mode=mode;session.videoActive=videoActive;session.granted=granted;
-  saveSession();updateResumeBox();
-  history.pushState({pulseVoiceCall:true},'',location.href);
-  requestWake();
-  const roomId=await roomIdFromPin(pin);
-  room=joinRoom({appId:APP_ID,relayUrls:RELAYS,rtcConfig:RTC_CONFIG},roomId);
-  const bye=room.makeAction('bye');sendBye=bye[0];
-  const hello=room.makeAction('hello');sendHello=hello[0];
-  const claim=room.makeAction('claim');sendClaim=claim[0];
-  const grant=room.makeAction('grant');sendGrant=grant[0];
-  const reject=room.makeAction('reject');sendReject=reject[0];
+ roomPin=pin;isHost=host;connected=false;allowedPeerId=null;streamSentTo.clear();
+ peerDevices.clear();peerRoles.clear();pendingStreams.clear();
+ lockedDeviceId=resumeSession?.lockedDeviceId||null;
+ everConnected=!!resumeSession?.used;
+ granted=host?true:!!resumeSession?.granted||!!resumeSession?.used;
+ videoActive=!!resumeSession?.videoActive;
+ audioOnlyMode=!videoActive;
+ session=resumeSession||{pin,host,mode:'voice',videoActive,used:false,granted:false,lockedDeviceId:null};
+ session.pin=pin;session.host=host;session.mode='voice';session.videoActive=videoActive;session.granted=granted;
+ saveSession();updateResumeBox();
+ history.pushState({pulseVoiceCall:true},'',location.href);
+ requestWake();
+ const roomId=await roomIdFromPin(pin);
+ room=joinRoom({appId:APP_ID,relayUrls:RELAYS,rtcConfig:RTC_CONFIG},roomId);
+ const bye=room.makeAction('bye');sendBye=bye[0];
+ const hello=room.makeAction('hello');sendHello=hello[0];
+ const claim=room.makeAction('claim');sendClaim=claim[0];
+ const grant=room.makeAction('grant');sendGrant=grant[0];
+ const reject=room.makeAction('reject');sendReject=reject[0];
+ const modeAction=room.makeAction('mode');sendMode=modeAction[0];
 
-  bye[1]((data,peerId)=>{
-    const deviceId=peerDevices.get(peerId);
-    if(peerId===allowedPeerId||(lockedDeviceId&&deviceId===lockedDeviceId))finishCall('The other person ended the call.',true);
-  });
-  hello[1]((data,peerId)=>{
-    if(!data?.deviceId)return;
-    peerDevices.set(peerId,data.deviceId);
-    /* Reconnect without a PIN: the same device came back (possibly with a new peer id). */
-    if(lockedDeviceId&&data.deviceId===lockedDeviceId&&(isHost||granted)&&(!allowedPeerId||peerId===allowedPeerId)){
-      allowedPeerId=peerId;
-      sendStreamTo(peerId);
-      maybeAcceptPending(peerId);
-    }else if(peerId===allowedPeerId){
-      maybeAcceptPending(peerId);
-    }
-  });
-  claim[1]((data,peerId)=>{
-    if(!isHost||!data?.deviceId)return;
-    peerDevices.set(peerId,data.deviceId);
-    if(!lockedDeviceId||lockedDeviceId===data.deviceId){
-      lockedDeviceId=data.deviceId;
-      allowedPeerId=peerId;
-      if(session){session.used=true;session.lockedDeviceId=lockedDeviceId;saveSession();}
-      try{sendGrant({deviceId:myDeviceId},peerId);}catch(e){}
-      status($('waitingStatus'),'PIN used by first caller. PIN expired for others. Connecting…','good');
-      sendStreamTo(peerId);
-      maybeAcceptPending(peerId);
-    }else{
-      try{sendReject({reason:'used'},peerId);}catch(e){}
-    }
-  });
-  grant[1]((data,peerId)=>{
-    if(isHost)return;
-    granted=true;
-    allowedPeerId=peerId;
-    if(data?.deviceId){lockedDeviceId=data.deviceId;peerDevices.set(peerId,data.deviceId);}
-    if(session){session.granted=true;session.used=true;session.lockedDeviceId=lockedDeviceId;saveSession();}
-    clearInterval(claimTimer);
-    $('callHint').textContent='PIN accepted. Connecting…';
-    sendStreamTo(peerId);
-    maybeAcceptPending(peerId);
-  });
-  reject[1]((data,peerId)=>{
-    if(isHost||granted)return;
-    finishCall('PIN already used and expired. Ask for a new PIN.',true);
-  });
-  room.onPeerJoin(peerId=>{
-    if(closing)return;
-    const sendHelloNow=()=>{try{sendHello({deviceId:myDeviceId},peerId);}catch(e){}};
-    const sendClaimNow=()=>{if(!isHost&&!granted){try{sendClaim({deviceId:myDeviceId},peerId);}catch(e){}}};
-    sendHelloNow();sendClaimNow();
-    clearInterval(helloTimer);clearInterval(claimTimer);
-    helloTimer=setInterval(()=>{if(connected){clearInterval(helloTimer);return;}sendHelloNow();},500);
-    claimTimer=setInterval(()=>{if(granted||connected){clearInterval(claimTimer);return;}sendClaimNow();},500);
-    setTimeout(()=>{clearInterval(helloTimer);clearInterval(claimTimer);},15000);
-    if(isHost&&!connected&&!lockedDeviceId)status($('waitingStatus'),'Someone is entering PIN…','good');
-    if(everConnected&&!connected)$('callHint').textContent='Reconnecting…';
-  });
-  room.onPeerStream((stream,peerId)=>{
-    if(closing)return;
-    pendingStreams.set(peerId,stream);
-    try{sendHello({deviceId:myDeviceId},peerId);}catch(e){}
-    if(!isHost&&!granted){try{sendClaim({deviceId:myDeviceId},peerId);}catch(e){}}
-    maybeAcceptPending(peerId);
-    setTimeout(()=>maybeAcceptPending(peerId),700);
-  });
-  room.onPeerLeave(peerId=>{
-    streamSentTo.delete(peerId);pendingStreams.delete(peerId);
-    if(closing||peerId!==allowedPeerId)return;
-    allowedPeerId=null;connected=false;
-    if(everConnected){
-      showScreen($('callScreen'));
-      $('liveBadge').textContent='Reconnecting…';
-      $('callHint').textContent='Connection lost. Reconnecting without PIN… Keep this page open.';
-      $('qualityPill').textContent='● Reconnecting';
-      updateCallControls();
-      /* Give up after 2 minutes so the page never waits forever. */
-      clearTimeout(leaveTimer);
-      leaveTimer=setTimeout(()=>{if(!connected)finishCall('The other person did not reconnect.',true);},120000);
-    }
-  });
+ bye[1]((data,peerId)=>{
+  const deviceId=peerDevices.get(peerId);
+  if(peerId===allowedPeerId||(lockedDeviceId&&deviceId===lockedDeviceId))finishCall('The other person ended the call.',true);
+ });
+ hello[1]((data,peerId)=>{
+  if(!data?.deviceId)return;
+  peerDevices.set(peerId,data.deviceId);
+  if(data.role)peerRoles.set(peerId,data.role);
+  if(lockedDeviceId&&data.deviceId===lockedDeviceId&&(isHost||granted)&&(!allowedPeerId||peerId===allowedPeerId)){
+   allowedPeerId=peerId;
+   sendStreamTo(peerId);
+   maybeAcceptPending(peerId);
+  }else if(peerId===allowedPeerId){
+   maybeAcceptPending(peerId);
+  }
+ });
+ claim[1]((data,peerId)=>{
+  if(!isHost||!data?.deviceId)return;
+  peerDevices.set(peerId,data.deviceId);peerRoles.set(peerId,'guest');
+  if(!lockedDeviceId||lockedDeviceId===data.deviceId){
+   lockedDeviceId=data.deviceId;
+   allowedPeerId=peerId;
+   if(session){session.used=true;session.lockedDeviceId=lockedDeviceId;saveSession();}
+   try{sendGrant({deviceId:myDeviceId,role:'host'},peerId);}catch(e){}
+   status($('waitingStatus'),'PIN used by first caller. PIN expired for others. Connecting…','good');
+   sendStreamTo(peerId);
+   maybeAcceptPending(peerId);
+  }else{
+   try{sendReject({reason:'used',role:'host'},peerId);}catch(e){}
+  }
+ });
+ grant[1]((data,peerId)=>{
+  if(isHost||data?.role!=='host')return;
+  granted=true;
+  allowedPeerId=peerId;
+  if(data?.deviceId){lockedDeviceId=data.deviceId;peerDevices.set(peerId,data.deviceId);peerRoles.set(peerId,'host');}
+  if(session){session.granted=true;session.used=true;session.lockedDeviceId=lockedDeviceId;saveSession();}
+  $('callHint').textContent='PIN accepted. Connecting…';
+  sendStreamTo(peerId);
+  maybeAcceptPending(peerId);
+ });
+ reject[1]((data,peerId)=>{
+  if(isHost||granted||data?.role!=='host')return;
+  finishCall('PIN already used and expired. Ask for a new PIN.',true);
+ });
+ modeAction[1]((data,peerId)=>{
+  if(peerId!==allowedPeerId)return;
+  if(data?.video){
+   audioOnlyMode=false;videoActive=true;
+   $('callHint').textContent='Video call started.';
+  }else{
+   audioOnlyMode=true;videoActive=false;camOn=false;
+   localStream?.getVideoTracks().forEach(t=>t.enabled=false);
+   if(document.fullscreenElement)exitFullscreen();
+   $('callHint').textContent='Audio call.';
+  }
+  updateLocalPreview();
+ });
+ room.onPeerJoin(peerId=>{
+  if(closing)return;
+  signalLoop();
+  if(isHost&&!connected&&!lockedDeviceId)status($('waitingStatus'),'Someone is entering PIN…','good');
+  if(everConnected&&!connected)$('callHint').textContent='Reconnecting…';
+ });
+ room.onPeerStream((stream,peerId)=>{
+  if(closing)return;
+  pendingStreams.set(peerId,stream);
+  signalLoop();
+  maybeAcceptPending(peerId);
+  setTimeout(()=>maybeAcceptPending(peerId),700);
+ });
+ room.onPeerLeave(peerId=>{
+  streamSentTo.delete(peerId);pendingStreams.delete(peerId);
+  if(closing||peerId!==allowedPeerId)return;
+  allowedPeerId=null;connected=false;
+  if(everConnected){
+   showScreen($('callScreen'));
+   $('liveBadge').textContent='Reconnecting…';
+   $('callHint').textContent='Connection lost. Reconnecting without PIN… Keep this page open.';
+   $('qualityPill').textContent='● Reconnecting';
+   updateCallControls();
+   clearTimeout(leaveTimer);
+   leaveTimer=setTimeout(()=>{if(!connected)finishCall('The other person did not reconnect.',true);},120000);
+  }
+ });
+ startSignalLoop();
 }
 async function createRoom(){
-  setBusy(true);
-  status($('homeStatus'),'Requesting microphone'+(mode==='video'?' and camera':'')+' access…');
-  try{
-    localStream=await getLocalMedia(mode==='video');
-    await enterRoom(makePin(),true);
-    $('pinDisplay').innerHTML=roomPin.split('').map(d=>`<span class="pin-digit">${d}</span>`).join('');
-    showScreen($('waitingScreen'));updateLocalPreview();
-    status($('waitingStatus'),'Room ready • First correct PIN entry will use this PIN. Waiting…','good');
-  }catch(e){
-    cleanup(false);status($('homeStatus'),e?.message||'Could not create room. Allow mic/camera and try again.','bad');showScreen($('homeScreen'));
-  }finally{setBusy(false);}
+ setBusy(true);
+ status($('homeStatus'),'Requesting microphone access…');
+ try{
+  videoActive=false;audioOnlyMode=true;
+  localStream=await getLocalMedia(false);
+  await enterRoom(makePin(),true);
+  $('pinDisplay').innerHTML=roomPin.split('').map(d=>`<span class="pin-digit">${d}</span>`).join('');
+  showScreen($('waitingScreen'));updateLocalPreview();
+  status($('waitingStatus'),'Room ready • First correct PIN entry will use this PIN. Waiting…','good');
+ }catch(e){
+  cleanup(false);status($('homeStatus'),e?.message||'Could not create room. Allow mic and try again.','bad');showScreen($('homeScreen'));
+ }finally{setBusy(false);}
 }
 async function joinCall(){
-  const pin=enteredPin();
-  if(!/^\d{4}$/.test(pin)){status($('homeStatus'),'Please enter all four PIN digits.','warn');pinBoxes()[0].focus();return;}
-  setBusy(true);
-  status($('homeStatus'),'Requesting microphone'+(mode==='video'?' and camera':'')+' access…');
-  try{
-    localStream=await getLocalMedia(mode==='video');
-    await enterRoom(pin,false);
-    showScreen($('callScreen'));$('callPin').textContent=pin;$('callTimer').textContent='Connecting…';
-    $('callHint').textContent='Checking PIN…';updateLocalPreview();
-    clearTimeout(joinTimeout);
-    joinTimeout=setTimeout(()=>{if(!connected)$('callHint').textContent='Still waiting. Check PIN, or host has not created room yet.';},30000);
-  }catch(e){
-    cleanup(false);status($('homeStatus'),e?.message||'Could not join room. Allow mic/camera and try again.','bad');showScreen($('homeScreen'));
-  }finally{setBusy(false);}
+ const pin=enteredPin();
+ if(!/^\d{4}$/.test(pin)){status($('homeStatus'),'Please enter all four PIN digits.','warn');pinBoxes()[0].focus();return;}
+ setBusy(true);
+ status($('homeStatus'),'Requesting microphone access…');
+ try{
+  videoActive=false;audioOnlyMode=true;
+  localStream=await getLocalMedia(false);
+  await enterRoom(pin,false);
+  showScreen($('callScreen'));$('callPin').textContent=pin;$('callTimer').textContent='Connecting…';
+  $('callHint').textContent='Checking PIN…';updateLocalPreview();
+  clearTimeout(joinTimeout);
+  joinTimeout=setTimeout(()=>{if(!connected)$('callHint').textContent='Still connecting… Check PIN and internet. Keep this page open.';},30000);
+ }catch(e){
+  cleanup(false);status($('homeStatus'),e?.message||'Could not join room. Allow mic and try again.','bad');showScreen($('homeScreen'));
+ }finally{setBusy(false);}
 }
 async function resumeCall(){
-  const s=loadSession();if(!s)return;
-  setBusy(true);setMode(s.mode||'voice');
-  status($('homeStatus'),'Resuming call without PIN…');
-  try{
-    localStream=await getLocalMedia(!!s.videoActive);
-    await enterRoom(s.pin,!!s.host,s);
-    if(s.used||!s.host){
-      showScreen($('callScreen'));$('callPin').textContent=s.pin;$('callTimer').textContent='Reconnecting…';
-      $('liveBadge').textContent='Reconnecting…';$('callHint').textContent='Reconnecting without PIN…';
-    }else{
-      $('pinDisplay').innerHTML=s.pin.split('').map(d=>`<span class="pin-digit">${d}</span>`).join('');
-      showScreen($('waitingScreen'));
-      status($('waitingStatus'),'Room resumed • PIN still valid until first use. Waiting…','good');
-    }
-    updateLocalPreview();
-  }catch(e){
-    cleanup(false);status($('homeStatus'),e?.message||'Could not resume. Allow mic/camera and try again.','bad');showScreen($('homeScreen'));
-  }finally{setBusy(false);}
+ const s=loadSession();if(!s)return;
+ setBusy(true);
+ status($('homeStatus'),'Resuming call without PIN…');
+ try{
+  videoActive=!!s.videoActive;audioOnlyMode=!videoActive;
+  localStream=await getLocalMedia(!!s.videoActive);
+  await enterRoom(s.pin,!!s.host,s);
+  if(s.used||!s.host){
+   showScreen($('callScreen'));$('callPin').textContent=s.pin;$('callTimer').textContent='Reconnecting…';
+   $('liveBadge').textContent='Reconnecting…';$('callHint').textContent='Reconnecting without PIN…';
+  }else{
+   $('pinDisplay').innerHTML=s.pin.split('').map(d=>`<span class="pin-digit">${d}</span>`).join('');
+   showScreen($('waitingScreen'));
+   status($('waitingStatus'),'Room resumed • PIN still valid until first use. Waiting…','good');
+  }
+  updateLocalPreview();
+ }catch(e){
+  cleanup(false);status($('homeStatus'),e?.message||'Could not resume. Allow mic/camera and try again.','bad');showScreen($('homeScreen'));
+ }finally{setBusy(false);}
 }
 function cleanup(clearSaved=true){
-  clearInterval(timerId);clearInterval(qualityId);clearInterval(helloTimer);clearInterval(claimTimer);clearTimeout(joinTimeout);clearTimeout(leaveTimer);
-  try{wakeLock?.release();}catch(e){}wakeLock=null;
-  try{room?.leave();}catch(e){}room=null;
-  try{localStream?.getTracks().forEach(t=>t.stop());}catch(e){}localStream=null;remoteStream=null;
-  remoteAudio.pause();remoteAudio.srcObject=null;
-  $('remoteVideo').srcObject=null;$('localVideo').srcObject=null;$('waitingVideo').srcObject=null;
-  allowedPeerId=null;connected=false;everConnected=false;granted=false;streamSentTo.clear();callStartedAt=0;
-  if(clearSaved)clearSession();
+ clearInterval(timerId);clearInterval(qualityId);clearInterval(signalTimer);clearTimeout(joinTimeout);clearTimeout(leaveTimer);
+ try{wakeLock?.release();}catch(e){}wakeLock=null;
+ try{room?.leave();}catch(e){}room=null;
+ try{localStream?.getTracks().forEach(t=>t.stop());}catch(e){}localStream=null;remoteStream=null;
+ remoteAudio.pause();remoteAudio.srcObject=null;
+ $('remoteVideo').srcObject=null;$('localVideo').srcObject=null;$('waitingVideo').srcObject=null;
+ allowedPeerId=null;connected=false;everConnected=false;granted=false;streamSentTo.clear();callStartedAt=0;
+ if(clearSaved)clearSession();
 }
 function finishCall(message,clearSaved=true){
-  if(closing)return;closing=true;cleanup(clearSaved);
-  muted=false;camOn=false;speakerOn=false;videoActive=false;roomPin='';lockedDeviceId=null;
-  /* Reset the call screen so the next call starts clean */
-  $('muteBtn').classList.remove('active');$('muteLabel').textContent='Mute';
-  $('speakerBtn').classList.remove('active');$('speakerLabel').textContent='Speaker';
-  $('callTimer').textContent='00:00';$('lockTimer').textContent='00:00';
-  $('qualityPill').textContent='● Checking quality';
-  locked=false;exitFullscreen();resetUnlock();
-  $('lockScreen').classList.add('hidden');$('endModal').classList.add('hidden');
-  updateLocalPreview();
-  showScreen($('homeScreen'));status($('homeStatus'),message||'Call ended.','');setBusy(false);updateResumeBox();
-  setTimeout(()=>closing=false,300);
+ if(closing)return;closing=true;cleanup(clearSaved);
+ muted=false;camOn=false;speakerOn=false;videoActive=false;audioOnlyMode=true;roomPin='';lockedDeviceId=null;
+ $('muteBtn').classList.remove('active');$('muteLabel').textContent='Mute';
+ $('speakerBtn').classList.remove('active');$('speakerLabel').textContent='Speaker';
+ $('callTimer').textContent='00:00';$('lockTimer').textContent='00:00';
+ $('qualityPill').textContent='● Checking quality';
+ locked=false;exitFullscreen();resetUnlock();
+ $('lockScreen').classList.add('hidden');$('endModal').classList.add('hidden');
+ updateLocalPreview();
+ showScreen($('homeScreen'));status($('homeStatus'),message||'Call ended.','');setBusy(false);updateResumeBox();
+ setTimeout(()=>closing=false,300);
 }
 async function endCall(){
-  try{sendBye&&allowedPeerId&&sendBye({ended:true},allowedPeerId);}catch(e){}
-  await new Promise(r=>setTimeout(r,300));
-  finishCall('Call ended.',true);
+ try{sendBye&&allowedPeerId&&sendBye({ended:true},allowedPeerId);}catch(e){}
+ await new Promise(r=>setTimeout(r,300));
+ finishCall('Call ended.',true);
 }
 async function sharePin(){
-  const text='Join my PulseVoice call with PIN: '+roomPin;
-  const url=new URL(location.href);url.searchParams.set('pin',roomPin);url.searchParams.set('mode',mode);
-  try{
-    if(navigator.share)await navigator.share({title:'PulseVoice call',text,url:url.toString()});
-    else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text+'\n'+url.toString());status($('waitingStatus'),'PIN and link copied.','good');}
-    else window.prompt('Copy this PIN:',roomPin);
-  }catch(e){if(e?.name!=='AbortError')status($('waitingStatus'),'Sharing not available. Copy PIN instead.','warn');}
+ const text='Join my PulseVoice call with PIN: '+roomPin;
+ const url=new URL(location.href);url.searchParams.set('pin',roomPin);url.searchParams.delete('mode');
+ try{
+  if(navigator.share)await navigator.share({title:'PulseVoice call',text,url:url.toString()});
+  else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text+'\n'+url.toString());status($('waitingStatus'),'PIN and link copied.','good');}
+  else window.prompt('Copy this PIN:',roomPin);
+ }catch(e){if(e?.name!=='AbortError')status($('waitingStatus'),'Sharing not available. Copy PIN instead.','warn');}
 }
 async function copyPin(){
-  try{await navigator.clipboard.writeText(roomPin);status($('waitingStatus'),'PIN copied.','good');}
-  catch(e){window.prompt('Copy your 4-digit PIN:',roomPin);}
+ try{await navigator.clipboard.writeText(roomPin);status($('waitingStatus'),'PIN copied.','good');}
+ catch(e){window.prompt('Copy your 4-digit PIN:',roomPin);}
 }
 async function turnCameraOn(){
-  if(localStream&&localStream.getVideoTracks().length){
-    camOn=true;localStream.getVideoTracks().forEach(t=>t.enabled=true);
-  }else if(localStream){
-    facingMode='user';
-    const s=await navigator.mediaDevices.getUserMedia({audio:false,video:videoConstraints(selectedCamId)});
-    camOn=true;await replaceTrack('video',s.getVideoTracks()[0]);
-  }
-  videoActive=true;updateLocalPreview();
+ audioOnlyMode=false;
+ if(localStream&&localStream.getVideoTracks().length){
+  camOn=true;localStream.getVideoTracks().forEach(t=>t.enabled=true);
+ }else if(localStream){
+  facingMode='user';
+  const s=await navigator.mediaDevices.getUserMedia({audio:false,video:videoConstraints(selectedCamId)});
+  camOn=true;await replaceTrack('video',s.getVideoTracks()[0]);
+ }
+ videoActive=true;
+ try{sendMode&&allowedPeerId&&sendMode({video:true},allowedPeerId);}catch(e){}
+ updateLocalPreview();
+}
+function switchToAudio(){
+ audioOnlyMode=true;videoActive=false;camOn=false;
+ localStream?.getVideoTracks().forEach(t=>t.enabled=false);
+ if(document.fullscreenElement)exitFullscreen();
+ try{sendMode&&allowedPeerId&&sendMode({video:false},allowedPeerId);}catch(e){}
+ $('callHint').textContent='Audio call.';
+ updateLocalPreview();
 }
 async function populateSettings(){
-  const micSelect=$('micSelect'),camSelect=$('camSelect');
-  micSelect.innerHTML='<option value="">Automatic / Headset preferred</option>';
-  camSelect.innerHTML='<option value="">Automatic camera</option>';
-  try{
-    const devices=await navigator.mediaDevices.enumerateDevices();
-    devices.filter(d=>d.kind==='audioinput').forEach((d,i)=>{
-      const o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||('Microphone '+(i+1));micSelect.appendChild(o);
-    });
-    devices.filter(d=>d.kind==='videoinput').forEach((d,i)=>{
-      const o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||('Camera '+(i+1));camSelect.appendChild(o);
-    });
-    micSelect.value=selectedMicId;camSelect.value=selectedCamId;
-  }catch(e){}
+ const micSelect=$('micSelect'),camSelect=$('camSelect');
+ micSelect.innerHTML='<option value="">Automatic / Headset preferred</option>';
+ camSelect.innerHTML='<option value="">Automatic camera</option>';
+ try{
+  const devices=await navigator.mediaDevices.enumerateDevices();
+  devices.filter(d=>d.kind==='audioinput').forEach((d,i)=>{
+   const o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||('Microphone '+(i+1));micSelect.appendChild(o);
+  });
+  devices.filter(d=>d.kind==='videoinput').forEach((d,i)=>{
+   const o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||('Camera '+(i+1));camSelect.appendChild(o);
+  });
+  micSelect.value=selectedMicId;camSelect.value=selectedCamId;
+ }catch(e){}
 }
 async function applySettings(){
-  selectedMicId=$('micSelect').value;selectedCamId=$('camSelect').value;
-  try{
-    if(localStream&&selectedMicId){
-      const s=await navigator.mediaDevices.getUserMedia({audio:audioConstraints(selectedMicId),video:false});
-      await replaceTrack('audio',s.getAudioTracks()[0]);
-    }
-    if(localStream&&selectedCamId&&localStream.getVideoTracks().length){
-      const s=await navigator.mediaDevices.getUserMedia({audio:false,video:videoConstraints(selectedCamId)});
-      const track=s.getVideoTracks()[0];track.enabled=camOn;
-      await replaceTrack('video',track);
-    }
-    $('settingsModal').classList.add('hidden');
-  }catch(e){alert('Could not apply selected device.');}
+ selectedMicId=$('micSelect').value;selectedCamId=$('camSelect').value;
+ try{
+  if(localStream&&selectedMicId){
+   const s=await navigator.mediaDevices.getUserMedia({audio:audioConstraints(selectedMicId),video:false});
+   await replaceTrack('audio',s.getAudioTracks()[0]);
+  }
+  if(localStream&&selectedCamId&&localStream.getVideoTracks().length){
+   const s=await navigator.mediaDevices.getUserMedia({audio:false,video:videoConstraints(selectedCamId)});
+   const track=s.getVideoTracks()[0];track.enabled=camOn;
+   await replaceTrack('video',track);
+  }
+  $('settingsModal').classList.add('hidden');
+ }catch(e){alert('Could not apply selected device.');}
 }
 $('createBtn').onclick=createRoom;
 $('joinBtn').onclick=joinCall;
@@ -686,35 +658,46 @@ $('discardResumeBtn').onclick=()=>{clearSession();status($('homeStatus'),'Saved 
 $('shareBtn').onclick=sharePin;
 $('copyPinBtn').onclick=copyPin;
 $('cancelRoomBtn').onclick=()=>finishCall('Room cancelled.',true);
-$('muteBtn').onclick=()=>{
-  muted=!muted;applyMicEnabled();
-  $('muteBtn').classList.toggle('active',muted);$('muteLabel').textContent=muted?'Unmute':'Mute';
-};
+function toggleMute(){
+ muted=!muted;applyMicEnabled();
+ $('muteBtn').classList.toggle('active',muted);$('muteLabel').textContent=muted?'Unmute':'Mute';
+}
+$('muteBtn').onclick=toggleMute;
+$('fsMuteBtn').onclick=toggleMute;
 $('switchVideoBtn').onclick=async()=>{
-  try{await turnCameraOn();$('callHint').textContent='Video call started. Front camera is on.';}
-  catch(e){$('callHint').textContent='Camera permission denied or camera unavailable.';}
+ try{await turnCameraOn();$('callHint').textContent='Video call started. Front camera is on.';}
+ catch(e){$('callHint').textContent='Camera permission denied or camera unavailable.';}
 };
+$('switchAudioBtn').onclick=switchToAudio;
 $('camBtn').onclick=async()=>{
-  try{
-    if(camOn){camOn=false;localStream?.getVideoTracks().forEach(t=>t.enabled=false);updateLocalPreview();}
-    else await turnCameraOn();
-  }catch(e){$('callHint').textContent='Camera permission denied or camera unavailable.';}
+ try{
+  if(camOn){camOn=false;localStream?.getVideoTracks().forEach(t=>t.enabled=false);updateLocalPreview();}
+  else await turnCameraOn();
+ }catch(e){$('callHint').textContent='Camera permission denied or camera unavailable.';}
 };
 $('flipBtn').onclick=async()=>{
-  try{
-    facingMode=facingMode==='user'?'environment':'user';selectedCamId='';
-    const s=await navigator.mediaDevices.getUserMedia({audio:false,video:videoConstraints('')});
-    const track=s.getVideoTracks()[0];camOn=true;track.enabled=true;
-    await replaceTrack('video',track);
-    $('callHint').textContent=facingMode==='user'?'Front camera':'Back camera';
-  }catch(e){$('callHint').textContent='Could not flip camera on this device.';}
+ try{
+  facingMode=facingMode==='user'?'environment':'user';selectedCamId='';
+  const s=await navigator.mediaDevices.getUserMedia({audio:false,video:videoConstraints('')});
+  const track=s.getVideoTracks()[0];camOn=true;audioOnlyMode=false;track.enabled=true;
+  await replaceTrack('video',track);
+  $('callHint').textContent=facingMode==='user'?'Front camera':'Back camera';
+ }catch(e){$('callHint').textContent='Could not flip camera on this device.';}
 };
 $('speakerBtn').onclick=()=>{
-  speakerOn=!speakerOn;
-  remoteAudio.volume = speakerOn ? 0.65 : 0.4;
-  $('speakerBtn').classList.toggle('active',speakerOn);
-  $('speakerLabel').textContent=speakerOn?'Speaker On':'Speaker';
-  $('callHint').textContent=speakerOn?'Louder playback. Echo risk higher — prefer headphones.':'Normal volume (better against echo).';
+ speakerOn=!speakerOn;
+ remoteAudio.volume=speakerOn?.65:.4;
+ $('speakerBtn').classList.toggle('active',speakerOn);
+ $('speakerLabel').textContent=speakerOn?'Speaker On':'Speaker';
+ $('callHint').textContent=speakerOn?'Louder playback. Echo risk higher — prefer headphones.':'Normal volume (better against echo).';
+};
+$('fsBtn').onclick=()=>{
+ if(document.fullscreenElement)exitFullscreen();
+ else enterFullscreen($('videoStage'));
+};
+$('fsEndBtn').onclick=()=>{
+ exitFullscreen();
+ setTimeout(()=>{$('endTitle').textContent='End this call?';$('endModal').classList.remove('hidden');},250);
 };
 async function openSettings(){await populateSettings();$('settingsModal').classList.remove('hidden');}
 $('settingsBtn').onclick=openSettings;
@@ -722,83 +705,80 @@ $('callSettingsBtn').onclick=openSettings;
 $('closeSettingsBtn').onclick=()=>$('settingsModal').classList.add('hidden');
 $('applySettingsBtn').onclick=applySettings;
 
-/* ---------- Lock screen + iPhone-style slide to unlock ---------- */
 const unlockTrack=$('unlockTrack'),unlockKnob=$('unlockKnob'),unlockText=$('unlockText');
 let slideOffset=0,sliding=false,slideStartX=0;
 const slideMax=()=>Math.max(1,unlockTrack.clientWidth-unlockKnob.offsetWidth-12);
 function paintSlide(){
-  unlockKnob.style.transform=`translateX(${slideOffset}px)`;
-  unlockText.style.opacity=String(Math.max(0,1-(slideOffset/slideMax())*1.6));
+ unlockKnob.style.transform=`translateX(${slideOffset}px)`;
+ unlockText.style.opacity=String(Math.max(0,1-(slideOffset/slideMax())*1.6));
 }
 function resetUnlock(){slideOffset=0;sliding=false;unlockKnob.style.transition='none';unlockText.style.transition='none';paintSlide();}
 function unlock(){
-  locked=false;
-  $('lockScreen').classList.add('hidden');
-  resetUnlock();syncFsHint();exitFullscreen();
+ locked=false;
+ $('lockScreen').classList.add('hidden');
+ resetUnlock();syncFsHint();exitFullscreen();
 }
 unlockKnob.addEventListener('pointerdown',e=>{
-  e.preventDefault();sliding=true;slideStartX=e.clientX-slideOffset;
-  unlockKnob.style.transition='none';unlockText.style.transition='none';
-  try{unlockKnob.setPointerCapture(e.pointerId);}catch(_){}
+ e.preventDefault();sliding=true;slideStartX=e.clientX-slideOffset;
+ unlockKnob.style.transition='none';unlockText.style.transition='none';
+ try{unlockKnob.setPointerCapture(e.pointerId);}catch(_){}
 });
 unlockKnob.addEventListener('pointermove',e=>{
-  if(!sliding)return;
-  slideOffset=Math.max(0,Math.min(slideMax(),e.clientX-slideStartX));
-  paintSlide();
+ if(!sliding)return;
+ slideOffset=Math.max(0,Math.min(slideMax(),e.clientX-slideStartX));
+ paintSlide();
 });
 function releaseSlide(){
-  if(!sliding)return;
-  sliding=false;
-  const done=slideOffset>=slideMax()*.85;
-  unlockKnob.style.transition='transform .28s cubic-bezier(.2,.8,.2,1)';
-  unlockText.style.transition='opacity .28s';
-  slideOffset=0;paintSlide();
-  if(done)unlock();
+ if(!sliding)return;
+ sliding=false;
+ const done=slideOffset>=slideMax()*.85;
+ unlockKnob.style.transition='transform .28s cubic-bezier(.2,.8,.2,1)';
+ unlockText.style.transition='opacity .28s';
+ slideOffset=0;paintSlide();
+ if(done)unlock();
 }
 unlockKnob.addEventListener('pointerup',releaseSlide);
 unlockKnob.addEventListener('pointercancel',releaseSlide);
 
 $('lockBtn').onclick=()=>{
-  if(videoActive)return;
-  locked=true;resetUnlock();
-  $('lockTimer').textContent=$('callTimer').textContent;
-  $('lockScreen').classList.remove('hidden');
-  enterFullscreen().then(syncFsHint);   /* must be requested straight from the tap */
+ if(videoActive)return;
+ locked=true;resetUnlock();
+ $('lockTimer').textContent=$('callTimer').textContent;
+ $('lockScreen').classList.remove('hidden');
+ enterFullscreen().then(syncFsHint);
 };
 $('lockScreen').addEventListener('click',e=>{
-  if(locked&&!document.fullscreenElement&&!e.target.closest('#unlockTrack'))enterFullscreen().then(syncFsHint);
+ if(locked&&!document.fullscreenElement&&!e.target.closest('#unlockTrack'))enterFullscreen().then(syncFsHint);
 });
 document.addEventListener('contextmenu',e=>{if(locked)e.preventDefault();});
 
-/* ---------- Ending the call safely ---------- */
 $('hangupBtn').onclick=()=>{$('endTitle').textContent='End this call?';$('endModal').classList.remove('hidden');};
 $('keepBtn').onclick=()=>{$('endModal').classList.add('hidden');};
 $('confirmEndBtn').onclick=endCall;
 window.addEventListener('popstate',()=>{
-  if(!room||closing)return;
-  history.pushState({pulseVoiceCall:true},'',location.href);   /* keep the back button trapped */
-  if(locked)return;                                            /* ignore back while locked */
-  $('endTitle').textContent='Exit call?';
-  $('endModal').classList.remove('hidden');
+ if(!room||closing)return;
+ history.pushState({pulseVoiceCall:true},'',location.href);
+ if(locked)return;
+ $('endTitle').textContent='Exit call?';
+ $('endModal').classList.remove('hidden');
 });
 window.addEventListener('beforeunload',e=>{
-  if(room&&!closing){e.preventDefault();e.returnValue='';}
+ if(room&&!closing){e.preventDefault();e.returnValue='';}
 });
 
 pinBoxes().forEach((input,i)=>{
-  input.addEventListener('input',()=>{input.value=input.value.replace(/\D/g,'').slice(-1);if(input.value&&i<3)pinBoxes()[i+1].focus();});
-  input.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!input.value&&i>0)pinBoxes()[i-1].focus();if(e.key==='Enter')joinCall();});
-  input.addEventListener('paste',e=>{
-    const t=(e.clipboardData||window.clipboardData).getData('text').replace(/\D/g,'').slice(0,4);
-    if(t){e.preventDefault();pinBoxes().forEach((b,j)=>b.value=t[j]||'');pinBoxes()[Math.min(t.length,3)].focus();}
-  });
+ input.addEventListener('input',()=>{input.value=input.value.replace(/\D/g,'').slice(-1);if(input.value&&i<3)pinBoxes()[i+1].focus();});
+ input.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!input.value&&i>0)pinBoxes()[i-1].focus();if(e.key==='Enter')joinCall();});
+ input.addEventListener('paste',e=>{
+  const t=(e.clipboardData||window.clipboardData).getData('text').replace(/\D/g,'').slice(0,4);
+  if(t){e.preventDefault();pinBoxes().forEach((b,j)=>b.value=t[j]||'');pinBoxes()[Math.min(t.length,3)].focus();}
+ });
 });
 const params=new URLSearchParams(location.search);
-if(params.get('mode')==='video')setMode('video');
 const urlPin=params.get('pin');
 if(/^\d{4}$/.test(urlPin||'')){
-  pinBoxes().forEach((b,i)=>b.value=urlPin[i]);
-  status($('homeStatus'),'PIN loaded from link. Press Join Call to connect.','good');
+ pinBoxes().forEach((b,i)=>b.value=urlPin[i]);
+ status($('homeStatus'),'PIN loaded from link. Press Join Call to connect.','good');
 }
 </script>
 </body>
