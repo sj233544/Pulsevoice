@@ -52,6 +52,9 @@ button,input,select{font:inherit}button{border:0;cursor:pointer;transition:trans
 .local-video{position:absolute;right:10px;bottom:10px;width:26%;max-width:126px;min-width:82px;aspect-ratio:4/3;object-fit:cover;border-radius:13px;border:1px solid var(--border-strong);background:var(--surface-inset);z-index:2}
 .local-placeholder{position:absolute;z-index:2;display:grid;place-items:center;text-align:center;color:var(--text);background:var(--surface-inset);border:1px solid var(--border);font-size:13px;line-height:1.45;padding:16px}
 .local-placeholder svg{width:44px;height:44px;color:var(--text);margin:0 auto 10px;display:block}
+.local-freeze{position:absolute;right:10px;bottom:10px;width:26%;max-width:126px;min-width:82px;aspect-ratio:4/3;object-fit:cover;border-radius:13px;border:1px solid var(--border-strong);z-index:3;pointer-events:none;background:#08090b}
+.video-stage.split .local-freeze{left:50%;right:auto;top:0;bottom:auto;width:50%;height:100%;max-width:none;min-width:0;aspect-ratio:auto;border:0;border-left:1px solid var(--border-strong);border-radius:0}
+.video-stage:fullscreen .local-freeze,.video-stage.split:fullscreen .local-freeze{left:16px;right:auto;top:54px;bottom:auto;width:34%;height:auto;max-width:240px;min-width:140px;aspect-ratio:var(--local-ar,16/9);border:1px solid var(--border-strong);border-radius:13px}
 .video-stage.split .local-placeholder{left:50%;top:0;width:50%;height:100%;border:0;border-left:1px solid var(--border-strong)}
 .quality-pill{position:absolute;left:12px;top:12px;z-index:3;background:rgba(17,18,21,.78);backdrop-filter:blur(8px);border:1px solid var(--border-strong);border-radius:30px;padding:7px 11px;font-size:11px;color:var(--text)}
 .fs-btn{position:absolute;right:12px;top:12px;z-index:4;background:rgba(17,18,21,.78);backdrop-filter:blur(8px);color:var(--text);border:1px solid var(--border-strong);border-radius:30px;padding:8px 12px;font-size:11px;font-weight:700;display:flex;align-items:center;gap:6px}.fs-btn .ic svg{width:14px;height:14px}
@@ -63,8 +66,8 @@ button,input,select{font:inherit}button{border:0;cursor:pointer;transition:trans
 .video-stage:fullscreen{width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;background:#000}
 .video-stage:fullscreen>video,.video-stage.split:fullscreen>video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain}
 .video-stage:fullscreen .video-placeholder,.video-stage.split:fullscreen .video-placeholder{right:0}
-.video-stage:fullscreen .local-video,.video-stage.split:fullscreen .local-video{left:16px;right:auto;top:54px;bottom:auto;width:44%;height:auto;max-width:312px;min-width:176px;aspect-ratio:var(--local-ar,16/9);object-fit:cover;border:1px solid var(--border-strong);border-radius:13px}
-.video-stage:fullscreen .local-placeholder,.video-stage.split:fullscreen .local-placeholder{left:16px;top:54px;width:44%;height:auto;max-width:312px;min-width:176px;aspect-ratio:var(--local-ar,16/9);border:1px solid var(--border-strong);border-radius:13px}
+.video-stage:fullscreen .local-video,.video-stage.split:fullscreen .local-video{left:16px;right:auto;top:54px;bottom:auto;width:34%;height:auto;max-width:240px;min-width:140px;aspect-ratio:var(--local-ar,16/9);object-fit:cover;border:1px solid var(--border-strong);border-radius:13px}
+.video-stage:fullscreen .local-placeholder,.video-stage.split:fullscreen .local-placeholder{left:16px;top:54px;width:34%;height:auto;max-width:240px;min-width:140px;aspect-ratio:var(--local-ar,16/9);border:1px solid var(--border-strong);border-radius:13px}
 .video-stage:fullscreen .quality-pill{display:none}.video-stage:fullscreen .fs-controls{display:flex}.video-stage:fullscreen .fs-btn{top:54px;right:16px}
 .call-top{text-align:center;margin-bottom:14px}.live-badge{display:inline-flex;gap:7px;border:1px solid var(--border-strong);background:var(--surface-elevated);color:var(--text);border-radius:30px;padding:7px 12px;font-size:11px;font-weight:600}
 .timer{font-family:"JetBrains Mono",monospace;font-size:38px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;color:var(--text);letter-spacing:-.5px}
@@ -75,9 +78,10 @@ button,input,select{font:inherit}button{border:0;cursor:pointer;transition:trans
 .control-icon .ic svg{width:26px;height:26px}
 .control:hover .control-icon{border-color:var(--border-strong);background:#2d313b}
 .control.active{color:var(--text)}.control.active .control-icon{border-color:var(--accent);color:var(--accent-text);background:var(--accent);box-shadow:0 4px 16px rgba(238,240,244,.22)}
-.hangup{grid-column:3;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,var(--danger-start),var(--danger-end));color:#fff;box-shadow:0 6px 18px rgba(184,50,62,.35)}
+.hangup{display:grid;place-items:center;justify-self:center;width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,var(--danger-start),var(--danger-end));color:#fff;box-shadow:0 6px 18px rgba(184,50,62,.35)}
 .hangup .ic svg{width:26px;height:26px;transform:rotate(135deg)}
-.hangup-wrap{grid-column:3;display:grid;justify-items:center;gap:8px;color:var(--muted);font-size:11px;font-weight:600;line-height:1.25;text-align:center}
+.hangup-wrap{grid-column:3;width:76px;display:grid;justify-items:center;align-content:start;gap:8px;color:var(--muted);font-size:11px;font-weight:600;line-height:1.25;text-align:center}
+#callHint{min-height:18px}
 .footer{text-align:center;color:#787d8a;font-size:10.5px;line-height:1.6;margin:18px 8px 0}
 .modal-backdrop{position:fixed;inset:0;background:rgba(9,10,12,.78);backdrop-filter:blur(10px);display:grid;place-items:center;padding:20px;z-index:20}
 .modal{width:min(100%,380px);background:linear-gradient(155deg,#22252c,#16181d);border:1px solid var(--border-strong);border-radius:22px;padding:25px;box-shadow:var(--shadow)}
@@ -95,7 +99,7 @@ button,input,select{font:inherit}button{border:0;cursor:pointer;transition:trans
 .unlock-knob{position:absolute;left:6px;top:6px;width:60px;height:60px;border-radius:50%;background:linear-gradient(180deg,#f4f5f8,#cfd4dd);color:#111215;display:grid;place-items:center;touch-action:none;cursor:grab;box-shadow:0 2px 10px rgba(0,0,0,.65)}
 .unlock-knob svg{width:26px;height:26px}
 @media (prefers-reduced-motion:reduce){.unlock-label span{animation:none;background:none;color:#cfd4dd}}
-@media(max-width:390px){body{padding:17px 12px 28px}.card{padding:19px}.pin-digit{width:52px;height:60px}.timer{font-size:34px}.controls{grid-template-columns:repeat(3,68px);gap:14px 12px}.control{width:68px}.unlock-label span{font-size:20px}.local-video{width:27%;min-width:76px}}
+@media(max-width:390px){body{padding:17px 12px 28px}.card{padding:19px}.pin-digit{width:52px;height:60px}.timer{font-size:34px}.controls{grid-template-columns:repeat(3,68px);gap:14px 12px}.control,.hangup-wrap{width:68px}.unlock-label span{font-size:20px}.local-video{width:27%;min-width:76px}}
 </style>
 </head>
 <body>
@@ -153,6 +157,7 @@ button,input,select{font:inherit}button{border:0;cursor:pointer;transition:trans
 <video id="remoteVideo" autoplay muted playsinline></video>
 <div class="video-placeholder" id="remotePlaceholder"><div><span id="remotePlaceholderIcon"></span><div id="remotePlaceholderText">Voice call</div></div></div>
 <video id="localVideo" class="local-video hidden" autoplay muted playsinline></video>
+<canvas id="localFreeze" class="local-freeze hidden"></canvas>
 <div id="localPlaceholder" class="local-placeholder hidden"><div><span id="localPlaceholderIcon"></span><div>Turn on your camera</div></div></div>
 <div class="fs-controls">
 <button id="fsMuteBtn" type="button" aria-label="Mute"><span class="ic" id="fsMuteIcon"></span></button>
@@ -505,6 +510,18 @@ function syncLocalAspect(){
 }
 $('localVideo').addEventListener('loadedmetadata',syncLocalAspect);
 $('localVideo').addEventListener('resize',syncLocalAspect);
+function snapshotLocalFrame(){
+ const v=$('localVideo'),c=$('localFreeze');
+ if(!v.videoWidth||!v.videoHeight)return;
+ c.width=v.videoWidth;c.height=v.videoHeight;
+ try{c.getContext('2d').drawImage(v,0,0,c.width,c.height);c.classList.remove('hidden');}catch(e){}
+}
+function hideLocalFreezeSoon(){
+ const v=$('localVideo'),c=$('localFreeze');
+ const done=()=>setTimeout(()=>c.classList.add('hidden'),120);
+ if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(done);
+ else setTimeout(done,450);
+}
 function refreshRemoteVideo(){
  if(!remoteStream)return;
  const v=$('remoteVideo');
@@ -605,8 +622,8 @@ async function replaceTrack(kind,newTrack){
   if(sender)await sender.replaceTrack(newTrack);
   else{try{room.addTrack(newTrack,localStream,allowedPeerId);}catch(e){}}
  }
- if(old&&old!==newTrack){localStream.removeTrack(old);old.stop();}
  if(!localStream.getTracks().includes(newTrack))localStream.addTrack(newTrack);
+ if(old&&old!==newTrack){localStream.removeTrack(old);setTimeout(()=>{try{old.stop();}catch(e){}},300);}
  if(kind==='audio'){
   applyMicEnabled();
   try{await newTrack.applyConstraints({echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1});}catch(e){}
@@ -845,6 +862,7 @@ function cleanup(clearSaved=true){
  try{localStream?.getTracks().forEach(t=>t.stop());}catch(e){}localStream=null;remoteStream=null;
  remoteAudio.pause();remoteAudio.srcObject=null;
  $('remoteVideo').srcObject=null;$('localVideo').srcObject=null;$('waitingVideo').srcObject=null;
+ $('localFreeze').classList.add('hidden');
  allowedPeerId=null;connected=false;everConnected=false;granted=false;streamSentTo.clear();callStartedAt=0;
  if(clearSaved)clearSession();
 }
@@ -911,6 +929,7 @@ async function toggleCamera(){
 async function flipCamera(){
  if(flipping||!localStream||!camOn)return;
  flipping=true;$('flipBtn').disabled=true;$('fsFlipBtn').disabled=true;
+ snapshotLocalFrame();
  const previousFacing=facingMode;
  const target=previousFacing==='user'?'environment':'user';
  const oldTrack=localStream.getVideoTracks()[0];
@@ -938,7 +957,7 @@ async function flipCamera(){
   $('callHint').textContent='Could not flip camera on this device/browser.';
  }finally{
   flipping=false;$('flipBtn').disabled=false;$('fsFlipBtn').disabled=false;
-  updateLocalPreview();
+  updateLocalPreview();syncLocalAspect();hideLocalFreezeSoon();
  }
 }
 async function switchToAudio(){
