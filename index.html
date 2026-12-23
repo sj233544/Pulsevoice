@@ -7,171 +7,91 @@
 <meta name="description" content="PulseVoice — private browser-to-browser voice and video calls with a four-digit room PIN.">
 <title>PulseVoice — Private Voice &amp; Video Calls</title>
 <link rel="preconnect" href="https://esm.run" crossorigin>
-<link rel="modulepreload" href="https://esm.run">
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com" rel="stylesheet">
+<link rel="modulepreload" href="https://esm.run/trystero@0.21.5/nostr">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  color-scheme:dark;
-  --bg:#111215;
-  --bg-top:#1c1e24;
-  --surface:#191b20;
-  --surface-elevated:#22252c;
-  --surface-inset:#101114;
-  --border:rgba(238,240,244,0.09);
-  --border-strong:rgba(238,240,244,0.22);
-  --text:#eef0f4;
-  --muted:#959aa6;
-  --accent:#eef0f4;
-  --accent-text:#111215;
-  --danger-start:#e05a63;
-  --danger-end:#b8323e;
-  --shadow:0 24px 60px rgba(0,0,0,0.48);
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{min-height:100%;margin:0}
-body{
-  font-family:"Plus Jakarta Sans",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  background:radial-gradient(ellipse at 50% -15%,var(--bg-top) 0,#15171b 42%,var(--bg) 78%);
-  color:var(--text);
-  display:flex;
-  justify-content:center;
-  padding:28px 16px 40px;
-  -webkit-font-smoothing:antialiased;
-}
-button,input,select{font:inherit}
-button{border:0;cursor:pointer;transition:transform .16s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
-button:active{transform:scale(.98)}
-button:disabled{opacity:.42;cursor:not-allowed;transform:none}
-
-.app{width:min(100%,520px)}
-.topbar{display:flex;align-items:center;justify-content:space-between;margin:0 2px 24px}
+:root{color-scheme:dark;--bg:#111215;--bg-top:#1c1e24;--surface:#191b20;--surface-elevated:#22252c;--surface-inset:#101114;--border:rgba(238,240,244,.09);--border-strong:rgba(238,240,244,.22);--text:#eef0f4;--muted:#959aa6;--accent:#eef0f4;--accent-text:#111215;--danger-start:#e05a63;--danger-end:#b8323e;--shadow:0 24px 60px rgba(0,0,0,.48)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{min-height:100%;margin:0}
+body{font-family:"Plus Jakarta Sans",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -15%,var(--bg-top) 0,#15171b 42%,var(--bg) 78%);color:var(--text);display:flex;justify-content:center;padding:28px 16px 40px;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}button{border:0;cursor:pointer;transition:transform .16s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}button:active{transform:scale(.98)}button:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.ic{display:inline-grid;place-items:center;flex:none}.ic svg{width:19px;height:19px;display:block}
+.app{width:min(100%,520px)}.topbar{display:flex;align-items:center;justify-content:space-between;margin:0 2px 24px}
 .brand{display:flex;gap:11px;align-items:center;font-size:22px;font-weight:800;letter-spacing:-.6px;color:var(--text)}
-.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#f4f5f8,#c8cdd6);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,0.3)}
-.brand-mark svg{width:23px;color:var(--accent-text)}
-.brand em{font-style:normal;color:var(--muted);font-weight:600}
-
+.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#f4f5f8,#c8cdd6);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.brand-mark svg{width:23px;color:var(--accent-text)}.brand em{font-style:normal;color:var(--muted);font-weight:600}
 .state-pill{font-size:11px;font-weight:600;color:var(--text);border:1px solid var(--border);background:var(--surface);border-radius:30px;padding:8px 12px;letter-spacing:.2px}
-.state-pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:6px;box-shadow:0 0 8px rgba(238,240,244,0.6)}
-
-.card{
-  background:linear-gradient(160deg,#1e2026,var(--surface) 74%);
-  border:1px solid var(--border);
-  border-radius:24px;
-  padding:24px;
-  box-shadow:var(--shadow);
-}
-.intro{text-align:center;margin-bottom:20px}
-.intro h1{font-size:25px;font-weight:800;letter-spacing:-.6px;margin:0 0 8px;color:var(--text)}
-.intro p{font-size:13.5px;color:var(--muted);line-height:1.58;margin:0}
-
+.state-pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:6px;box-shadow:0 0 8px rgba(238,240,244,.6)}
+.card{background:linear-gradient(160deg,#1e2026,var(--surface) 74%);border:1px solid var(--border);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.intro{text-align:center;margin-bottom:20px}.intro h1{font-size:25px;font-weight:800;letter-spacing:-.6px;margin:0 0 8px;color:var(--text)}.intro p{font-size:13.5px;color:var(--muted);line-height:1.58;margin:0}
 .status{margin:0 0 18px;padding:12px 14px;border-radius:14px;background:var(--surface-elevated);border:1px solid var(--border);color:#d0d4de;font-size:12.5px;line-height:1.45;text-align:center}
-.status.good{background:#242832;border-color:var(--border-strong);color:var(--text)}
-.status.warn{background:var(--surface-elevated);border-color:rgba(238,240,244,0.16);color:#e2e5ed}
-.status.bad{background:#18191e;border-color:rgba(224,90,99,0.4);color:#f3c6c9}
-
-.hero-icon{width:94px;height:94px;border-radius:28px;margin:4px auto 20px;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#2d313b,#1a1c22 70%);border:1px solid var(--border-strong);box-shadow:inset 0 1px 0 rgba(255,255,255,0.08)}
+.status.good{background:#242832;border-color:var(--border-strong);color:var(--text)}.status.warn{background:var(--surface-elevated);border-color:rgba(238,240,244,.16);color:#e2e5ed}.status.bad{background:#18191e;border-color:rgba(224,90,99,.4);color:#f3c6c9}
+.hero-icon{width:94px;height:94px;border-radius:28px;margin:4px auto 20px;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#2d313b,#1a1c22 70%);border:1px solid var(--border-strong);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
 .hero-icon svg{width:42px;height:42px;color:var(--text)}
-
 .section-label{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin:0 0 12px}
-
-.primary,.secondary,.danger,.share-btn{width:100%;border-radius:14px;padding:15px 16px;font-size:14px;font-weight:700;letter-spacing:-.1px}
-.primary,.share-btn{background:linear-gradient(135deg,#f4f5f8,#d8dce3);color:var(--accent-text);box-shadow:0 6px 20px rgba(0,0,0,0.25)}
-.primary:hover,.share-btn:hover{background:linear-gradient(135deg,#ffffff,#e4e7ed)}
+.primary,.secondary,.danger,.share-btn{width:100%;border-radius:14px;padding:15px 16px;font-size:14px;font-weight:700;letter-spacing:-.1px;display:flex;align-items:center;justify-content:center;gap:9px}
+.primary,.share-btn{background:linear-gradient(135deg,#f4f5f8,#d8dce3);color:var(--accent-text);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.primary:hover,.share-btn:hover{background:linear-gradient(135deg,#fff,#e4e7ed)}
 .secondary{background:var(--surface-elevated);color:var(--text);border:1px solid var(--border)}
 .secondary:hover{background:#292d36;border-color:var(--border-strong)}
-.danger{background:linear-gradient(135deg,var(--danger-start),var(--danger-end));color:#fff}
-
+.danger{background:linear-gradient(135deg,var(--danger-start),var(--danger-end));color:#fff}.danger .ic svg{transform:rotate(135deg)}
 .divider{height:1px;background:var(--border);margin:22px 0}
-
 .pin-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.pin-input{
-  width:100%;height:62px;text-align:center;
-  font-family:"JetBrains Mono",monospace;
-  font-size:25px;font-weight:700;color:var(--text);
-  background:var(--surface-inset);border:1px solid var(--border-strong);border-radius:14px;outline:none;
-  transition:border-color .18s ease,box-shadow .18s ease;
-}
-.pin-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(238,240,244,0.12)}
-
+.pin-input{width:100%;height:62px;text-align:center;font-family:"JetBrains Mono",monospace;font-size:25px;font-weight:700;color:var(--text);background:var(--surface-inset);border:1px solid var(--border-strong);border-radius:14px;outline:none;transition:border-color .18s ease,box-shadow .18s ease}
+.pin-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(238,240,244,.12)}
 .pin-display{display:flex;justify-content:center;gap:10px;margin:18px 0 22px}
-.pin-digit{
-  width:58px;height:68px;display:grid;place-items:center;
-  font-family:"JetBrains Mono",monospace;
-  background:var(--surface-inset);border:1px solid var(--border-strong);border-radius:14px;
-  font-size:31px;font-weight:800;color:var(--text);
-  box-shadow:inset 0 2px 6px rgba(0,0,0,0.4);
-}
-
-.button-stack{display:grid;gap:10px}
-.small-note{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.55;margin:16px 0 0}
-.hidden{display:none!important}
-
+.pin-digit{width:58px;height:68px;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;background:var(--surface-inset);border:1px solid var(--border-strong);border-radius:14px;font-size:31px;font-weight:800;color:var(--text);box-shadow:inset 0 2px 6px rgba(0,0,0,.4)}
+.button-stack{display:grid;gap:10px}.small-note{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.55;margin:16px 0 0}.hidden{display:none!important}
 .video-stage{position:relative;overflow:hidden;border-radius:20px;background:#08090b;border:1px solid var(--border);aspect-ratio:4/3;margin-bottom:14px}
 .video-stage>video{width:100%;height:100%;object-fit:contain;display:block;background:#08090b}
 .video-stage.split>video{position:absolute;left:0;top:0;width:50%;height:100%;object-fit:cover}
 .video-stage.split .local-video{left:50%;right:auto;top:0;bottom:auto;width:50%;height:100%;max-width:none;min-width:0;aspect-ratio:auto;border:0;border-left:1px solid var(--border-strong);border-radius:0}
 .video-placeholder{position:absolute;inset:0;z-index:1;display:grid;place-items:center;text-align:center;color:var(--muted);padding:20px;background:#08090b}
-.video-stage.split .video-placeholder{right:50%}
-.video-placeholder svg{width:52px;height:52px;color:var(--text);margin:0 auto 10px}
+.video-stage.split .video-placeholder{right:50%}.video-placeholder svg{width:52px;height:52px;color:var(--text);margin:0 auto 10px;display:block}
 .local-video{position:absolute;right:10px;bottom:10px;width:26%;max-width:126px;min-width:82px;aspect-ratio:4/3;object-fit:cover;border-radius:13px;border:1px solid var(--border-strong);background:var(--surface-inset);z-index:2}
 .local-placeholder{position:absolute;z-index:2;display:grid;place-items:center;text-align:center;color:var(--text);background:var(--surface-inset);border:1px solid var(--border);font-size:13px;line-height:1.45;padding:16px}
+.local-placeholder svg{width:44px;height:44px;color:var(--text);margin:0 auto 10px;display:block}
 .video-stage.split .local-placeholder{left:50%;top:0;width:50%;height:100%;border:0;border-left:1px solid var(--border-strong)}
-
-.quality-pill{position:absolute;left:12px;top:12px;z-index:3;background:rgba(17,18,21,0.78);backdrop-filter:blur(8px);border:1px solid var(--border-strong);border-radius:30px;padding:7px 11px;font-size:11px;color:var(--text)}
-.fs-btn{position:absolute;right:12px;top:12px;z-index:4;background:rgba(17,18,21,0.78);backdrop-filter:blur(8px);color:var(--text);border:1px solid var(--border-strong);border-radius:30px;padding:8px 12px;font-size:11px;font-weight:700}
+.quality-pill{position:absolute;left:12px;top:12px;z-index:3;background:rgba(17,18,21,.78);backdrop-filter:blur(8px);border:1px solid var(--border-strong);border-radius:30px;padding:7px 11px;font-size:11px;color:var(--text)}
+.fs-btn{position:absolute;right:12px;top:12px;z-index:4;background:rgba(17,18,21,.78);backdrop-filter:blur(8px);color:var(--text);border:1px solid var(--border-strong);border-radius:30px;padding:8px 12px;font-size:11px;font-weight:700;display:flex;align-items:center;gap:6px}.fs-btn .ic svg{width:14px;height:14px}
 .fs-controls{display:none;position:absolute;left:0;right:0;bottom:112px;z-index:5;justify-content:center;gap:14px}
-.fs-controls button{width:60px;height:60px;border-radius:50%;font-size:24px;background:rgba(34,37,44,0.82);color:var(--text);border:1px solid var(--border-strong);backdrop-filter:blur(10px);display:grid;place-items:center}
-.fs-controls button.off{opacity:.5}
-.fs-controls .fs-end{background:linear-gradient(145deg,var(--danger-start),var(--danger-end));border:0}
-.flip-icon,.cam-icon{width:32px;height:32px;display:block}
-.fs-controls .flip-icon,.fs-controls .cam-icon{width:34px;height:34px}
-
+.fs-controls button{width:60px;height:60px;border-radius:50%;background:rgba(34,37,44,.82);color:var(--text);border:1px solid var(--border-strong);backdrop-filter:blur(10px);display:grid;place-items:center}
+.fs-controls button .ic svg{width:27px;height:27px}.fs-controls button.off{opacity:.5}
+.fs-controls .fs-end{background:linear-gradient(145deg,var(--danger-start),var(--danger-end));border:0;color:#fff}
+.fs-controls .fs-end .ic svg{transform:rotate(135deg)}
 .video-stage:fullscreen{width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;background:#000}
 .video-stage:fullscreen>video,.video-stage.split:fullscreen>video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain}
 .video-stage:fullscreen .video-placeholder,.video-stage.split:fullscreen .video-placeholder{right:0}
 .video-stage:fullscreen .local-video,.video-stage.split:fullscreen .local-video{left:16px;right:auto;top:54px;bottom:auto;width:44%;height:auto;max-width:312px;min-width:176px;aspect-ratio:4/3;border:1px solid var(--border-strong);border-radius:13px}
 .video-stage:fullscreen .local-placeholder,.video-stage.split:fullscreen .local-placeholder{left:16px;top:54px;width:44%;height:auto;max-width:312px;min-width:176px;aspect-ratio:4/3;border:1px solid var(--border-strong);border-radius:13px}
-.video-stage:fullscreen .quality-pill{display:none}
-.video-stage:fullscreen .fs-controls{display:flex}
-.video-stage:fullscreen .fs-btn{top:34px;right:16px}
-
-.call-top{text-align:center;margin-bottom:14px}
-.live-badge{display:inline-flex;gap:7px;border:1px solid var(--border-strong);background:var(--surface-elevated);color:var(--text);border-radius:30px;padding:7px 12px;font-size:11px;font-weight:600}
+.video-stage:fullscreen .quality-pill{display:none}.video-stage:fullscreen .fs-controls{display:flex}.video-stage:fullscreen .fs-btn{top:34px;right:16px}
+.call-top{text-align:center;margin-bottom:14px}.live-badge{display:inline-flex;gap:7px;border:1px solid var(--border-strong);background:var(--surface-elevated);color:var(--text);border-radius:30px;padding:7px 12px;font-size:11px;font-weight:600}
 .timer{font-family:"JetBrains Mono",monospace;font-size:38px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;color:var(--text);letter-spacing:-.5px}
-.call-meta{text-align:center;color:var(--muted);font-size:12.5px;margin:7px 0 18px}
-.call-meta strong{color:var(--text);font-family:"JetBrains Mono",monospace}
-
+.call-meta{text-align:center;color:var(--muted);font-size:12.5px;margin:7px 0 18px}.call-meta strong{color:var(--text);font-family:"JetBrains Mono",monospace}
 .controls{display:grid;grid-template-columns:repeat(3,76px);justify-content:center;justify-items:center;align-items:start;gap:16px 18px;margin:0 auto 6px}
 .control{width:76px;display:grid;justify-items:center;gap:8px;background:transparent;color:var(--muted);font-size:11px;font-weight:600;line-height:1.25;text-align:center}
-.control-icon{width:58px;height:58px;border:1px solid var(--border);background:linear-gradient(145deg,#262932,#191b20);border-radius:50%;display:grid;place-items:center;font-size:23px;color:var(--text);transition:all .18s ease}
+.control-icon{width:58px;height:58px;border:1px solid var(--border);background:linear-gradient(145deg,#262932,#191b20);border-radius:50%;display:grid;place-items:center;color:var(--text);transition:all .18s ease}
+.control-icon .ic svg{width:26px;height:26px}
 .control:hover .control-icon{border-color:var(--border-strong);background:#2d313b}
-.control.active{color:var(--text)}
-.control.active .control-icon{border-color:var(--accent);color:var(--accent-text);background:var(--accent);box-shadow:0 4px 16px rgba(238,240,244,0.22)}
-.hangup{grid-column:3;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,var(--danger-start),var(--danger-end));font-size:25px;color:#fff;box-shadow:0 6px 18px rgba(184,50,62,0.35)}
-
+.control.active{color:var(--text)}.control.active .control-icon{border-color:var(--accent);color:var(--accent-text);background:var(--accent);box-shadow:0 4px 16px rgba(238,240,244,.22)}
+.hangup{grid-column:3;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,var(--danger-start),var(--danger-end));color:#fff;box-shadow:0 6px 18px rgba(184,50,62,.35)}
+.hangup .ic svg{width:26px;height:26px;transform:rotate(135deg)}
 .footer{text-align:center;color:#787d8a;font-size:10.5px;line-height:1.6;margin:18px 8px 0}
-
-.modal-backdrop{position:fixed;inset:0;background:rgba(9,10,12,0.78);backdrop-filter:blur(10px);display:grid;place-items:center;padding:20px;z-index:20}
+.modal-backdrop{position:fixed;inset:0;background:rgba(9,10,12,.78);backdrop-filter:blur(10px);display:grid;place-items:center;padding:20px;z-index:20}
 .modal{width:min(100%,380px);background:linear-gradient(155deg,#22252c,#16181d);border:1px solid var(--border-strong);border-radius:22px;padding:25px;box-shadow:var(--shadow)}
-.modal h2{font-size:21px;font-weight:700;margin:0 0 9px;text-align:center;color:var(--text)}
-.modal p{color:var(--muted);font-size:13px;line-height:1.5}
+.modal h2{font-size:21px;font-weight:700;margin:0 0 9px;text-align:center;color:var(--text)}.modal p{color:var(--muted);font-size:13px;line-height:1.5}
 .modal label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:14px 0 7px}
-.modal select{width:100%;padding:12px;border-radius:12px;background:var(--surface-inset);color:var(--text);border:1px solid var(--border-strong);outline:none}
-.modal select:focus{border-color:var(--accent)}
-
+.modal select{width:100%;padding:12px;border-radius:12px;background:var(--surface-inset);color:var(--text);border:1px solid var(--border-strong);outline:none}.modal select:focus{border-color:var(--accent)}
 .lock-screen{position:fixed;inset:0;z-index:30;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(56px,calc(env(safe-area-inset-top) + 40px)) 20px max(118px,calc(env(safe-area-inset-bottom) + 96px));user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
-.lock-info{text-align:center;margin-top:10vh;color:#6c707a}
-.lock-ico{width:30px;height:30px;color:#aeb3be;opacity:.8}
+.lock-info{text-align:center;margin-top:10vh;color:#6c707a}.lock-ico{width:30px;height:30px;color:#aeb3be;opacity:.8}
 .lock-timer{font-family:"JetBrains Mono",monospace;font-size:56px;font-weight:500;letter-spacing:-1px;color:#e5e8ef;font-variant-numeric:tabular-nums;margin-top:10px}
-.lock-sub{font-size:15px;margin-top:4px;color:#787d8a}
-.lock-fs{margin-top:22px;font-size:13px;color:#6c707a}
-.unlock-track{position:relative;width:min(100%,360px);height:74px;border-radius:40px;background:linear-gradient(180deg,#1e2026,#121317);border:1px solid rgba(238,240,244,0.12);box-shadow:inset 0 1px 0 rgba(255,255,255,0.06);overflow:hidden;touch-action:none}
+.lock-sub{font-size:15px;margin-top:4px;color:#787d8a}.lock-fs{margin-top:22px;font-size:13px;color:#6c707a}
+.unlock-track{position:relative;width:min(100%,360px);height:74px;border-radius:40px;background:linear-gradient(180deg,#1e2026,#121317);border:1px solid rgba(238,240,244,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden;touch-action:none}
 .unlock-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:64px;pointer-events:none}
 .unlock-label span{font-size:23px;font-weight:500;letter-spacing:.2px;color:transparent;background:linear-gradient(100deg,#555963 35%,#eef0f4 50%,#555963 65%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:shimmer 2.4s linear infinite}
 @keyframes shimmer{0%{background-position:100% 0}100%{background-position:0% 0}}
-.unlock-knob{position:absolute;left:6px;top:6px;width:60px;height:60px;border-radius:50%;background:linear-gradient(180deg,#f4f5f8,#cfd4dd);color:#111215;display:grid;place-items:center;touch-action:none;cursor:grab;box-shadow:0 2px 10px rgba(0,0,0,0.65)}
+.unlock-knob{position:absolute;left:6px;top:6px;width:60px;height:60px;border-radius:50%;background:linear-gradient(180deg,#f4f5f8,#cfd4dd);color:#111215;display:grid;place-items:center;touch-action:none;cursor:grab;box-shadow:0 2px 10px rgba(0,0,0,.65)}
 .unlock-knob svg{width:26px;height:26px}
 @media (prefers-reduced-motion:reduce){.unlock-label span{animation:none;background:none;color:#cfd4dd}}
 @media(max-width:390px){body{padding:17px 12px 28px}.card{padding:19px}.pin-digit{width:52px;height:60px}.timer{font-size:34px}.controls{grid-template-columns:repeat(3,68px);gap:14px 12px}.control{width:68px}.unlock-label span{font-size:20px}.local-video{width:27%;min-width:76px}}
@@ -180,7 +100,7 @@ button:disabled{opacity:.42;cursor:not-allowed;transform:none}
 <body>
 <main class="app">
 <header class="topbar">
-<div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg></div><span>Pulse<em>Voice</em></span></div>
+<div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg></div><span>Pulse<em>Voice</em></span></div>
 <div class="state-pill"><i></i><span id="headerState">Ready</span></div>
 </header>
 
@@ -188,22 +108,22 @@ button:disabled{opacity:.42;cursor:not-allowed;transform:none}
 <div class="intro"><h1>Private voice &amp; video, simply connected.</h1><p>Create a room and share its four-digit PIN, or join a friend's room.</p></div>
 <div id="homeStatus" class="status">Ready. Create or join a call.</div>
 <div id="resumeBox" class="hidden" style="margin-bottom:16px">
-<button id="resumeBtn" class="primary">↻ Resume Call</button>
+<button id="resumeBtn" class="primary"></button>
 <div style="height:8px"></div>
-<button id="discardResumeBtn" class="secondary">Discard Saved Call</button>
+<button id="discardResumeBtn" class="secondary"><span class="ic" data-icon="trash"></span>Discard Saved Call</button>
 </div>
 <div class="hero-icon" id="heroIcon"></div>
 <p class="section-label">Start a private room</p>
-<button id="createBtn" class="primary">＋ &nbsp; Create Call &amp; Get PIN</button>
+<button id="createBtn" class="primary"><span class="ic" data-icon="create"></span>Create Call &amp; Get PIN</button>
 <div class="divider"></div>
 <p class="section-label">Join a friend's call</p>
 <div class="pin-row" id="joinPinRow">
-<input class="pin-input" inputmode="numeric" maxlength="1"><input class="pin-input" inputmode="numeric" maxlength="1"><input class="pin-input" inputmode="numeric" maxlength="1"><input class="pin-input" inputmode="numeric" maxlength="1">
+<input class="pin-input" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="PIN digit 1"><input class="pin-input" inputmode="numeric" maxlength="1" aria-label="PIN digit 2"><input class="pin-input" inputmode="numeric" maxlength="1" aria-label="PIN digit 3"><input class="pin-input" inputmode="numeric" maxlength="1" aria-label="PIN digit 4">
 </div>
 <div style="height:12px"></div>
-<button id="joinBtn" class="secondary">Join Call</button>
+<button id="joinBtn" class="secondary"><span class="ic" data-icon="join"></span>Join Call</button>
 <div style="height:10px"></div>
-<button id="settingsBtn" class="secondary">⚙ Camera &amp; Mic Settings</button>
+<button id="settingsBtn" class="secondary"><span class="ic" data-icon="sliders"></span>Camera &amp; Mic Settings</button>
 <p class="small-note">PIN is one-time use. First correct PIN entry is allowed, then PIN expires for others.<br>Tip: Use headphones for best echo-free experience.</p>
 </section>
 
@@ -211,15 +131,15 @@ button:disabled{opacity:.42;cursor:not-allowed;transform:none}
 <div class="intro"><h1>Your room is ready</h1><p>Share this PIN with the person you want to call.</p></div>
 <div id="waitingStatus" class="status good">Room ready. Waiting for first PIN entry…</div>
 <div class="video-stage">
-<div class="video-placeholder" id="waitingPlaceholder"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg><div>Voice room ready</div></div></div>
+<div class="video-placeholder" id="waitingPlaceholder"><div><span id="waitingMicIcon"></span><div>Voice room ready</div></div></div>
 <video id="waitingVideo" autoplay muted playsinline class="hidden"></video>
 </div>
 <p class="section-label" style="text-align:center">Your private 4-digit PIN</p>
 <div class="pin-display" id="pinDisplay"></div>
 <div class="button-stack">
-<button id="shareBtn" class="share-btn">↗ &nbsp; Share PIN with Friend</button>
-<button id="copyPinBtn" class="secondary">Copy PIN</button>
-<button id="cancelRoomBtn" class="secondary">Cancel Room</button>
+<button id="shareBtn" class="share-btn"><span class="ic" data-icon="share"></span>Share PIN with Friend</button>
+<button id="copyPinBtn" class="secondary"><span class="ic" data-icon="copy"></span>Copy PIN</button>
+<button id="cancelRoomBtn" class="secondary"><span class="ic" data-icon="cancel"></span>Cancel Room</button>
 </div>
 <p class="small-note">First correct PIN entry will use and expire this PIN.</p>
 </section>
@@ -228,32 +148,32 @@ button:disabled{opacity:.42;cursor:not-allowed;transform:none}
 <div class="call-top"><span class="live-badge" id="liveBadge">Connecting…</span></div>
 <div class="video-stage" id="videoStage">
 <div class="quality-pill" id="qualityPill">● Checking quality</div>
-<button id="fsBtn" class="fs-btn hidden" type="button">⛶ Full Screen</button>
+<button id="fsBtn" class="fs-btn hidden" type="button"><span class="ic" id="fsIcon"></span><span id="fsLabel">Full Screen</span></button>
 <video id="remoteVideo" autoplay muted playsinline></video>
-<div class="video-placeholder" id="remotePlaceholder"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg><div id="remotePlaceholderText">Voice call</div></div></div>
+<div class="video-placeholder" id="remotePlaceholder"><div><span id="remotePlaceholderIcon"></span><div id="remotePlaceholderText">Voice call</div></div></div>
 <video id="localVideo" class="local-video hidden" autoplay muted playsinline></video>
-<div id="localPlaceholder" class="local-placeholder hidden">Turn on your camera</div>
+<div id="localPlaceholder" class="local-placeholder hidden"><div><span id="localPlaceholderIcon"></span><div>Turn on your camera</div></div></div>
 <div class="fs-controls">
-<button id="fsMuteBtn" type="button" aria-label="Mute">🎤</button>
-<button id="fsCamBtn" type="button" aria-label="Camera On Off"><svg class="cam-icon" viewBox="0 0 100 100" fill="none" aria-hidden="true"><rect x="8" y="26" width="54" height="48" rx="12" fill="currentColor"/><path d="M62 42l28-16v48L62 58V42Z" fill="currentColor"/><circle cx="35" cy="50" r="11" fill="#222"/><circle cx="35" cy="50" r="5" fill="currentColor"/></svg></button>
-<button id="fsFlipBtn" type="button" aria-label="Flip Camera"><svg class="flip-icon" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M35 14h30l5 8h12a9 9 0 0 1 9 9v30a9 9 0 0 1-9 9H18a9 9 0 0 1-9-9V31a9 9 0 0 1 9-9h12l5-8Z" fill="currentColor"/><circle cx="50" cy="46" r="12" fill="#222"/><path d="M14 58a42 42 0 0 0 24 25" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path d="M86 58a42 42 0 0 1-24 25" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path d="M40 74l-2 14 13-9-11-5Z" fill="currentColor"/></svg></button>
-<button id="fsEndBtn" class="fs-end" type="button" aria-label="End call">📞</button>
+<button id="fsMuteBtn" type="button" aria-label="Mute"><span class="ic" id="fsMuteIcon"></span></button>
+<button id="fsCamBtn" type="button" aria-label="Camera On Off"><span class="ic" id="fsCamIcon"></span></button>
+<button id="fsFlipBtn" type="button" aria-label="Flip Camera"><span class="ic" data-icon="flip"></span></button>
+<button id="fsEndBtn" class="fs-end" type="button" aria-label="End call"><span class="ic" data-icon="phone"></span></button>
 </div>
 </div>
-<button id="switchVideoBtn" class="primary hidden">Switch to Video Call</button>
-<button id="switchAudioBtn" class="primary hidden">🎙 Switch to Audio Call</button>
+<button id="switchVideoBtn" class="primary hidden"><span class="ic" data-icon="video"></span>Switch to Video Call</button>
+<button id="switchAudioBtn" class="primary hidden"><span class="ic" data-icon="mic"></span>Switch to Audio Call</button>
 <div style="height:12px"></div>
 <div class="timer" id="callTimer">00:00</div>
 <div class="call-meta">Room PIN: <strong id="callPin">----</strong> • <strong id="callKind">Voice</strong></div>
 <div class="controls">
-<button id="muteBtn" class="control"><span class="control-icon">🎤</span><span id="muteLabel">Mute</span></button>
-<button id="camBtn" class="control hidden"><span class="control-icon"><svg class="cam-icon" viewBox="0 0 100 100" fill="none" aria-hidden="true"><rect x="8" y="26" width="54" height="48" rx="12" fill="currentColor"/><path d="M62 42l28-16v48L62 58V42Z" fill="currentColor"/><circle cx="35" cy="50" r="11" fill="#222"/><circle cx="35" cy="50" r="5" fill="currentColor"/></svg></span><span id="camLabel">Camera</span></button>
-<button id="flipBtn" class="control hidden"><span class="control-icon"><svg class="flip-icon" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M35 14h30l5 8h12a9 9 0 0 1 9 9v30a9 9 0 0 1-9 9H18a9 9 0 0 1-9-9V31a9 9 0 0 1 9-9h12l5-8Z" fill="currentColor"/><circle cx="50" cy="46" r="12" fill="#222"/><path d="M14 58a42 42 0 0 0 24 25" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path d="M86 58a42 42 0 0 1-24 25" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path d="M40 74l-2 14 13-9-11-5Z" fill="currentColor"/></svg></span><span>Flip Camera</span></button>
-<button id="speakerBtn" class="control"><span class="control-icon">🔊</span><span id="speakerLabel">Speaker</span></button>
-<button id="callSettingsBtn" class="control"><span class="control-icon">⚙</span><span>Settings</span></button>
-<button id="lockBtn" class="control"><span class="control-icon">🔒</span><span>OLED Lock</span></button>
-<button id="holdBtn" class="control"><span class="control-icon" id="holdIcon">⏸</span><span id="holdLabel">Hold</span></button>
-<button id="hangupBtn" class="hangup" aria-label="End call">📞</button>
+<button id="muteBtn" class="control"><span class="control-icon"><span class="ic" id="muteIcon"></span></span><span id="muteLabel">Mute</span></button>
+<button id="camBtn" class="control hidden"><span class="control-icon"><span class="ic" id="camIcon"></span></span><span id="camLabel">Camera</span></button>
+<button id="flipBtn" class="control hidden"><span class="control-icon"><span class="ic" data-icon="flip"></span></span><span>Flip Camera</span></button>
+<button id="speakerBtn" class="control"><span class="control-icon"><span class="ic" data-icon="speaker"></span></span><span id="speakerLabel">Speaker</span></button>
+<button id="callSettingsBtn" class="control"><span class="control-icon"><span class="ic" data-icon="gear"></span></span><span>Settings</span></button>
+<button id="lockBtn" class="control"><span class="control-icon"><span class="ic" data-icon="lock"></span></span><span>OLED Lock</span></button>
+<button id="holdBtn" class="control"><span class="control-icon"><span class="ic" id="holdIcon"></span></span><span id="holdLabel">Hold</span></button>
+<button id="hangupBtn" class="hangup" aria-label="End call"><span class="ic" data-icon="phone"></span></button>
 </div>
 <p class="small-note" id="callHint">Connecting…</p>
 </section>
@@ -271,8 +191,8 @@ button:disabled{opacity:.42;cursor:not-allowed;transform:none}
 <label>Camera</label><select id="camSelect"></select>
 <div style="height:16px"></div>
 <div class="button-stack">
-<button id="applySettingsBtn" class="primary">Apply Settings</button>
-<button id="closeSettingsBtn" class="secondary">Close</button>
+<button id="applySettingsBtn" class="primary"><span class="ic" data-icon="check"></span>Apply Settings</button>
+<button id="closeSettingsBtn" class="secondary"><span class="ic" data-icon="cancel"></span>Close</button>
 </div>
 </div>
 </div>
@@ -282,22 +202,22 @@ button:disabled{opacity:.42;cursor:not-allowed;transform:none}
 <h2 id="endTitle">End this call?</h2>
 <p style="text-align:center">Your session will close and the room PIN will stop working.</p>
 <div class="button-stack">
-<button id="confirmEndBtn" class="danger">Yes, End Call</button>
-<button id="keepBtn" class="secondary">Keep Talking</button>
+<button id="confirmEndBtn" class="danger"><span class="ic" data-icon="phone"></span>Yes, End Call</button>
+<button id="keepBtn" class="secondary"><span class="ic" data-icon="resume"></span>Keep Talking</button>
 </div>
 </div>
 </div>
 
 <div id="lockScreen" class="lock-screen hidden">
 <div class="lock-info">
-<svg class="lock-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+<svg class="lock-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
 <div class="lock-timer" id="lockTimer">00:00</div>
 <div class="lock-sub" id="lockSub">Call in progress</div>
 <div class="lock-fs hidden" id="lockFsHint">Tap here to hide the browser bars</div>
 </div>
 <div class="unlock-track" id="unlockTrack">
 <div class="unlock-label"><span id="unlockText">Slide to unlock</span></div>
-<div class="unlock-knob" id="unlockKnob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div class="unlock-knob" id="unlockKnob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
 </div>
 </div>
 
@@ -305,6 +225,44 @@ button:disabled{opacity:.42;cursor:not-allowed;transform:none}
 import {joinRoom} from 'https://esm.run/trystero@0.21.5/nostr';
 
 const $=id=>document.getElementById(id);
+const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ICONS={
+ mic:svg('<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/>'),
+ micOff:svg('<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8M4 4l16 16"/>'),
+ video:svg('<rect x="2" y="6" width="13" height="12" rx="3"/><path d="M15 10.5 22 6v12l-7-4.5"/>'),
+ videoOff:svg('<rect x="2" y="6" width="13" height="12" rx="3"/><path d="M15 10.5 22 6v12l-7-4.5M4 4l16 16"/>'),
+ flip:svg('<rect x="7" y="8" width="10" height="8" rx="2"/><circle cx="12" cy="12" r="2.4"/><path d="M20.5 9A9 9 0 0 0 5.6 4.6M3.5 15a9 9 0 0 0 14.9 4.4M20.8 5v4h-4M3.2 19v-4h4"/>'),
+ speaker:svg('<path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>'),
+ gear:svg('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>'),
+ sliders:svg('<path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/>'),
+ lock:svg('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15.5v2"/>'),
+ pause:svg('<rect x="6" y="4" width="4" height="16" rx="1.6"/><rect x="14" y="4" width="4" height="16" rx="1.6"/>'),
+ play:svg('<path d="M7 4.5v15l13-7.5-13-7.5Z"/>'),
+ phone:svg('<path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>'),
+ create:svg('<path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/><path d="M18 3v6M15 6h6"/>'),
+ join:svg('<path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/><path d="M3 12h11M10 7l5 5-5 5"/>'),
+ share:svg('<circle cx="6" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M8.5 7.5 20 3M8.5 16.5 18 20M15 3h5v5"/>'),
+ copy:svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),
+ cancel:svg('<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>'),
+ check:svg('<path d="m4 12.5 5 5L20 6.5"/>'),
+ resume:svg('<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/>'),
+ trash:svg('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>'),
+ expand:svg('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
+ shrink:svg('<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>')
+};
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=ICONS[el.dataset.icon]||'');
+function setIcon(id,name){
+ const el=$(id);
+ if(!el||el.dataset.iconName===name)return;
+ el.dataset.iconName=name;
+ el.innerHTML=ICONS[name];
+}
+setIcon('muteIcon','mic');setIcon('fsMuteIcon','mic');
+setIcon('camIcon','videoOff');setIcon('fsCamIcon','videoOff');
+setIcon('holdIcon','pause');setIcon('fsIcon','expand');
+setIcon('remotePlaceholderIcon','mic');
+setIcon('localPlaceholderIcon','videoOff');
+
 const APP_ID='pulsevoice-github-v2';
 const SESSION_KEY='pulsevoice_session_v2';
 const DEVICE_KEY='pulsevoice_device_v1';
@@ -323,7 +281,7 @@ if(!myDeviceId){myDeviceId=crypto.randomUUID?crypto.randomUUID():Math.random().t
 
 let mode='voice',room=null,localStream=null,remoteStream=null,roomPin='',isHost=false,allowedPeerId=null;
 let muted=false,camOn=false,remoteCamOn=false,speakerOn=false,facingMode='user',videoActive=false,audioOnlyMode=true,flipping=false;
-let held=false,holdStartedAt=0;
+let held=false,holdStartedAt=0,lastVideoBitrate=2500000;
 let callStartedAt=0,timerId=null,joinTimeout=null,qualityId=null,wakeLock=null,leaveTimer=null,signalTimer=null,remoteWatchId=null;
 let connected=false,everConnected=false,closing=false,streamSentTo=new Set(),granted=false,locked=false;
 let sendBye=null,sendHello=null,sendClaim=null,sendGrant=null,sendReject=null,sendMode=null,sendHold=null;
@@ -334,8 +292,8 @@ let handledPcs=new WeakSet();
 const remoteAudio=$('remoteAudio');remoteAudio.volume=.4;remoteAudio.autoplay=true;remoteAudio.playsInline=true;
 const screens=[$('homeScreen'),$('waitingScreen'),$('callScreen')];
 const fsSupported=!!document.documentElement.requestFullscreen;
-const MIC_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg>';
-$('heroIcon').innerHTML=MIC_ICON;
+$('heroIcon').innerHTML=ICONS.mic;
+$('waitingMicIcon').innerHTML=ICONS.mic;
 
 function showScreen(t){screens.forEach(s=>s.classList.toggle('hidden',s!==t));$('headerState').textContent=t===$('callScreen')?'Live':t===$('waitingScreen')?'Waiting':'Ready';}
 function status(el,msg,type=''){el.textContent=msg;el.className='status'+(type?' '+type:'');}
@@ -349,7 +307,7 @@ function clearSession(){session=null;try{localStorage.removeItem(SESSION_KEY);}c
 function updateResumeBox(){
  const s=loadSession();
  $('resumeBox').classList.toggle('hidden',!s);
- if(s)$('resumeBtn').textContent='↻ Resume '+(s.videoActive?'Video':'Voice')+' Call • PIN '+s.pin;
+ if(s)$('resumeBtn').innerHTML=`<span class="ic">${ICONS.resume}</span>Resume ${s.videoActive?'Video':'Voice'} Call • PIN ${s.pin}`;
 }
 updateResumeBox();
 
@@ -370,7 +328,8 @@ function exitFullscreen(){if(document.fullscreenElement)document.exitFullscreen(
 function syncFsHint(){$('lockFsHint').classList.toggle('hidden',!(locked&&fsSupported&&!document.fullscreenElement));}
 document.addEventListener('fullscreenchange',()=>{
  syncFsHint();
- $('fsBtn').textContent=document.fullscreenElement?'⛶ Exit Full Screen':'⛶ Full Screen';
+ setIcon('fsIcon',document.fullscreenElement?'shrink':'expand');
+ $('fsLabel').textContent=document.fullscreenElement?'Exit Full Screen':'Full Screen';
  refreshRemoteVideo();
 });
 
@@ -448,8 +407,12 @@ async function getLocalMedia(wantVideo){
   stream=await navigator.mediaDevices.getUserMedia({audio:audioConstraints(selectedMicId),video:wantVideo?videoConstraints(selectedCamId):false});
  }catch(e){
   if(wantVideo){
-   stream=await navigator.mediaDevices.getUserMedia({audio:audioConstraints(selectedMicId),video:false});
-   status($('homeStatus'),'Camera not available. Continuing as voice call.','warn');
+   try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:audioConstraints(selectedMicId),video:{width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30,max:30}}});
+   }catch(_){
+    stream=await navigator.mediaDevices.getUserMedia({audio:audioConstraints(selectedMicId),video:false});
+    status($('homeStatus'),'Camera not available. Continuing as voice call.','warn');
+   }
   }else throw e;
  }
  stream=await preferHeadsetMic(stream);
@@ -466,7 +429,8 @@ async function getLocalMedia(wantVideo){
 }
 function applyMicEnabled(){
  localStream?.getAudioTracks().forEach(t=>t.enabled=!muted&&!held);
- $('fsMuteBtn').textContent=muted?'🔇':'🎤';
+ setIcon('muteIcon',muted?'micOff':'mic');
+ setIcon('fsMuteIcon',muted?'micOff':'mic');
  $('fsMuteBtn').classList.toggle('off',muted);
 }
 function setHeld(next,notify=true){
@@ -480,12 +444,12 @@ function setHeld(next,notify=true){
  }else{
   if(callStartedAt&&holdStartedAt)callStartedAt+=Date.now()-holdStartedAt;
   holdStartedAt=0;
-  remoteAudio.play().catch(()=>{});
+  if(connected)remoteAudio.play().catch(()=>{});
   $('callHint').textContent='Call resumed.';
   updateTimer();
  }
  $('holdBtn').classList.toggle('active',held);
- $('holdIcon').textContent=held?'▶':'⏸';
+ setIcon('holdIcon',held?'play':'pause');
  $('holdLabel').textContent=held?'Resume':'Hold';
  $('liveBadge').textContent=held?'On hold':connected?(videoActive?'Video connected':'Voice connected'):'Connecting…';
  $('lockSub').textContent=held?'Call on hold':connected?'Call in progress':'Reconnecting…';
@@ -498,6 +462,8 @@ function updateCallControls(){
  $('videoStage').classList.toggle('split',videoActive);
  $('localPlaceholder').classList.toggle('hidden',!(videoActive&&!camOn));
  $('fsCamBtn').classList.toggle('off',!camOn);
+ setIcon('camIcon',camOn?'video':'videoOff');
+ setIcon('fsCamIcon',camOn?'video':'videoOff');
  $('switchVideoBtn').classList.toggle('hidden',!connected||!audioOnlyMode);
  $('switchAudioBtn').classList.toggle('hidden',!connected||audioOnlyMode);
  $('camBtn').classList.toggle('hidden',!videoActive);
@@ -513,6 +479,7 @@ function updateCallControls(){
  if(!showRemoteVideo)$('remoteVideo').pause();
  $('remotePlaceholder').classList.toggle('hidden',showRemoteVideo);
  $('remotePlaceholderText').textContent=videoActive?'Camera off on other side':'Voice call';
+ setIcon('remotePlaceholderIcon',videoActive?'videoOff':'mic');
  if(session){session.videoActive=videoActive;saveSession();}
 }
 function setSrc(el,stream){if(el.srcObject!==stream)el.srcObject=stream;}
@@ -599,7 +566,9 @@ function startSignalLoop(){
  clearInterval(remoteWatchId);
  remoteWatchId=setInterval(syncRemoteTracksFromPc,1000);
 }
-async function setVideoBitrate(bitrate){
+async function setVideoBitrate(bitrate,force=false){
+ if(!force&&Math.abs(bitrate-lastVideoBitrate)<lastVideoBitrate*.1)return;
+ lastVideoBitrate=bitrate;
  if(!room||!allowedPeerId)return;
  const pc=room.getPeers()[allowedPeerId];if(!pc)return;
  for(const sender of pc.getSenders()){
@@ -617,7 +586,7 @@ async function setVideoBitrate(bitrate){
   }catch(e){}
  }
 }
-function tuneSenders(){return setVideoBitrate(2500000);}
+function tuneSenders(){return setVideoBitrate(lastVideoBitrate,true);}
 async function replaceTrack(kind,newTrack){
  if(!localStream)return;
  const old=localStream.getTracks().find(t=>t.kind===kind);
@@ -647,15 +616,14 @@ async function checkQuality(){
  if(!room||!allowedPeerId||!connected)return;
  try{
   const pc=room.getPeers()[allowedPeerId];if(!pc)return;
-  const stats=await pc.getStats();let rtt=null,loss=0,packets=0,available=null;
+  const stats=await pc.getStats();let rtt=null,lossPct=0,available=null;
   stats.forEach(r=>{
    if(r.type==='candidate-pair'&&r.state==='succeeded'){
     if(r.currentRoundTripTime!=null)rtt=r.currentRoundTripTime*1000;
     if(r.availableOutgoingBitrate)available=r.availableOutgoingBitrate;
    }
-   if(r.type==='remote-inbound-rtp'&&r.kind==='audio'){loss+=Number(r.packetsLost||0);packets+=Number(r.packetsReceived||0)+Number(r.packetsLost||0);}
+   if(r.type==='remote-inbound-rtp'&&r.kind==='audio'&&r.fractionLost!=null)lossPct=Math.max(lossPct,r.fractionLost*100);
   });
-  const lossPct=packets?loss/packets*100:0;
   $('qualityPill').textContent=rtt===null?'● Checking quality':(rtt<180&&lossPct<2)?'● Good quality':(rtt<350&&lossPct<5)?'● Fair quality':'● Weak network';
   if(videoActive&&camOn){
    let target=available?available*.85:2500000;
@@ -799,6 +767,7 @@ async function enterRoom(pin,host,resumeSession=null){
   streamSentTo.delete(peerId);pendingStreams.delete(peerId);
   if(closing||peerId!==allowedPeerId)return;
   allowedPeerId=null;connected=false;remoteCamOn=false;
+  if(held)setHeld(false,false);
   if(everConnected){
    showScreen($('callScreen'));
    $('liveBadge').textContent='Reconnecting…';
@@ -873,9 +842,9 @@ function cleanup(clearSaved=true){
 function finishCall(message,clearSaved=true){
  if(closing)return;closing=true;cleanup(clearSaved);
  muted=false;camOn=false;remoteCamOn=false;speakerOn=false;videoActive=false;audioOnlyMode=true;roomPin='';lockedDeviceId=null;
- held=false;holdStartedAt=0;
- $('holdBtn').classList.remove('active');$('holdIcon').textContent='⏸';$('holdLabel').textContent='Hold';
- $('muteBtn').classList.remove('active');$('muteLabel').textContent='Mute';
+ held=false;holdStartedAt=0;lastVideoBitrate=2500000;
+ $('holdBtn').classList.remove('active');setIcon('holdIcon','pause');$('holdLabel').textContent='Hold';
+ $('muteBtn').classList.remove('active');$('muteLabel').textContent='Mute';applyMicEnabled();
  $('speakerBtn').classList.remove('active');$('speakerLabel').textContent='Speaker';
  $('callTimer').textContent='00:00';$('lockTimer').textContent='00:00';
  $('qualityPill').textContent='● Checking quality';
@@ -999,6 +968,7 @@ async function applySettings(){
   if(localStream&&selectedCamId&&camOn){
    const s=await navigator.mediaDevices.getUserMedia({audio:false,video:videoConstraints(selectedCamId)});
    const track=s.getVideoTracks()[0];track.enabled=true;
+   try{track.contentHint='motion';}catch(e){}
    await replaceTrack('video',track);
   }
   $('settingsModal').classList.add('hidden');
