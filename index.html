@@ -54,7 +54,7 @@ button,input,select{font:inherit}button{border:0;cursor:pointer;transition:trans
 .local-placeholder svg{width:44px;height:44px;color:var(--text);margin:0 auto 10px;display:block}
 .local-freeze{position:absolute;right:10px;bottom:10px;width:26%;max-width:126px;min-width:82px;aspect-ratio:4/3;object-fit:cover;border-radius:13px;border:1px solid var(--border-strong);z-index:3;pointer-events:none;background:#08090b}
 .video-stage.split .local-freeze{left:50%;right:auto;top:0;bottom:auto;width:50%;height:100%;max-width:none;min-width:0;aspect-ratio:auto;border:0;border-left:1px solid var(--border-strong);border-radius:0}
-.video-stage:fullscreen .local-freeze,.video-stage.split:fullscreen .local-freeze{left:16px;right:auto;top:54px;bottom:auto;width:34%;height:auto;max-width:240px;min-width:140px;aspect-ratio:var(--local-ar,16/9);border:1px solid var(--border-strong);border-radius:13px}
+.video-stage:fullscreen .local-freeze,.video-stage.split:fullscreen .local-freeze{left:16px;right:auto;top:54px;bottom:auto;width:30%;height:auto;max-width:210px;min-width:124px;aspect-ratio:var(--local-ar,16/9);border:1px solid var(--border-strong);border-radius:13px}
 .video-stage.split .local-placeholder{left:50%;top:0;width:50%;height:100%;border:0;border-left:1px solid var(--border-strong)}
 .quality-pill{position:absolute;left:12px;top:12px;z-index:3;background:rgba(17,18,21,.78);backdrop-filter:blur(8px);border:1px solid var(--border-strong);border-radius:30px;padding:7px 11px;font-size:11px;color:var(--text)}
 .fs-btn{position:absolute;right:12px;top:12px;z-index:4;background:rgba(17,18,21,.78);backdrop-filter:blur(8px);color:var(--text);border:1px solid var(--border-strong);border-radius:30px;padding:8px 12px;font-size:11px;font-weight:700;display:flex;align-items:center;gap:6px}.fs-btn .ic svg{width:14px;height:14px}
@@ -66,15 +66,18 @@ button,input,select{font:inherit}button{border:0;cursor:pointer;transition:trans
 .video-stage:fullscreen{width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;background:#000}
 .video-stage:fullscreen>video,.video-stage.split:fullscreen>video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain}
 .video-stage:fullscreen .video-placeholder,.video-stage.split:fullscreen .video-placeholder{right:0}
-.video-stage:fullscreen .local-video,.video-stage.split:fullscreen .local-video{left:16px;right:auto;top:54px;bottom:auto;width:34%;height:auto;max-width:240px;min-width:140px;aspect-ratio:var(--local-ar,16/9);object-fit:cover;border:1px solid var(--border-strong);border-radius:13px}
-.video-stage:fullscreen .local-placeholder,.video-stage.split:fullscreen .local-placeholder{left:16px;top:54px;width:34%;height:auto;max-width:240px;min-width:140px;aspect-ratio:var(--local-ar,16/9);border:1px solid var(--border-strong);border-radius:13px}
+.video-stage:fullscreen .local-video,.video-stage.split:fullscreen .local-video{left:16px;right:auto;top:54px;bottom:auto;width:30%;height:auto;max-width:210px;min-width:124px;aspect-ratio:var(--local-ar,16/9);object-fit:cover;border:1px solid var(--border-strong);border-radius:13px}
+.video-stage:fullscreen .local-placeholder,.video-stage.split:fullscreen .local-placeholder{left:16px;top:54px;width:30%;height:auto;max-width:210px;min-width:124px;aspect-ratio:var(--local-ar,16/9);border:1px solid var(--border-strong);border-radius:13px}
 .video-stage:fullscreen .quality-pill{display:none}.video-stage:fullscreen .fs-controls{display:flex}.video-stage:fullscreen .fs-btn{top:54px;right:16px}
 .call-top{text-align:center;margin-bottom:14px}.live-badge{display:inline-flex;gap:7px;border:1px solid var(--border-strong);background:var(--surface-elevated);color:var(--text);border-radius:30px;padding:7px 12px;font-size:11px;font-weight:600}
 .timer{font-family:"JetBrains Mono",monospace;font-size:38px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;color:var(--text);letter-spacing:-.5px}
 .call-meta{text-align:center;color:var(--muted);font-size:12.5px;margin:7px 0 18px}.call-meta strong{color:var(--text);font-family:"JetBrains Mono",monospace}
 .controls{display:grid;grid-template-columns:repeat(3,76px);justify-content:center;justify-items:center;align-items:start;gap:16px 18px;margin:0 auto 6px}
 .control{width:76px;display:grid;justify-items:center;gap:8px;background:transparent;color:var(--muted);font-size:11px;font-weight:600;line-height:1.25;text-align:center}
-.control-icon{width:58px;height:58px;border:1px solid var(--border);background:linear-gradient(145deg,#262932,#191b20);border-radius:50%;display:grid;place-items:center;color:var(--text);transition:all .18s ease}
+.control-icon{width:58px;height:58px;border:1px solid var(--border);background:linear-gradient(145deg,#262932,#191b20);border-radius:50%;display:grid;place-items:center;color:var(--text);transition:background .18s ease,border-color .18s ease,color .18s ease}
+.controls{contain:layout paint;transform:translateZ(0)}
+.control.flipping{pointer-events:none}
+.control.flipping .control-icon{opacity:1}
 .control-icon .ic svg{width:26px;height:26px}
 .control:hover .control-icon{border-color:var(--border-strong);background:#2d313b}
 .control.active{color:var(--text)}.control.active .control-icon{border-color:var(--accent);color:var(--accent-text);background:var(--accent);box-shadow:0 4px 16px rgba(238,240,244,.22)}
@@ -287,7 +290,7 @@ if(!myDeviceId){myDeviceId=crypto.randomUUID?crypto.randomUUID():Math.random().t
 
 let mode='voice',room=null,localStream=null,remoteStream=null,roomPin='',isHost=false,allowedPeerId=null;
 let muted=false,camOn=false,remoteCamOn=false,speakerOn=false,facingMode='user',videoActive=false,audioOnlyMode=true,flipping=false;
-let held=false,holdStartedAt=0,lastVideoBitrate=2500000;
+let held=false,holdStartedAt=0,lastVideoBitrate=4500000;
 let callStartedAt=0,timerId=null,joinTimeout=null,qualityId=null,wakeLock=null,leaveTimer=null,signalTimer=null,remoteWatchId=null;
 let connected=false,everConnected=false,closing=false,streamSentTo=new Set(),granted=false,locked=false;
 let sendBye=null,sendHello=null,sendClaim=null,sendGrant=null,sendReject=null,sendMode=null,sendHold=null;
@@ -513,7 +516,8 @@ $('localVideo').addEventListener('resize',syncLocalAspect);
 function snapshotLocalFrame(){
  const v=$('localVideo'),c=$('localFreeze');
  if(!v.videoWidth||!v.videoHeight)return;
- c.width=v.videoWidth;c.height=v.videoHeight;
+ const scale=Math.min(1,640/v.videoWidth);
+ c.width=Math.round(v.videoWidth*scale);c.height=Math.round(v.videoHeight*scale);
  try{c.getContext('2d').drawImage(v,0,0,c.width,c.height);c.classList.remove('hidden');}catch(e){}
 }
 function hideLocalFreezeSoon(){
@@ -593,7 +597,8 @@ function startSignalLoop(){
  remoteWatchId=setInterval(syncRemoteTracksFromPc,1000);
 }
 async function setVideoBitrate(bitrate,force=false){
- if(!force&&Math.abs(bitrate-lastVideoBitrate)<lastVideoBitrate*.1)return;
+ if(!force&&bitrate>=lastVideoBitrate&&bitrate-lastVideoBitrate<lastVideoBitrate*.1)return;
+ if(!force&&bitrate>lastVideoBitrate)bitrate=Math.round(lastVideoBitrate*1.25);
  lastVideoBitrate=bitrate;
  if(!room||!allowedPeerId)return;
  const pc=room.getPeers()[allowedPeerId];if(!pc)return;
@@ -652,12 +657,14 @@ async function checkQuality(){
   });
   $('qualityPill').textContent=rtt===null?'● Checking quality':(rtt<180&&lossPct<2)?'● Good quality':(rtt<350&&lossPct<5)?'● Fair quality':'● Weak network';
   if(videoActive&&camOn){
-   let target=available?available*.85:2500000;
-   if(rtt!==null&&rtt>350)target=Math.min(target,800000);
-   else if(rtt!==null&&rtt>220)target=Math.min(target,1500000);
-   if(lossPct>5)target=Math.min(target,600000);
-   else if(lossPct>2)target=Math.min(target,1200000);
-   target=Math.max(300000,Math.min(4000000,target));
+   let target=available?available*.9:4500000;
+   if(rtt!==null&&rtt>350)target=Math.min(target,900000);
+   else if(rtt!==null&&rtt>220)target=Math.min(target,1800000);
+   else if(rtt!==null&&rtt>150)target=Math.min(target,3000000);
+   if(lossPct>5)target=Math.min(target,700000);
+   else if(lossPct>2)target=Math.min(target,1500000);
+   else if(lossPct>1)target=Math.min(target,2500000);
+   target=Math.max(400000,Math.min(6000000,target));
    await setVideoBitrate(Math.round(target));
   }
  }catch(e){}
@@ -678,7 +685,7 @@ function acceptRemoteStream(stream,peerId){
   updateTimer();clearInterval(timerId);timerId=setInterval(updateTimer,1000);
   $('callHint').textContent='Connected. PIN is now expired for others. Use headphones for best quality.';
   updateCallControls();requestWake();
-  checkQuality();clearInterval(qualityId);qualityId=setInterval(checkQuality,2500);
+  checkQuality();clearInterval(qualityId);qualityId=setInterval(checkQuality,1000);
   setTimeout(tuneSenders,800);
  }
  updateLocalPreview();refreshRemoteVideo();
@@ -869,7 +876,7 @@ function cleanup(clearSaved=true){
 function finishCall(message,clearSaved=true){
  if(closing)return;closing=true;cleanup(clearSaved);
  muted=false;camOn=false;remoteCamOn=false;speakerOn=false;videoActive=false;audioOnlyMode=true;roomPin='';lockedDeviceId=null;
- held=false;holdStartedAt=0;lastVideoBitrate=2500000;
+ held=false;holdStartedAt=0;lastVideoBitrate=4500000;
  $('holdBtn').classList.remove('active');setIcon('holdIcon','pause');$('holdLabel').textContent='Hold';
  $('muteBtn').classList.remove('active');$('muteLabel').textContent='Mute';applyMicEnabled();
  $('speakerBtn').classList.remove('active');$('speakerLabel').textContent='Speaker';
@@ -928,7 +935,7 @@ async function toggleCamera(){
 }
 async function flipCamera(){
  if(flipping||!localStream||!camOn)return;
- flipping=true;$('flipBtn').disabled=true;$('fsFlipBtn').disabled=true;
+ flipping=true;$('flipBtn').classList.add('flipping');$('fsFlipBtn').style.pointerEvents='none';
  snapshotLocalFrame();
  const previousFacing=facingMode;
  const target=previousFacing==='user'?'environment':'user';
@@ -956,7 +963,7 @@ async function flipCamera(){
   }catch(_){camOn=false;await replaceTrack('video',makeDummyVideoTrack()).catch(()=>{});}
   $('callHint').textContent='Could not flip camera on this device/browser.';
  }finally{
-  flipping=false;$('flipBtn').disabled=false;$('fsFlipBtn').disabled=false;
+  flipping=false;$('flipBtn').classList.remove('flipping');$('fsFlipBtn').style.pointerEvents='';
   updateLocalPreview();syncLocalAspect();hideLocalFreezeSoon();
  }
 }
