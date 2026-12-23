@@ -282,7 +282,7 @@ const RTC_CONFIG={iceServers:[
  {urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},
  {urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},
  {urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}
-],iceCandidatePoolSize:4};
+],iceCandidatePoolSize:4,bundlePolicy:'max-bundle',rtcpMuxPolicy:'require'};
 
 let myDeviceId='';
 try{myDeviceId=localStorage.getItem(DEVICE_KEY)||'';}catch(e){}
@@ -290,7 +290,7 @@ if(!myDeviceId){myDeviceId=crypto.randomUUID?crypto.randomUUID():Math.random().t
 
 let mode='voice',room=null,localStream=null,remoteStream=null,roomPin='',isHost=false,allowedPeerId=null;
 let muted=false,camOn=false,remoteCamOn=false,speakerOn=false,facingMode='user',videoActive=false,audioOnlyMode=true,flipping=false;
-let held=false,holdStartedAt=0,lastVideoBitrate=4500000;
+let held=false,holdStartedAt=0,lastVideoBitrate=4500000,lastAudioBitrate=64000,codecPrefsSet=false;
 let callStartedAt=0,timerId=null,joinTimeout=null,qualityId=null,wakeLock=null,leaveTimer=null,signalTimer=null,remoteWatchId=null;
 let connected=false,everConnected=false,closing=false,streamSentTo=new Set(),granted=false,locked=false;
 let sendBye=null,sendHello=null,sendClaim=null,sendGrant=null,sendReject=null,sendMode=null,sendHold=null;
@@ -350,7 +350,7 @@ async function roomIdFromPin(pin){
 const EXTERNAL=/bluetooth|headset|headphone|earphone|earbud|airpod|buds|wired|usb|hands.?free|hfp|sco|external/i;
 const BUILTIN=/built.?in|internal|phone|bottom|main|primary|microphone 1|mic 1/i;
 function audioConstraints(deviceId){
- const a={echoCancellation:{ideal:true},noiseSuppression:{ideal:true},autoGainControl:{ideal:true},channelCount:{ideal:1},sampleRate:{ideal:48000}};
+ const a={echoCancellation:{ideal:true},noiseSuppression:{ideal:true},autoGainControl:{ideal:true},channelCount:{ideal:1},sampleRate:{ideal:48000},latency:{ideal:0}};
  if(deviceId)a.deviceId={exact:deviceId};
  return a;
 }
@@ -429,7 +429,7 @@ async function getLocalMedia(wantVideo){
  for(const t of stream.getAudioTracks()){
   t.enabled=!muted&&!held;
   try{t.contentHint='speech';}catch(e){}
-  try{await t.applyConstraints({echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1});}catch(e){}
+  try{await t.applyConstraints({echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1,latency:0});}catch(e){}
  }
  const realVideo=stream.getVideoTracks()[0];
  camOn=!!realVideo;
@@ -526,6 +526,14 @@ function hideLocalFreezeSoon(){
  if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(done);
  else setTimeout(done,450);
 }
+function applyReceiverLatency(){
+ if(!room||!allowedPeerId)return;
+ const pc=room.getPeers()[allowedPeerId];if(!pc)return;
+ for(const receiver of pc.getReceivers()){
+  try{receiver.jitterBufferTarget=0;}catch(e){}
+  try{receiver.playoutDelayHint=0;}catch(e){}
+ }
+}
 function refreshRemoteVideo(){
  if(!remoteStream)return;
  const v=$('remoteVideo');
@@ -533,6 +541,7 @@ function refreshRemoteVideo(){
  setSrc(v,remoteStream);
  setSrc(remoteAudio,remoteStream);
  remoteAudio.volume=speakerOn?.65:.4;
+ applyReceiverLatency();
  updateCallControls();
  if(videoActive&&remoteCamOn&&v.paused)v.play().catch(()=>{});
  if(!held&&remoteAudio.paused)remoteAudio.play().catch(()=>{});
@@ -550,6 +559,7 @@ function attachPeerHandlers(peerId){
    if(!remoteStream.getTracks().includes(t))remoteStream.addTrack(t);
    t.onunmute=()=>refreshRemoteVideo();
   }
+  applyReceiverLatency();
   refreshRemoteVideo();
  });
 }
@@ -558,6 +568,7 @@ function syncRemoteTracksFromPc(){
  attachPeerHandlers(allowedPeerId);
  const pc=room.getPeers()[allowedPeerId];
  if(!pc)return;
+ applyReceiverLatency();
  let changed=false;
  if(!remoteStream)remoteStream=new MediaStream();
  for(const receiver of pc.getReceivers()){
@@ -575,6 +586,8 @@ function sendStreamTo(peerId){
  if(!isHost&&!granted)return;
  try{room.addStream(localStream,peerId);streamSentTo.add(peerId);}catch(e){}
  attachPeerHandlers(peerId);
+ applyReceiverLatency();
+ tuneSenders();
 }
 function signalLoop(){
  if(!room||closing)return;
@@ -596,28 +609,53 @@ function startSignalLoop(){
  clearInterval(remoteWatchId);
  remoteWatchId=setInterval(syncRemoteTracksFromPc,1000);
 }
-async function setVideoBitrate(bitrate,force=false){
- if(!force&&bitrate>=lastVideoBitrate&&bitrate-lastVideoBitrate<lastVideoBitrate*.1)return;
+function preferCodecs(pc){
+ if(codecPrefsSet||!window.RTCRtpSender?.getCapabilities)return;
+ try{
+  const caps=RTCRtpSender.getCapabilities('video');
+  if(!caps?.codecs?.length)return;
+  const rank=c=>/vp9/i.test(c.mimeType)?0:/h264/i.test(c.mimeType)?1:/vp8/i.test(c.mimeType)?2:3;
+  const sorted=[...caps.codecs].sort((a,b)=>rank(a)-rank(b));
+  for(const tr of pc.getTransceivers()){
+   if(tr.sender?.track?.kind==='video'&&tr.setCodecPreferences){
+    try{tr.setCodecPreferences(sorted);}catch(e){}
+   }
+  }
+  codecPrefsSet=true;
+ }catch(e){}
+}
+async function setVideoBitrate(bitrate,force=false,audioBitrate=lastAudioBitrate){
+ const audioChanged=audioBitrate!==lastAudioBitrate;
+ if(!force&&!audioChanged&&bitrate>=lastVideoBitrate&&bitrate-lastVideoBitrate<lastVideoBitrate*.1)return;
  if(!force&&bitrate>lastVideoBitrate)bitrate=Math.round(lastVideoBitrate*1.25);
  lastVideoBitrate=bitrate;
+ lastAudioBitrate=audioBitrate;
  if(!room||!allowedPeerId)return;
  const pc=room.getPeers()[allowedPeerId];if(!pc)return;
+ preferCodecs(pc);
+ applyReceiverLatency();
  for(const sender of pc.getSenders()){
   if(!sender.track)continue;
   try{
    const p=sender.getParameters();if(!p.encodings||!p.encodings.length)p.encodings=[{}];
-   if(sender.track.kind==='audio'){p.encodings[0].maxBitrate=64000;p.encodings[0].priority='high';}
+   if(sender.track.kind==='audio'){
+    p.encodings[0].maxBitrate=audioBitrate;
+    p.encodings[0].priority='high';
+    p.encodings[0].networkPriority='high';
+   }
    if(sender.track.kind==='video'){
     p.encodings[0].maxBitrate=bitrate;
     p.encodings[0].maxFramerate=30;
     p.encodings[0].scaleResolutionDownBy=bitrate<700000?2:bitrate<1500000?1.5:1;
+    p.encodings[0].priority='medium';
+    p.encodings[0].networkPriority='medium';
     p.degradationPreference='balanced';
    }
    await sender.setParameters(p);
   }catch(e){}
  }
 }
-function tuneSenders(){return setVideoBitrate(lastVideoBitrate,true);}
+function tuneSenders(){return setVideoBitrate(lastVideoBitrate,true,lastAudioBitrate);}
 async function replaceTrack(kind,newTrack){
  if(!localStream)return;
  const old=localStream.getTracks().find(t=>t.kind===kind);
@@ -631,7 +669,7 @@ async function replaceTrack(kind,newTrack){
  if(old&&old!==newTrack){localStream.removeTrack(old);setTimeout(()=>{try{old.stop();}catch(e){}},300);}
  if(kind==='audio'){
   applyMicEnabled();
-  try{await newTrack.applyConstraints({echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1});}catch(e){}
+  try{await newTrack.applyConstraints({echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1,latency:0});}catch(e){}
  }
  tuneSenders();
  updateLocalPreview();
@@ -647,15 +685,24 @@ async function checkQuality(){
  if(!room||!allowedPeerId||!connected)return;
  try{
   const pc=room.getPeers()[allowedPeerId];if(!pc)return;
-  const stats=await pc.getStats();let rtt=null,lossPct=0,available=null;
+  applyReceiverLatency();
+  const stats=await pc.getStats();let rtt=null,lossPct=0,available=null,jitterMs=0;
   stats.forEach(r=>{
-   if(r.type==='candidate-pair'&&r.state==='succeeded'){
+   if(r.type==='candidate-pair'&&(r.state==='succeeded'||r.nominated)){
     if(r.currentRoundTripTime!=null)rtt=r.currentRoundTripTime*1000;
-    if(r.availableOutgoingBitrate)available=r.availableOutgoingBitrate;
+    if(r.availableOutgoingBitrate)available=Math.max(available||0,r.availableOutgoingBitrate);
    }
-   if(r.type==='remote-inbound-rtp'&&r.kind==='audio'&&r.fractionLost!=null)lossPct=Math.max(lossPct,r.fractionLost*100);
+   if(r.type==='remote-inbound-rtp'){
+    if(r.fractionLost!=null)lossPct=Math.max(lossPct,r.fractionLost*100);
+    if(r.jitter!=null)jitterMs=Math.max(jitterMs,r.jitter*1000);
+    if(r.roundTripTime!=null&&rtt===null)rtt=r.roundTripTime*1000;
+   }
   });
   $('qualityPill').textContent=rtt===null?'● Checking quality':(rtt<180&&lossPct<2)?'● Good quality':(rtt<350&&lossPct<5)?'● Fair quality':'● Weak network';
+  let audioTarget=64000;
+  if((rtt!==null&&rtt>400)||lossPct>8||jitterMs>80)audioTarget=24000;
+  else if((rtt!==null&&rtt>280)||lossPct>4||jitterMs>50)audioTarget=32000;
+  else if((rtt!==null&&rtt>180)||lossPct>2||jitterMs>30)audioTarget=48000;
   if(videoActive&&camOn){
    let target=available?available*.9:4500000;
    if(rtt!==null&&rtt>350)target=Math.min(target,900000);
@@ -664,8 +711,12 @@ async function checkQuality(){
    if(lossPct>5)target=Math.min(target,700000);
    else if(lossPct>2)target=Math.min(target,1500000);
    else if(lossPct>1)target=Math.min(target,2500000);
+   if(jitterMs>60)target=Math.min(target,1000000);
+   else if(jitterMs>35)target=Math.min(target,2000000);
    target=Math.max(400000,Math.min(6000000,target));
-   await setVideoBitrate(Math.round(target));
+   await setVideoBitrate(Math.round(target),false,audioTarget);
+  }else if(audioTarget!==lastAudioBitrate){
+   await setVideoBitrate(lastVideoBitrate,true,audioTarget);
   }
  }catch(e){}
 }
@@ -676,6 +727,7 @@ function acceptRemoteStream(stream,peerId){
   t.onunmute=()=>refreshRemoteVideo();
  }
  attachPeerHandlers(peerId);
+ applyReceiverLatency();
  refreshRemoteVideo();
  if(!connected){
   connected=true;everConnected=true;clearTimeout(joinTimeout);clearTimeout(leaveTimer);
@@ -685,7 +737,8 @@ function acceptRemoteStream(stream,peerId){
   updateTimer();clearInterval(timerId);timerId=setInterval(updateTimer,1000);
   $('callHint').textContent='Connected. PIN is now expired for others. Use headphones for best quality.';
   updateCallControls();requestWake();
-  checkQuality();clearInterval(qualityId);qualityId=setInterval(checkQuality,1000);
+  tuneSenders();
+  checkQuality();clearInterval(qualityId);qualityId=setInterval(checkQuality,700);
   setTimeout(tuneSenders,800);
  }
  updateLocalPreview();refreshRemoteVideo();
@@ -703,7 +756,7 @@ function maybeAcceptPending(peerId){
  acceptRemoteStream(stream,peerId);
 }
 async function enterRoom(pin,host,resumeSession=null){
- roomPin=pin;isHost=host;connected=false;allowedPeerId=null;streamSentTo.clear();remoteStream=null;handledPcs=new WeakSet();
+ roomPin=pin;isHost=host;connected=false;allowedPeerId=null;streamSentTo.clear();remoteStream=null;handledPcs=new WeakSet();codecPrefsSet=false;
  peerDevices.clear();peerRoles.clear();pendingStreams.clear();remoteCamOn=false;
  lockedDeviceId=resumeSession?.lockedDeviceId||null;
  everConnected=!!resumeSession?.used;
@@ -799,7 +852,7 @@ async function enterRoom(pin,host,resumeSession=null){
  room.onPeerLeave(peerId=>{
   streamSentTo.delete(peerId);pendingStreams.delete(peerId);
   if(closing||peerId!==allowedPeerId)return;
-  allowedPeerId=null;connected=false;remoteCamOn=false;
+  allowedPeerId=null;connected=false;remoteCamOn=false;codecPrefsSet=false;
   if(held)setHeld(false,false);
   if(everConnected){
    showScreen($('callScreen'));
@@ -870,13 +923,13 @@ function cleanup(clearSaved=true){
  remoteAudio.pause();remoteAudio.srcObject=null;
  $('remoteVideo').srcObject=null;$('localVideo').srcObject=null;$('waitingVideo').srcObject=null;
  $('localFreeze').classList.add('hidden');
- allowedPeerId=null;connected=false;everConnected=false;granted=false;streamSentTo.clear();callStartedAt=0;
+ allowedPeerId=null;connected=false;everConnected=false;granted=false;streamSentTo.clear();callStartedAt=0;codecPrefsSet=false;
  if(clearSaved)clearSession();
 }
 function finishCall(message,clearSaved=true){
  if(closing)return;closing=true;cleanup(clearSaved);
  muted=false;camOn=false;remoteCamOn=false;speakerOn=false;videoActive=false;audioOnlyMode=true;roomPin='';lockedDeviceId=null;
- held=false;holdStartedAt=0;lastVideoBitrate=4500000;
+ held=false;holdStartedAt=0;lastVideoBitrate=4500000;lastAudioBitrate=64000;
  $('holdBtn').classList.remove('active');setIcon('holdIcon','pause');$('holdLabel').textContent='Hold';
  $('muteBtn').classList.remove('active');$('muteLabel').textContent='Mute';applyMicEnabled();
  $('speakerBtn').classList.remove('active');$('speakerLabel').textContent='Speaker';
@@ -922,6 +975,7 @@ async function turnCameraOn(){
  audioOnlyMode=false;videoActive=true;
  try{sendMode&&allowedPeerId&&sendMode({video:true,camOn},allowedPeerId);}catch(e){}
  updateLocalPreview();
+ tuneSenders();
 }
 async function toggleCamera(){
  try{
@@ -977,6 +1031,7 @@ async function switchToAudio(){
  try{sendMode&&allowedPeerId&&sendMode({video:false,camOn:false},allowedPeerId);}catch(e){}
  $('callHint').textContent='Audio call.';
  updateLocalPreview();updateCallControls();
+ applyReceiverLatency();tuneSenders();
 }
 async function populateSettings(){
  const micSelect=$('micSelect'),camSelect=$('camSelect');
