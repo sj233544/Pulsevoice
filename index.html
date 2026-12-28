@@ -96,7 +96,7 @@ button,input,select{font:inherit}button{border:0;cursor:pointer;transition:trans
 .lock-timer{font-family:"JetBrains Mono",monospace;font-size:56px;font-weight:500;letter-spacing:-1px;color:#e5e8ef;font-variant-numeric:tabular-nums;margin-top:10px}
 .lock-sub{font-size:15px;margin-top:4px;color:#787d8a}.lock-fs{margin-top:22px;font-size:13px;color:#6c707a}
 .unlock-track{position:relative;width:min(100%,360px);height:74px;border-radius:40px;background:transparent;border:1px solid #787d8a;box-shadow:none;overflow:hidden;touch-action:none}
-.unlock-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:0;pointer-events:none}
+.unlock-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:0;pointer-events:none;will-change:clip-path,opacity}
 .unlock-label span{font-size:23px;font-weight:500;letter-spacing:.2px;color:#787d8a}
 .unlock-knob{position:absolute;left:6px;top:6px;width:60px;height:60px;border-radius:50%;background:#000;border:1px solid #787d8a;color:#787d8a;display:grid;place-items:center;touch-action:none;cursor:grab;box-shadow:none}
 .unlock-knob svg{width:26px;height:26px}
@@ -224,7 +224,7 @@ button,input,select{font:inherit}button{border:0;cursor:pointer;transition:trans
 <div class="lock-fs hidden" id="lockFsHint">Tap here to hide the browser bars</div>
 </div>
 <div class="unlock-track" id="unlockTrack">
-<div class="unlock-label"><span id="unlockText">Slide to unlock</span></div>
+<div class="unlock-label" id="unlockLabel"><span id="unlockText">Slide to unlock</span></div>
 <div class="unlock-knob" id="unlockKnob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
 </div>
 </div>
@@ -298,7 +298,7 @@ if(!myDeviceId){myDeviceId=crypto.randomUUID?crypto.randomUUID():Math.random().t
 
 let mode='voice',room=null,localStream=null,remoteStream=null,remoteAudioStream=null,roomPin='',isHost=false,allowedPeerId=null;
 let muted=false,camOn=false,remoteCamOn=false,speakerOn=false,facingMode='user',videoActive=false,audioOnlyMode=true,flipping=false,videoAudioFallback=false;
-let held=false,holdStartedAt=0,holdVersion=0,modeVersion=0,lastVideoBitrate=4500000,lastAudioBitrate=64000;
+let held=false,holdStartedAt=0,holdVersion=0,modeVersion=0,lastVideoBitrate=2500000,lastAudioBitrate=96000;
 let lastInboundAudioBytes=-1,lastOutboundAudioBytes=-1,lastInboundProgressAt=0,lastOutboundProgressAt=0,lastAudioRecoveryAt=0,lastIceRestartAt=0,micRecovering=false,iceRestartTimer=null;
 let callStartedAt=0,timerId=null,joinTimeout=null,qualityId=null,wakeLock=null,leaveTimer=null,signalTimer=null,remoteWatchId=null;
 let connected=false,everConnected=false,closing=false,streamSentTo=new Set(),granted=false,locked=false;
@@ -369,7 +369,7 @@ function audioConstraints(deviceId){
  return a;
 }
 function videoConstraints(deviceId,exactFacing=false){
- const v={width:{ideal:1920,min:640},height:{ideal:1080,min:360},frameRate:{ideal:30,max:30}};
+ const v={width:{ideal:1280,max:1280},height:{ideal:720,max:720},frameRate:{ideal:30,max:30}};
  if(deviceId)v.deviceId={exact:deviceId};
  else v.facingMode=exactFacing?{exact:facingMode}:{ideal:facingMode};
  return v;
@@ -705,9 +705,9 @@ function signalLoop(){
 function startSignalLoop(){
  clearInterval(signalTimer);
  signalLoop();
- signalTimer=setInterval(signalLoop,connected?3000:800);
+ signalTimer=setInterval(signalLoop,connected?3000:250);
  clearInterval(remoteWatchId);
- remoteWatchId=setInterval(syncRemoteTracksFromPc,1000);
+ remoteWatchId=setInterval(syncRemoteTracksFromPc,500);
 }
 async function setVideoBitrate(bitrate,force=false,audioBitrate=lastAudioBitrate){
  const audioChanged=audioBitrate!==lastAudioBitrate;
@@ -835,21 +835,21 @@ async function checkQuality(){
   });
   audioWatchdog(inboundAudioBytes,outboundAudioBytes);
   $('qualityPill').textContent=rtt===null?'● Checking quality':(rtt<180&&lossPct<2)?'● Good quality':(rtt<350&&lossPct<5)?'● Fair quality':'● Weak network';
-  let audioTarget=64000;
-  if((rtt!==null&&rtt>400)||lossPct>8||jitterMs>80)audioTarget=24000;
-  else if((rtt!==null&&rtt>280)||lossPct>4||jitterMs>50)audioTarget=32000;
-  else if((rtt!==null&&rtt>180)||lossPct>2||jitterMs>30)audioTarget=48000;
+  let audioTarget=96000;
+  if((rtt!==null&&rtt>400)||lossPct>8||jitterMs>80)audioTarget=48000;
+  else if((rtt!==null&&rtt>280)||lossPct>4||jitterMs>50)audioTarget=64000;
+  else if((rtt!==null&&rtt>180)||lossPct>2||jitterMs>30)audioTarget=80000;
   if(videoActive&&camOn){
-   let target=available?available*.9:4500000;
-   if(rtt!==null&&rtt>350)target=Math.min(target,900000);
-   else if(rtt!==null&&rtt>220)target=Math.min(target,1800000);
-   else if(rtt!==null&&rtt>150)target=Math.min(target,3000000);
-   if(lossPct>5)target=Math.min(target,700000);
-   else if(lossPct>2)target=Math.min(target,1500000);
-   else if(lossPct>1)target=Math.min(target,2500000);
-   if(jitterMs>60)target=Math.min(target,1000000);
-   else if(jitterMs>35)target=Math.min(target,2000000);
-   target=Math.max(400000,Math.min(6000000,target));
+   let target=available?available*.85:2500000;
+   if(rtt!==null&&rtt>350)target=Math.min(target,700000);
+   else if(rtt!==null&&rtt>220)target=Math.min(target,1200000);
+   else if(rtt!==null&&rtt>150)target=Math.min(target,1800000);
+   if(lossPct>5)target=Math.min(target,600000);
+   else if(lossPct>2)target=Math.min(target,1000000);
+   else if(lossPct>1)target=Math.min(target,1600000);
+   if(jitterMs>60)target=Math.min(target,800000);
+   else if(jitterMs>35)target=Math.min(target,1400000);
+   target=Math.max(350000,Math.min(3000000,target));
    await setVideoBitrate(Math.round(target),false,audioTarget);
   }else if(audioTarget!==lastAudioBitrate){
    await setVideoBitrate(lastVideoBitrate,false,audioTarget);
@@ -977,7 +977,7 @@ async function enterRoom(pin,host,resumeSession=null){
   if(data?.deviceId){lockedDeviceId=data.deviceId;peerDevices.set(peerId,data.deviceId);peerRoles.set(peerId,'host');}
   if(session){session.granted=true;session.used=true;session.lockedDeviceId=lockedDeviceId;saveSession();}
   $('callHint').textContent='PIN accepted. Connecting…';
-  sendStreamTo(peerId);maybeAcceptPending(peerId);
+  sendStreamTo(peerId);maybeAcceptPending(peerId);signalLoop();
  });
  reject[1]((data,peerId)=>{
   if(isHost||granted||data?.role!=='host')return;
@@ -994,14 +994,18 @@ async function enterRoom(pin,host,resumeSession=null){
  });
  room.onPeerJoin(peerId=>{
   if(closing)return;
-  attachPeerHandlers(peerId);signalLoop();
+  attachPeerHandlers(peerId);
+  try{sendHello(helloPayload(),peerId);}catch(e){}
+  if(!isHost&&!granted){try{sendClaim({deviceId:myDeviceId,role:'guest'},peerId);}catch(e){}}
+  if(isHost&&allowedPeerId===peerId){try{sendGrant({deviceId:myDeviceId,role:'host'},peerId);}catch(e){}}
+  signalLoop();
   if(isHost&&!connected&&!lockedDeviceId)status($('waitingStatus'),'Someone is entering PIN…','good');
   if(everConnected&&!connected)$('callHint').textContent='Reconnecting…';
  });
  room.onPeerStream((stream,peerId)=>{
   if(closing)return;
   pendingStreams.set(peerId,stream);signalLoop();maybeAcceptPending(peerId);
-  setTimeout(()=>maybeAcceptPending(peerId),700);
+  setTimeout(()=>maybeAcceptPending(peerId),300);
  });
  room.onPeerLeave(peerId=>{
   streamSentTo.delete(peerId);pendingStreams.delete(peerId);
@@ -1024,6 +1028,7 @@ async function enterRoom(pin,host,resumeSession=null){
 }
 async function createRoom(){
  setBusy(true);status($('homeStatus'),'Requesting microphone access…');
+ loadJoinRoom().catch(()=>{});
  try{
   videoActive=false;audioOnlyMode=true;
   localStream=await getLocalMedia(false);
@@ -1040,6 +1045,7 @@ async function joinCall(){
  const pin=enteredPin();
  if(!/^\d{4}$/.test(pin)){status($('homeStatus'),'Please enter all four PIN digits.','warn');pinBoxes()[0].focus();return;}
  setBusy(true);status($('homeStatus'),'Requesting microphone access…');
+ loadJoinRoom().catch(()=>{});
  try{
   videoActive=false;audioOnlyMode=true;
   localStream=await getLocalMedia(false);
@@ -1049,8 +1055,13 @@ async function joinCall(){
   $('callHint').textContent='Checking PIN…';updateLocalPreview();updateCallControls();
   clearTimeout(joinTimeout);
   joinTimeout=setTimeout(()=>{
-   if(!connected)finishCall('Could not connect. Check PIN, or host is no longer available.',true);
-  },45000);
+   if(!connected&&!granted)finishCall('Active call does not exist for this pin',true);
+   else if(!connected){
+    joinTimeout=setTimeout(()=>{
+     if(!connected)finishCall('Could not connect. Please try again.',true);
+    },20000);
+   }
+  },15000);
  }catch(e){
   cleanup(true);status($('homeStatus'),e?.message||'Could not join room. Allow mic and try again.','bad');showScreen($('homeScreen'));
  }finally{setBusy(false);}
@@ -1058,6 +1069,7 @@ async function joinCall(){
 async function resumeCall(){
  const s=loadSession();if(!s)return;
  setBusy(true);status($('homeStatus'),'Resuming call without PIN…');
+ loadJoinRoom().catch(()=>{});
  try{
   videoActive=!!s.videoActive;audioOnlyMode=!videoActive;
   localStream=await getLocalMedia(!!s.videoActive);
@@ -1090,7 +1102,7 @@ function cleanup(clearSaved=true){
 function finishCall(message,clearSaved=true){
  if(closing)return;closing=true;cleanup(clearSaved);
  muted=false;camOn=false;remoteCamOn=false;speakerOn=false;videoActive=false;audioOnlyMode=true;roomPin='';lockedDeviceId=null;
- held=false;holdStartedAt=0;holdVersion=0;modeVersion=0;lastVideoBitrate=4500000;lastAudioBitrate=64000;
+ held=false;holdStartedAt=0;holdVersion=0;modeVersion=0;lastVideoBitrate=2500000;lastAudioBitrate=96000;
  $('holdBtn').classList.remove('active');setIcon('holdIcon','pause');$('holdLabel').textContent='Hold';
  $('muteBtn').classList.remove('active');$('muteLabel').textContent='Mute';applyMicEnabled();
  $('speakerBtn').classList.remove('active');$('speakerLabel').textContent='Speaker';
@@ -1284,21 +1296,28 @@ $('callSettingsBtn').onclick=openSettings;
 $('closeSettingsBtn').onclick=()=>$('settingsModal').classList.add('hidden');
 $('applySettingsBtn').onclick=applySettings;
 
-const unlockTrack=$('unlockTrack'),unlockKnob=$('unlockKnob'),unlockText=$('unlockText');
+const unlockTrack=$('unlockTrack'),unlockKnob=$('unlockKnob'),unlockText=$('unlockText'),unlockLabel=$('unlockLabel');
 let slideOffset=0,sliding=false,slideStartX=0;
 const slideMax=()=>Math.max(1,unlockTrack.clientWidth-unlockKnob.offsetWidth-12);
 function paintSlide(){
  unlockKnob.style.transform=`translateX(${slideOffset}px)`;
- unlockText.style.opacity=String(Math.max(0,1-(slideOffset/slideMax())*1.6));
+ const clipLeft=slideOffset+unlockKnob.offsetWidth+6;
+ unlockLabel.style.clipPath=`inset(0 0 0 ${clipLeft}px)`;
+ unlockLabel.style.opacity=String(Math.max(0,1-(slideOffset/slideMax())*1.15));
 }
-function resetUnlock(){slideOffset=0;sliding=false;unlockKnob.style.transition='none';unlockText.style.transition='none';paintSlide();}
+function resetUnlock(){
+ slideOffset=0;sliding=false;
+ unlockKnob.style.transition='none';
+ unlockLabel.style.transition='none';
+ paintSlide();
+}
 function unlock(){
  locked=false;$('lockScreen').classList.add('hidden');
  resetUnlock();syncFsHint();exitFullscreen();
 }
 unlockKnob.addEventListener('pointerdown',e=>{
  e.preventDefault();sliding=true;slideStartX=e.clientX-slideOffset;
- unlockKnob.style.transition='none';unlockText.style.transition='none';
+ unlockKnob.style.transition='none';unlockLabel.style.transition='none';
  try{unlockKnob.setPointerCapture(e.pointerId);}catch(_){}
 });
 unlockKnob.addEventListener('pointermove',e=>{
@@ -1311,7 +1330,7 @@ function releaseSlide(){
  sliding=false;
  const done=slideOffset>=slideMax()*.85;
  unlockKnob.style.transition='transform .28s cubic-bezier(.2,.8,.2,1)';
- unlockText.style.transition='opacity .28s';
+ unlockLabel.style.transition='clip-path .28s cubic-bezier(.2,.8,.2,1),opacity .28s';
  slideOffset=0;paintSlide();
  if(done)unlock();
 }
